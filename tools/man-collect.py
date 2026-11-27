@@ -13,6 +13,11 @@ installed and nothing outside --out is written.
 <out>/cat/<section>/<name>     preformatted pages (the stock /usr/share/catman), shown as text
 <out>/manifest.tsv             kind, section, name, package, installed path
 <out>/missing.tsv              pages a pkgmap names that the payload does not hold
+<out>/bins.tsv                 the commands the packages put on the login PATH: the directory's
+                               place on PATH, the command's path, the package instance
+<out>/clashes.tsv              pages two packages ship (a kernel module's for each kernel line):
+                               section, name, the package instance whose copy was not kept
+<out>/names.tsv                package instance, the name apkg knows the package by (catalog)
 <out>/replaces.tsv             replaced stock programs, from the packages' man/replaces.d tables:
                                binary path, section, page (what man(1) shows for that program)
 A .Z page is decompressed. When two pages share a section and name, the added software's
@@ -70,6 +75,16 @@ def unz(data):
     return subprocess.run(["gzip", "-dc"], input=data, check=True, stdout=subprocess.PIPE).stdout
 
 
+names = {}      # pkginst -> the name apkg knows the package by, from the catalogs
+
+# The login PATH of an installed system: the stock /etc/profile's, with amix-base's /usr/amix/bin
+# before /usr/bin and the add-on packages' /opt/amix/bin appended last by the first boot.
+LOGIN_PATH = ["/usr/local/bin", "/usr/amix/bin", "/usr/bin", "/usr/ccs/bin", "/sbin", "/usr/sbin",
+              "/etc", "/usr/ucb", "/usr/amiga/bin", "/usr/public/bin", "/usr/hosts", "/usr/games",
+              "/opt/amix/bin"]
+bins = set()    # (place on PATH, path, pkginst)
+
+
 def current_files(d):
     """The package files a repository's catalog (beside the pkgs directory) lists as current, as
     paths under d; None when there is no catalog. Older versions the tree keeps are left out."""
@@ -81,8 +96,13 @@ def current_files(d):
         for line in f:
             if line.startswith("#kpkg "):
                 files.add(re.search(r"\bfile=(\S+)", line).group(1))
+                inst = re.search(r"\bpkginst=(\S+)", line)
+                if inst:
+                    names.setdefault(inst.group(1), line.split()[1])
             elif not line.startswith("#") and line.count("|") >= 8:
-                files.add(line.split("|")[3])
+                name, _, pkginst, file = line.split("|")[:4]
+                files.add(file)
+                names.setdefault(pkginst, name)
     return files
 
 
@@ -129,6 +149,8 @@ for pkgfile in packages(args.pkgdirs):
     basedir = params.get("BASEDIR", "/")
     want, tables = {}, []
     for ftype, _cls, path in gc.pkgmap_objects(pkgmap, basedir):
+        if ftype in ("f", "v", "e", "l", "s") and os.path.dirname(path) in LOGIN_PATH:
+            bins.add((LOGIN_PATH.index(os.path.dirname(path)), path, pkginst))
         if ftype not in ("f", "v", "e"):
             continue
         if "/man/replaces.d/" in path:
@@ -187,6 +209,15 @@ with open(os.path.join(args.out, "manifest.tsv"), "w") as man:
 with open(os.path.join(args.out, "missing.tsv"), "w") as f:
     for pkginst, path in missing:
         f.write(f"{pkginst}\t{path}\n")
+with open(os.path.join(args.out, "clashes.tsv"), "w") as f:
+    for sect, name, other, _ in clashes:
+        f.write(f"{sect}\t{name}\t{other}\n")
+with open(os.path.join(args.out, "bins.tsv"), "w") as f:
+    for place, path, pkginst in sorted(bins):
+        f.write(f"{place}\t{path}\t{pkginst}\n")
+with open(os.path.join(args.out, "names.tsv"), "w") as f:
+    for pkginst, name in sorted(names.items()):
+        f.write(f"{pkginst}\t{name}\n")
 with open(os.path.join(args.out, "replaces.tsv"), "w") as f:
     for row in sorted(replaces):
         f.write("\t".join(row) + "\n")

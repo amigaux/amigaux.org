@@ -38,10 +38,12 @@ for s in sections:
     if not head or not re.fullmatch(rf".+ \({re.escape(s.upper())}\)", head[1]):
         errors.append(f"/man/{s}/ has no plain name: {head[1] if head else 'no heading'}")
 
-# Short addresses reach the page man(1) would show.
-# With every package installed, a package's page wins its name: tar is GNU tar, ls GNU ls.
-for name, want in (("tar", "1/tar"), ("ls", "1/ls"), ("cp", "1/cp"), ("printf", "1/printf"),
-                   ("df", "1/df"), ("umount", "1m/mount"), ("zcat", "1/zcat"), ("ssh", "1/ssh"),
+# Short addresses reach the page man(1) would show for the program PATH runs. The add-on
+# packages' /opt/amix/bin comes last on PATH: tar is Heirloom's /usr/sbin/tar, which replaced the
+# stock one, and ls, cp, df and zcat are the stock programs, though GNU's have pages too.
+for name, want in (("tar", "1/heirloom-tar"), ("ls", "1/ls-original"), ("cp", "1/cp-original"),
+                   ("printf", "1/printf-original"), ("df", "1m/df"), ("umount", "1m/mount"),
+                   ("zcat", "1/compress"), ("ssh", "1/ssh"), ("shutdown", "1m/initwait"),
                    ("compress", "1/compress"), ("in.ftpd", "1m/ftpdfix"),
                    ("fopen", "3s/fopen"), ("strcpy", "3c/string"), ("stat", "1/stat"), ("man", "1/man"),
                    ("xterm", "1/xterm"), ("intro", "1/intro"), ("apkg", "1/apkg"), ("mount", "1m/mount")):
@@ -58,16 +60,27 @@ for r in rows:
 
 # The top of a page says where it is from and what else goes by its name. A package's page and
 # the original it took the name of point at each other, and say which install brings the package.
+# The Package line names what a reader types to apkg install, and pkginfo's name when it differs.
 tar = read(MAN, "1", "tar.html")
-if ("Package: <code>gtar</code>" not in tar or "runs heirloom-tar: see <a href=\"../1/heirloom-tar.html\"" not in tar
+if ("Package: <code>tar</code> (<code>pkginfo</code> lists it as <code>gtar</code>)" not in tar
+        or "runs heirloom-tar, <code>/usr/sbin/tar</code>" not in tar or 'see <a href="../1/heirloom-tar.html"' not in tar
+        or "<code>/opt/amix/bin/tar</code>: run it by that path" not in tar
         or 'href="../1/tar-original.html"' not in tar or "extra set" not in tar):
-    errors.append("/man/1/tar.html lacks its package, its set or its notes about heirloom-tar and the original")
+    errors.append("/man/1/tar.html lacks its package, its set or its notes about heirloom-tar, its path and the original")
+if "Package: <code>cde</code>, added for amigaux." not in read(MAN, "1", "dtterm.html"):
+    errors.append("/man/1/dtterm.html does not name the cde package plainly")
+if ("Package: <code>z3660rtg-k30</code> or <code>z3660rtg-k46</code>"
+        not in read(MAN, "1m", "zz9k_probe.html")):
+    errors.append("/man/1m/zz9k_probe.html does not name the package for both kernel lines")
+df = read(MAN, "1", "df.html")
+if "<code>df</code> at the shell runs <code>/usr/bin/df</code>" not in df or 'see <a href="../1m/df.html"' not in df:
+    errors.append("/man/1/df.html does not say that df runs the stock program, with its page df(1M)")
 tar_o = read(MAN, "1", "tar-original.html")
 if ("From the original Amiga UNIX 2.1 manual" not in tar_o or "see <a href=\"../1/heirloom-tar.html\"" not in tar_o
         or 'see <a href="../1/tar.html">' not in tar_o):
     errors.append("/man/1/tar-original.html lacks its stock line or its notes about heirloom-tar and GNU tar")
 heir = read(MAN, "1", "heirloom-tar.html")
-if ("Package: <code>heirtar</code>, added for amigaux" not in heir
+if ("Package: <code>heirloom-tar</code> (<code>pkginfo</code> lists it as <code>heirtar</code>)" not in heir
         or '<a href="../1/tar-original.html">tar-original(1)</a>, the original page' not in heir):
     errors.append("/man/1/heirloom-tar.html lacks its package or its link to the original page")
 pkgadd = read(MAN, "1m", "pkgadd.html")
@@ -75,8 +88,10 @@ if ("From the original Amiga UNIX 2.1 manual" not in pkgadd or 'href="../1m/pkga
         or 'see <a href="../1m/pkgadd.html">' not in read(MAN, "1m", "pkgadd-apkgeng.html")):
     errors.append("/man/1m/pkgadd.html is not the original, or it and apkg's copy do not point at each other")
 ls_o = read(MAN, "1", "ls-original.html")
-if 'see <a href="../1/ls.html">' not in ls_o or 'href="../1/ls-original.html"' not in read(MAN, "1", "ls.html"):
-    errors.append("/man/1/ls.html and /man/1/ls-original.html do not point at each other")
+if ('see <a href="../1/ls.html">' not in ls_o or "<code>man ls</code> shows this page" not in ls_o
+        or 'href="../1/ls-original.html"' not in read(MAN, "1", "ls.html")):
+    errors.append("/man/1/ls.html and /man/1/ls-original.html do not point at each other, or the original "
+                  "does not say man ls shows it")
 if 'class="head"' in read(MAN, "1", "dbclient.html"):
     errors.append("mandoc's header line is back on /man/1/dbclient.html")
 if "../3b/printf.html" not in read(MAN, "1", "printf.html"):
@@ -97,7 +112,7 @@ for r in rows:
     if f'href="../../{r[1]}/{file}"' not in read(MAN, "names", letter, "index.html"):
         errors.append(f"/man/{r[1]}/{file} is not on the A-Z page for {letter}")
 for want, what in (("Common tasks", "the common tasks"), ('href="names/"', "the A-Z"), ('href="tar/"', "a short address"),
-                   ('href="1/cp.html"', "copy files")):
+                   ('href="1/cp-original.html"', "copy files")):
     if want not in landing:
         errors.append(f"/man/ does not offer {what}")
 
@@ -141,7 +156,7 @@ else:
         errors.append(f"the search index lacks section names: {sorted(missing)}")
     if set(sections) - set(order):
         errors.append(f"MANORDER lacks sections: {sorted(set(sections) - set(order))}")
-    cp = [l for l in lines if l[:2] == ["cp", "1"]]
+    cp = [l for l in lines if l[:2] == ["cp-original", "1"]]
     if not cp or "copy" not in cp[0][5]:
         errors.append("the search index has no task words for cp")
     if not any(l[7] == "../docs/sound/" for l in lines):

@@ -15,9 +15,10 @@ Each page goes into the frame MkDocs built (man-frame.html, then removed) at
 section's list). /man/<section>/ lists a section's pages with their descriptions, /man/names/ all
 of them A-Z. The <!--MANSECTIONS--> marker of /man/ becomes the common tasks (tools/man-tasks.tsv),
 the A-Z and the sections by their plain names (tools/man-sections.tsv). /man/<name>/ is a short address for every name a page goes by: a small
-file sending the reader to the page man(1) would show (section order below, a package's
-replacement of a stock program first). /man/index.js and its parts, one or more per section group
-(index-<group>.js), are what the search box (theme/man.js) reads.
+file sending the reader to the page man(1) would show for the program PATH runs (section order
+below; a package's replacement of a stock program first, the add-on packages' own programs last).
+/man/index.js and its parts, one or more per section group (index-<group>.js), are what the
+search box (theme/man.js) reads.
 --no-troff skips the troff pages (a test without mandoc); a deploy always passes --mandoc.
 --empty (the preview build without the release's packages) only removes the frame and marks
 /man/ as TBD.
@@ -294,7 +295,8 @@ def section_key(sect):
     return (len(MAN_ORDER), int(sect[0]), sect in COMPAT, sect)
 
 
-replaced_by = {}        # a program's name -> the page shown for it, from the packages' replaces.d
+replaced_by = {}        # a program's name -> its replacement's page, from the packages' replaces.d
+replaced_at = {}        # the replaced program's path -> the same page
 replaces_tsv = os.path.join(args.src, "replaces.tsv")
 if os.path.exists(replaces_tsv):
     with open(replaces_tsv, encoding="utf-8") as f:
@@ -302,12 +304,62 @@ if os.path.exists(replaces_tsv):
             binary, sect, name = line.rstrip("\n").split("\t")
             if (sect, name) not in by_key:
                 sys.exit(f"man-html: replaces.d names a page not collected: {sect}/{name}")
-            replaced_by[os.path.basename(binary)] = by_key[(sect, name)]
+            replaced_by[os.path.basename(binary)] = replaced_at[binary] = by_key[(sect, name)]
+
+# The commands on an installed system's login PATH, every package installed, from the packages'
+# pkgmaps: the stock directories first, the add-on packages' /opt/amix/bin last (man-collect.py).
+on_path = {}            # command name -> [(path, pkginst)], in PATH order
+with open(os.path.join(args.src, "bins.tsv"), encoding="utf-8") as f:
+    for line in f:
+        _, binary, pkginst = line.rstrip("\n").split("\t")
+        on_path.setdefault(os.path.basename(binary), []).append((binary, pkginst))
+PACKAGE_DIRS = ("/opt/amix/", "/usr/amix/")
 
 
-# A stock page whose name a package's page took is kept as <name>-original: on the box, man(1)
-# shows the package's page once the package is installed, the original before. Each pair says
-# which set brings the package, from tools/man-package-sets.tsv.
+def runs(name):
+    """The program PATH runs for a command name, or None."""
+    return on_path[name][0][0] if name in on_path else None
+
+
+def runs_other(name, p):
+    """Whether PATH runs another package's program for the name than p's: a stock one, or one a
+    package put before the add-on packages' own directories."""
+    if name not in on_path:
+        return False
+    first = on_path[name][0][0]         # a package that lays its own over a stock file owns it too
+    return p.pkg not in {i for b, i in on_path[name] if b == first} and not first.startswith(PACKAGE_DIRS)
+
+
+def own_binary(p, name):
+    """The program by that name that p's package puts on PATH, or None."""
+    return next((b for b, inst in on_path.get(name, []) if inst == p.pkg), None)
+
+
+# The name a reader types to apkg for a package (the catalog's), by its SVR4 instance name.
+apkg_names = {r[0]: r[1] for r in read_table(os.path.join(os.path.abspath(args.src), "names.tsv"))}
+
+
+def package_name(pkg):
+    return apkg_names.get(pkg, pkg)
+
+
+also_in = {}            # (section, name) -> the other packages that ship the same page
+for sect, name, other in read_table(os.path.join(os.path.abspath(args.src), "clashes.tsv")):
+    also_in.setdefault((sect, name), []).append(other)
+
+
+def package_line(p):
+    """The names a reader types to apkg install for the page's package, and pkginfo's when they differ."""
+    insts = sorted({p.pkg, *also_in.get((p.sect, p.name), [])}, key=package_name)
+    names = " or ".join(f"<code>{html.escape(package_name(i))}</code>" for i in insts)
+    if any(i.lower() != package_name(i).lower() for i in insts):
+        names += (f" (<code>pkginfo</code> lists {'it' if len(insts) == 1 else 'them'} as "
+                  + ", ".join(f"<code>{html.escape(i)}</code>" for i in insts) + ")")
+    return f'<p class="man-from">Package: {names}, added for amigaux.</p>'
+
+
+# A stock page whose name a package's page took is kept as <name>-original, as man -a shows both
+# on the box. Each pair says which set brings the package, from tools/man-package-sets.tsv.
 ORIGINAL = "-original"
 package_sets = {r[0]: r[1] for r in read_table("man-package-sets.tsv")}
 COMMAND_SECTS = {"1", "1m", "8"}
@@ -348,14 +400,26 @@ if unset:
     sys.exit(f"man-html: no set in tools/man-package-sets.tsv for package(s) {', '.join(unset)}")
 
 
+def is_command_sect(sect):
+    return sect == "8" or sect.startswith("1")
+
+
 def short_target(name):
-    """The page /man/<name>/ goes to: the page man(1) shows with every package installed. A
-    replaced stock program's page is the replacement's, unless a package's page has the name."""
-    added = [p for p in by_file.get(name, []) if p.sect in COMMAND_SECTS and not is_stock(p)]
-    if name in replaced_by and not added:
-        return replaced_by[name]
-    return min(by_file.get(name, []) + by_other.get(name, []),
-               key=lambda p: (section_key(p.sect), p.name != name, p.name))
+    """The page /man/<name>/ goes to: the page amix-base's man(1) shows with every package
+    installed. The program PATH runs decides: a replaced stock program shows its replacement's
+    page; a package's page in a command section gives way to the stock page when PATH runs
+    another package's program of that name outside the add-on packages' directories, which come
+    last on PATH."""
+    binary = runs(name)
+    if binary in replaced_at:
+        return replaced_at[binary]
+    pages = by_file.get(name, []) + by_other.get(name, [])
+    ours = min(pages, key=lambda p: (section_key(p.sect), p.name != name, p.name))
+    if ours.sect in COMMAND_SECTS and not is_stock(ours) and runs_other(name, ours):
+        stock = [p for p in pages + by_file.get(name + ORIGINAL, []) if is_stock(p) and is_command_sect(p.sect)]
+        if stock:
+            return min(stock, key=lambda p: (section_key(p.sect), p.name not in (name, name + ORIGINAL), p.name))
+    return ours
 
 
 short_names = sorted((set(by_file) | set(by_other)) - {n for n in by_file if n.endswith(ORIGINAL)})
@@ -448,7 +512,7 @@ def page_top(p, title):
         out.append('<p class="man-from">From the original Amiga UNIX 2.1 manual. '
                    "Some things it mentions may not be in this release.</p>")
     else:
-        out.append(f'<p class="man-from">Package: <code>{html.escape(p.pkg)}</code>, added for amigaux.</p>')
+        out.append(package_line(p))
     out.extend(pair_notes(p))
     also = {}
     for n in [p.name] + p.others:
@@ -467,13 +531,14 @@ def page_top(p, title):
 
 
 def pair_notes(p):
-    """What the reader's install shows: a replaced stock program, and a page kept in two forms."""
+    """What the reader's install shows: a replaced stock program, a page kept in two forms, and
+    which of the two the command at the shell runs."""
     base = p.name[:-len(ORIGINAL)] if p.name.endswith(ORIGINAL) else p.name
     cmd = p.sect in COMMAND_SECTS
     code = f"<code>{html.escape(base)}</code>"
-    shown = replaced_by.get(base)
-    if shown is not None and shown.sect != p.sect:
-        shown = None
+    target = short_target(base) if cmd and (base in by_file or base in by_other) else None
+    binary = runs(base) if cmd else None
+    shown = replaced_at.get(binary)
     out = []
     beside, under = aside_of(p), aside_base(p)
     if under is not None:
@@ -488,19 +553,40 @@ def pair_notes(p):
                    f"apkg's own version: {man_link(beside)}.")
     orig, added = original_of(p), package_of(p)
     if added is not None:                       # p is the kept original
-        if shown is not None and shown is not p:
-            out.append(f"In this release {code} runs {html.escape(shown.name)}: see {man_link(shown)}.")
-        out.append(f"With the <code>{html.escape(added.pkg)}</code> package "
-                   f"({package_sets[added.pkg]}), see {man_link(added)} instead.")
-    elif orig is not None:                      # p took the name of an original page
-        what = (f"{code} runs {html.escape(shown.name)}: see {man_link(shown)}"
-                if cmd and shown is not None and shown is not p else
-                f"{code} is the original one: see {man_link(orig)}" if cmd else
-                f"the original page is {man_link(orig)}")
-        if shown is not None and shown is not p:
-            what += f"; the original page is {man_link(orig)}"
+        pkg = f"<code>{html.escape(package_name(added.pkg))}</code> package ({package_sets[added.pkg]})"
+        own = own_binary(added, base) if cmd else None
+        if not cmd or target is added:
+            out.append(f"With the {pkg}, see {man_link(added)} instead.")
+        else:
+            if target is p:
+                out.append(f"{code} at the shell runs <code>{html.escape(binary)}</code>, "
+                           f"and <code>man {html.escape(base)}</code> shows this page.")
+            elif target is not None:
+                out.append(f"In this release {code} runs {html.escape(target.name)}: see {man_link(target)}.")
+            out.append(f"The {pkg} adds its own"
+                       + (f", <code>{html.escape(own)}</code>" if own else "") + f": see {man_link(added)}.")
+    elif cmd and not is_stock(p) and target is not None and target is not p and runs_other(base, p):
+        # the command at the shell is another program
+        own = own_binary(p, base)
+        which = ("the original, " if target is orig else f"{html.escape(target.name)}, " if target is shown else "")
+        text = f"{code} at the shell runs {which}<code>{html.escape(binary)}</code>"
+        if own:
+            text += f", which comes before <code>{html.escape(os.path.dirname(own))}</code> on <code>PATH</code>"
+        text += f": see {man_link(target)}"
+        if orig is not None and target is not orig:
+            text += f"; the original page is {man_link(orig)}"
+        out.append(text + ".")
+        sets = f" The package comes {package_sets[p.pkg]}." if p.pkg in package_sets else ""
+        if own:
+            out.append(f"This page is the package's own, <code>{html.escape(own)}</code>: run it by that "
+                       f"path, or put <code>{html.escape(os.path.dirname(own))}</code> first on "
+                       f"<code>PATH</code>.{sets}")
+        else:
+            out.append(f"This page is the package's own {code}.{sets}")
+    elif orig is not None:                      # p took the name of an original page, and keeps it
+        what = f"{code} is the original one: see {man_link(orig)}" if cmd else f"the original page is {man_link(orig)}"
         out.append(f"This package comes {package_sets[p.pkg]}; without it, {what}.")
-    elif shown is not None and shown is not p and is_stock(p):
+    elif shown is not None and shown is not p and is_stock(p) and shown.sect == p.sect:
         out.append(f"In this release {code} runs {html.escape(shown.name)}: see {man_link(shown)}.")
     return [f'<p class="man-from">{t}</p>' for t in out]
 
@@ -956,7 +1042,13 @@ for group, task, target, *_ in read_table("man-tasks.tsv"):
         sect, name = target.split("/")
         if (sect, name) not in by_key:
             sys.exit(f"man-html: a common task points at a man page not in this release: {target}")
-        tasks.setdefault(group, []).append((task, f"{sect}/{pagefile(name)}", name))
+        command = name[:-len(ORIGINAL)] if name.endswith(ORIGINAL) else name
+        page = by_key[(sect, name)]     # the page man(1) shows, or the stock page of a replaced program (it says so)
+        if (sect in COMMAND_SECTS and short_target(command) is not page
+                and not (is_stock(page) and runs(command) in replaced_at)):
+            sys.exit(f"man-html: a common task points at {target}, but man {command} shows "
+                     f"{short_target(command).sect}/{short_target(command).name}")
+        tasks.setdefault(group, []).append((task, f"{sect}/{pagefile(name)}", command))
 
 idx = os.path.join(MAN, "index.html")
 with open(idx, encoding="utf-8") as f:
@@ -1007,7 +1099,13 @@ PART_BUDGET = 100_000
 group_of = {sect: group for group, sects in groups.items() for sect in sects}
 parts = {group: [] for group in groups}
 site_lines = []
-for p in sorted(man_pages, key=lambda p: (section_key(p.sect), len(p.name), p.name)):
+# Equal matches keep this order: by section, then the shorter command name first (a kept original
+# counts as the command it documents).
+def command_of(name):
+    return name[:-len(ORIGINAL)] if name.endswith(ORIGINAL) else name
+
+
+for p in sorted(man_pages, key=lambda p: (section_key(p.sect), len(command_of(p.name)), p.name)):
     won = [n for n in p.others if short_target(n) is p]
     lost = [n for n in p.others if short_target(n) is not p]
     words = " ".join(task_words.get(f"{p.sect}/{p.name}", []))
