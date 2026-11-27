@@ -1,8 +1,8 @@
 # What readers ask the /man/ search, for tools/man-browser-test.py: the question, then the pages
 # accepted as the right answer (a page or a site page's title). Empty answer: not checked, listed only.
 tar	heirloom-tar
-cp	cp
-ls	ls
+cp	cp-original
+ls	ls-original
 vi	vi
 ssh	ssh
 apkg	apkg
@@ -13,28 +13,28 @@ strcpy	string
 memcpy	memory
 fstat	stat
 umount	mount
-copy files	cp
-how do I copy files	cp
-list files	ls
-delete a file	rm
-move a file	mv
-rename file	mv
-search text	grep
+copy files	cp-original
+how do I copy files	cp-original
+list files	ls-original
+delete a file	rm-original
+move a file	mv-original
+rename file	mv-original
+search text	grep-original
 find files	find
-edit text	vi ed edit ex
+edit text	vi ed edit ex-original
 archive	heirloom-tar tar ar cpio
 disk space	df
 install package	apkg
 change password	passwd
 add user	useradd
 shutdown	shutdown
-kill process	kill
+kill process	kill-original
 network address	ifconfig ifup
 printer	lp lpstat enable dpost
 mail	mail
 manual	man
 compress	compress
-time	date time
+time	date-original time
 mount	mount
 format floppy	format fmtflop ddformat
 x window	xstart xterm X

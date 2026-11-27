@@ -52,7 +52,7 @@ with sync_playwright() as p:
     pg.goto(URL + "man/")
     pg.fill("#mansearch-q", "")
     pg.type("#mansearch-q", "copy files")
-    pg.wait_for_selector("#mansearch ol li:first-child a[href$='/1/cp.html']")
+    pg.wait_for_selector("#mansearch ol li:first-child a[href$='/1/cp-original.html']")
     pg.wait_for_function("!MANBUSY()")
     fetched = "performance.getEntriesByType('resource').map(e => e.name).filter(n => /index-programming/.test(n)).length"
     if pg.evaluate(fetched):
@@ -81,10 +81,10 @@ with sync_playwright() as p:
     print(f"search: {first} first, {top5} in the top five, of {len(questions)}")
     pg.fill("#mansearch-q", "")
     pg.type("#mansearch-q", "copy files")
-    pg.wait_for_selector("#mansearch ol li:first-child a[href$='/1/cp.html']")
+    pg.wait_for_selector("#mansearch ol li:first-child a[href$='/1/cp-original.html']")
     print("  typed:", pg.inner_text("#mansearch ol li:first-child")[:90])
     pg.press("#mansearch-q", "Enter")
-    pg.wait_for_url("**/man/1/cp.html")
+    pg.wait_for_url("**/man/1/cp-original.html")
     pg.goto(URL + "man/1/ls.html")
     pg.fill("#mansearch-q", "sound")
     pg.wait_for_selector("#mansearch ol li")
@@ -97,7 +97,7 @@ with sync_playwright() as p:
 
     ctx = b.new_context(java_script_enabled=False, viewport={"width": 1200, "height": 800})
     off = ctx.new_page()
-    for path, must in (("man/", "Common tasks"), ("man/names/", "All pages"), ("man/names/t/", "tar"), ("man/1/ls.html", "list contents")):
+    for path, must in (("man/", "Common tasks"), ("man/names/", "All pages"), ("man/names/t/", "tar"), ("man/1/ls.html", "list directory contents")):
         off.goto(URL + path)
         text = off.inner_text("main")
         if must.lower() not in text.lower():
