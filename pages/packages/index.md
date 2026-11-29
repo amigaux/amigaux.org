@@ -22,7 +22,8 @@ A package file you downloaded yourself installs with `pkgadd -d <file> all`; lea
 `pkgadd` asks which package to install. Allow about twice the file's size free in `/var/tmp`.
 `libcfix` replaces a file of the core package, `/usr/lib/libc.so.1`: install it with
 `apkg install libcfix`. `apkg` will not remove an essential package, such as `libcfix` or
-`amix-base`.
+`amix-base`. `libsockfix` replaces the socket libraries the same way, with
+`apkg install libsockfix`; removing it puts the original files back.
 
 The name `pkg.amigaux.org` is looked up through the name servers your DHCP server gives, or the
 ones you set; without any, add a `dns` line to `/etc/inet/interfaces`

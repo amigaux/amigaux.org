@@ -5,8 +5,8 @@ title: "What's new in amigaux"
 ## What's new
 
 New packages and features, one line each, newest release first. Fixes and the rest are in the
-release notes: [1.1.3](../release-notes/1.1.3.md), [1.1.2](../release-notes/1.1.2.md),
-[1.1.1](../release-notes/1.1.1.md), [1.1](../release-notes/1.1.md).
+release notes: [2026-11-29](../release-notes/2026-11-29.md), [1.1.3](../release-notes/1.1.3.md),
+[1.1.2](../release-notes/1.1.2.md), [1.1.1](../release-notes/1.1.1.md), [1.1](../release-notes/1.1.md).
 
 ### Coming to 1.1 as packages {#packages}
 
@@ -30,6 +30,15 @@ Plans, with no dates; they may change.
 - Shared libraries for the rest of the packages, to save memory and disk; X11, Motif and CDE
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
+
+### Packages of 2026-11-29 {#2026-11-29}
+
+New packages in the 1.1 repository, with no new install media: `apkg install` adds them.
+
+- MNT ZZ9000 Ethernet, as the interface `zzn0` (`zz9knet-k30`, `zz9knet-k46` 1.0.0-1, with
+  `kbootset` 1.1.0.261128-47); tested in emulation only, never on a real card.
+  [Setting it up](../release-notes/2026-11-29.md#zz9knet)
+- The socket libraries without their memory leak (`libsockfix` 1.0-1); `apkg install libsockfix`.
 
 ### 1.1.3
 
