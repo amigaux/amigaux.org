@@ -17,6 +17,7 @@ Each network card is an interface, named by its driver and a number from 0. Use 
 | Name | What it is | Driver | Bus | Tested |
 |---|---|---|---|---|
 | `zen0` | the Z3660's own Ethernet | `z3660eth-k46` or `-k30`, in every system installed from the 1.1.1 or 1.1.2 files | on the Z3660 | on real hardware, on the 68060 line, with DHCP and with a fixed address |
+| `zzn0` | an MNT ZZ9000's Ethernet; a second card is `zzn1` | `zz9knet-k46` or `-k30`, from the [2026-11-29 packages](../release-notes/2026-11-29.md#zz9knet) | Zorro II or Zorro III | in emulation only, on both lines; never on a real card |
 | `aen0` | an A2065 | in both kernels | Zorro II | in emulation only, on both lines, with a fixed address |
 | `xsf0` | an X-Surf-100 or an X-Surf; a second board is `xsf1` (not yet tested) | `xsurf-k46` or `-k30`, from [1.1.1](../release-notes/1.1.1.md), in every system installed from the 1.1.1 or 1.1.2 files | X-Surf-100: Zorro II or Zorro III; X-Surf: Zorro II | in emulation only, on both lines, with DHCP and with a fixed address |
 | `lo0` | the loopback, `127.0.0.1` | in both kernels | | always up; it needs no line |
@@ -46,9 +47,9 @@ dns 192.0.2.1
 domain example.org
 ```
 
-Put your card's name first: `zen0` here, or `aen0` or `xsf0` ([the interfaces](#interfaces)). A
-card's station (MAC) address can stand in for its name, so one disk image can serve several
-machines. A card is set up by the line with its station address, else the line with its name,
+Put your card's name first: `zen0` here, or `aen0`, `xsf0` or `zzn0`
+([the interfaces](#interfaces)). A card's station (MAC) address can stand in for its name, so one
+disk image can serve several machines. A card is set up by the line with its station address, else the line with its name,
 else the `*` line; with none of them it stays down. A mistake in its line also leaves it down.
 
 `domain` only completes this machine's full name in `/etc/inet/hosts`; it is never added to the

@@ -128,6 +128,8 @@ title: "Known issues"
 - **X on the Z3660's RTG needs X11R6.3**: the *x11* set from the install CD, the *full* set over
   the network, or `apkg install x11r6.3`. On a standard install `xstart` uses the Amiga's own
   display: [X and RTG](x11.md).
+- **CDE programs run as root leave a `/.dt` directory**, and the login screen can then hang. Run
+  them as an ordinary user.
 - **X on the Z3660 is not yet tested on 1.1**, nor is a graphical login at boot (`start xdm`):
   [X and RTG](x11.md).
 
