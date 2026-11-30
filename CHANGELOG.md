@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — 1.1.4
+
+The 1.1.4 pages: the release notes; the downloads with the 1.1.4 media, images, sizes and SHA-256
+sums; the front page, News and What's new; the install pages naming the 1.1.4 files, and the
+first-boot question for the ZZ9000's station address. Known issues gain the CDE File Manager and
+/etc/netstat_data lines, and the Z3660 X line is corrected. A 68030 needs a 68881 or 68882
+floating-point unit, said on the hardware, install, FAQ and known-issues pages. Joliet CDs are
+listed as working. The offline ZZ9000 install names the 1.1.4 files and apkg's /cd guard.
+
 ## 2026-11-30
 
 pkg.amigaux.org answers / and /1.1/ with short pages in place of the 403: what the host is, where
