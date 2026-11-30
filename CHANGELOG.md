@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-30
+
+pkg.amigaux.org answers / and /1.1/ with short pages in place of the 403: what the host is, where
+the 1.1 packages are, a link to amigaux.org, and, for a 1.0 system, that 1.1 is a clean install
+(Coming from 1.0). The pages live in server/pkg-index/ and are installed outside the package tree;
+catalog and package URLs answer exactly as before. Not on the server yet.
+
 ## 2026-11-29
 
 The 2026-11-29 page explains how to install the ZZ9000 Ethernet driver without a network: from a CD
