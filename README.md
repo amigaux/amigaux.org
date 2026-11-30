@@ -18,7 +18,7 @@ on newer Amiga hardware, and the server configuration for its package repository
 | `tools/check-site.py` | Refuses placeholders, third-party loads and broken internal links |
 | `tools/man-*` | The man pages: collected from the release packages, formatted with a pinned mandoc |
 | `deploy.sh` | Builds, checks and rsyncs `build/site/` to the docroot (`DEPLOY_HOST`, `DEPLOY_DEST`) |
-| `server/` | Apache vhosts, `robots.txt`, the certbot hook, the stats timers, `install.sh` |
+| `server/` | Apache vhosts, `robots.txt`, the pages for `pkg.amigaux.org/` and `/1.1/` (`pkg-index/`), the certbot hook, the stats timers, `install.sh` |
 | `media/EMBED.md` | How the install demo clips were cut and embedded |
 | `assets/src/` | The original artwork and logo concepts |
 

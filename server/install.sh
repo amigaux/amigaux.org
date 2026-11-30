@@ -27,12 +27,16 @@ for d in amigaux.org pkg.amigaux.org; do
     install -d -o "$DEPLOY_USER" -g "$GROUP" -m 755 "/var/www/$d"
 done
 install -o "$DEPLOY_USER" -g "$GROUP" -m 644 "$HERE/robots.txt" /var/www/pkg.amigaux.org/robots.txt
+# The pages for / and /1.1/ live outside the package tree (see the vhost).
+install -d -o "$DEPLOY_USER" -g "$GROUP" -m 755 /var/www/pkg.amigaux.org-index /var/www/pkg.amigaux.org-index/1.1
+install -o "$DEPLOY_USER" -g "$GROUP" -m 644 "$HERE/pkg-index/index.html" /var/www/pkg.amigaux.org-index/index.html
+install -o "$DEPLOY_USER" -g "$GROUP" -m 644 "$HERE/pkg-index/1.1/index.html" /var/www/pkg.amigaux.org-index/1.1/index.html
 
 echo "== apache vhosts"
 for v in amigaux.org pkg.amigaux.org; do
     install -m 644 "$HERE/apache/$v.conf" "/etc/apache2/sites-available/$v.conf"
 done
-a2enmod -q ssl rewrite
+a2enmod -q ssl rewrite alias
 a2ensite -q amigaux.org pkg.amigaux.org
 
 echo "== stats timer"
