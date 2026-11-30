@@ -27,6 +27,8 @@ is using an Amiga in 2026. If you need a computer for actual work, please use a 
 Probably. For the CPU, the main question is whether it has working MMU support. Emulating an
 MMU is tricky and slow, so at the moment a real CPU is likely always the fastest option.
 
+A 68030 also needs a 68881 or 68882 floating-point unit: Commodore's own programs are built for it.
+
 What runs today: [Supported hardware](../hardware/index.md). Anything not listed there, another
 68060 card for example, is untested: see
 [how to ask for it](%SUPPORT_HARDWARE%).

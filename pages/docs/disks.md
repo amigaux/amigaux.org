@@ -34,7 +34,5 @@ There is no tested way yet to add a second disk to a 1.1 system.
 
 - On the A3000's own SCSI, a second disk has stopped Kickstart 3.2 from booting the first one:
   do not add one there.
-- On a 68030 without a floating-point unit, making a `ufs` file system fails with
-  `Bad System Call`.
 
 <p class="next" markdown="span">[Users](users.md) · [Boot recovery](modules.md)</p>

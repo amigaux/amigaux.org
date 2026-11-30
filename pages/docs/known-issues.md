@@ -4,6 +4,12 @@ title: "Known issues"
 
 ## Known issues
 
+### The processor
+
+- **A 68030 needs a 68881 or 68882 floating-point unit.** Commodore's own programs, the C compiler
+  `cc` among them, are built for it and do not run on a 68030 without one:
+  [hardware](../hardware/index.md).
+
 ### Starting and stopping
 
 - **No software reboot on a real 68060.** `reboot` and `shutdown -i6` can leave the 68060 unable to
@@ -47,8 +53,6 @@ title: "Known issues"
   on the same line are right; only the display is wrong.
 - **A file over 256 MiB needs the `ulimit` raised.** Every login has it raised already, to 2 GiB,
   in `/etc/default/login`.
-- **On a 68030 without a floating-point unit** making a `ufs` file system fails with
-  `Bad System Call`.
 
 ### Memory and swap
 
@@ -82,6 +86,11 @@ title: "Known issues"
 
 ### Networking
 
+- **`netstat` after moving a disk to another machine.** With a `kbootset` older than
+  1.1.0.261130-48, `netstat` and `ifconfig -a` can print wrong figures once the disk has been
+  started on a machine whose memory is laid out differently; `rm /etc/netstat_data` puts it right.
+  `apkg upgrade` brings the `kbootset` that does this at every start
+  ([1.1.4](../release-notes/1.1.4.md#known-issues)).
 - **`netstat -rn` does not work**; `netstat -in` does. The default route is in
   `/var/adm/rclog/ifup`: [networking](networking.md).
 - **The package repository is reached by name**, `pkg.amigaux.org`. A fixed address with no name
@@ -130,7 +139,9 @@ title: "Known issues"
   display: [X and RTG](x11.md).
 - **CDE programs run as root leave a `/.dt` directory**, and the login screen can then hang. Run
   them as an ordinary user.
-- **X on the Z3660 is not yet tested on 1.1**, nor is a graphical login at boot (`start xdm`):
+- **On a rare login the CDE desktop comes up without the File Manager.** Log out and log in again;
+  if it keeps happening, start the machine again.
+- **A graphical login at boot** (`start xdm`) is not yet tested on 1.1 hardware:
   [X and RTG](x11.md).
 
 ### For programmers
