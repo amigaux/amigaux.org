@@ -17,7 +17,7 @@ broken download is tried again, and an interrupted second stage carries on where
   boot offers DHCP or a fixed address. Installing over an X-Surf is tested in emulation only: with
   a Z3660 (68060) and an X-Surf-100 in Zorro III, and on an A3000 with a 68030 and an X-Surf in
   Zorro II;
-- the network-install CD, [`amix-1.1.2-netinstall.iso`](../downloads/index.md#media). It starts like
+- the network-install CD, [`amix-1.1.4-netinstall.iso`](../downloads/index.md#media). It starts like
   the [install CD](cd.md): with the boot floppies or the Z3660 boot disk, or by itself through an
   A4091 boot ROM that carries a CD filesystem;
 - a target disk on a supported controller, which is erased. The full set needs 1 GiB; on a

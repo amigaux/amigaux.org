@@ -1,23 +1,24 @@
 ## Downloads
 
-<p class="rc" markdown="span">**amigaux 1.1.2**, its install media released %DATE_MEDIA_1_1_2%: the
-[release on GitHub](https://github.com/amigaux/amix-media/releases/tag/1.1.2).
-Tested in emulation only: the installer in seven set-ups (the install CD on a Z3660 with a 68060
-and on an A3000 with a 68030; the boot floppies with the CD onto an IDE disk, on both lines; the
-Z3660 boot disk; the network install with the full set, on both lines) and each of the six
-ready-made images, every one passing all ten of its checks. The VA2000 and ZZ9000 drivers are not
-yet tested on real cards.</p>
+<p class="rc" markdown="span">**amigaux 1.1.4**, released %DATE_1_1_4%: the
+[release on GitHub](https://github.com/amigaux/amix-media/releases/tag/1.1.4).
+Tested in emulation only: the install CD on both lines (an A4000 with a Z3660, an A3000 with a
+68030), the network installer on both lines, the 68030 boot floppies onto an A4000's IDE port, the
+Z3660 boot disk, and each of the six ready-made images, every install passing its checks. Every
+installed system carries the MNT ZZ9000 Ethernet driver, tested in emulation only, never on a real
+card; the VA2000 driver is not yet tested on a real card either.</p>
 
-The 1.1.2 files replace the 1.1.1 files. A system already installed from 1.1 or 1.1.1 does not need
-them: it takes 1.1.2 in place through `apkg` ([upgrading](../release-notes/1.1.2.md#upgrade)).
+The 1.1.4 files replace the 1.1.2 files. A system already installed does not need them: it takes
+1.1.4 in place through `apkg` ([upgrading](../release-notes/1.1.4.md#upgrade)).
 
 amigaux 1.1 is a clean install: it replaces a 1.0 system, it does not upgrade it. Coming from 1.0?
 Read [Coming from 1.0](../install/from-1.0.md) first. From 1.1 on, later releases upgrade an
 installed 1.1 system in place, with its packages through `apkg`: 1.1 is the last release that only
 installs clean.
 
-Bring your own Kickstart ROM image; none is included. Checksums for every file:
-[`SHA256SUMS`](%MEDIA_1_1_2%/SHA256SUMS), and [how to check them](verify.md).
+Bring your own Kickstart ROM image; none is included. Checksums for every 1.1.4 file:
+[`SHA256SUMS`](%MEDIA_1_1_4%/SHA256SUMS), and [how to check them](verify.md); the kit and the
+firmware below are in the 1.1.2 release's [`SHA256SUMS`](%MEDIA_1_1_2%/SHA256SUMS).
 
 ### Disk images {#images}
 
@@ -30,12 +31,12 @@ from the [install CD](#media), which lays a disk wherever you choose.
 
 | File | What | Size |
 |---|---|---|
-| <span id="k46"></span>[`amix-1.1.2-k46-4g.zip`](%MEDIA_1_1_2%/amix-1.1.2-k46-4g.zip) | 68060 image — A3000, A4000 or A4000T with a Z3660 and a real 68060 or 68LC060; boots from the Z3660's SCSI unit 6; tested in emulation only, with a Z3660 | <span class="num">93.1 MB</span> |
-| <span id="k30"></span>[`amix-1.1.2-k30-4g.zip`](%MEDIA_1_1_2%/amix-1.1.2-k30-4g.zip) | 68030 image — an A3000, the disk at SCSI id 6 on its own controller; tested in emulation only, on an A3000 with an A4091 fitted | <span class="num">92.9 MB</span> |
-| <span id="ide"></span>[`amix-1.1.2-k46-ide-2g.zip`](%MEDIA_1_1_2%/amix-1.1.2-k46-ide-2g.zip) | IDE image, 68040/68060 — the IDE master of an A1200 or A4000, on a CF or SD card of 2 GB or more; tested in emulation only, on an A4000 with a Z3660 | <span class="num">87.6 MB</span> |
-| [`amix-1.1.2-k30-ide-2g.zip`](%MEDIA_1_1_2%/amix-1.1.2-k30-ide-2g.zip) | IDE image, 68030 — the same, with a 68030; tested in emulation only, on an A4000 with a 68030 | <span class="num">87.3 MB</span> |
-| <span id="buddha"></span>[`amix-1.1.2-k46-buddha-2g.zip`](%MEDIA_1_1_2%/amix-1.1.2-k46-buddha-2g.zip) | Buddha image, 68040/68060 — the master on the first port of a Buddha, on a CF or SD card or a disk of 2 GB or more; tested in emulation only, the Buddha beside a Z3660: [on a Buddha](../install/ide-disk.md#buddha) | <span class="num">87.7 MB</span> |
-| [`amix-1.1.2-k30-buddha-2g.zip`](%MEDIA_1_1_2%/amix-1.1.2-k30-buddha-2g.zip) | Buddha image, 68030 — the same, with a 68030; tested in emulation only, the Buddha alone | <span class="num">87.5 MB</span> |
+| <span id="k46"></span>[`amix-1.1.4-k46-4g.zip`](%MEDIA_1_1_4%/amix-1.1.4-k46-4g.zip) | 68060 image — A3000, A4000 or A4000T with a Z3660 and a real 68060 or 68LC060; boots from the Z3660's SCSI unit 6; tested in emulation only | <span class="num">79.8 MB</span> |
+| <span id="k30"></span>[`amix-1.1.4-k30-4g.zip`](%MEDIA_1_1_4%/amix-1.1.4-k30-4g.zip) | 68030 image — an A3000, the disk at SCSI id 6 on its own controller; tested in emulation only | <span class="num">79.5 MB</span> |
+| <span id="ide"></span>[`amix-1.1.4-k46-ide-2g.zip`](%MEDIA_1_1_4%/amix-1.1.4-k46-ide-2g.zip) | IDE image, 68040/68060 — the IDE master of an A1200 or A4000, on a CF or SD card of 2 GB or more; tested in emulation only | <span class="num">74.3 MB</span> |
+| [`amix-1.1.4-k30-ide-2g.zip`](%MEDIA_1_1_4%/amix-1.1.4-k30-ide-2g.zip) | IDE image, 68030 — the same, with a 68030; tested in emulation only | <span class="num">74.1 MB</span> |
+| <span id="buddha"></span>[`amix-1.1.4-k46-buddha-2g.zip`](%MEDIA_1_1_4%/amix-1.1.4-k46-buddha-2g.zip) | Buddha image, 68040/68060 — the master on the first port of a Buddha, on a CF or SD card or a disk of 2 GB or more; tested in emulation only: [on a Buddha](../install/ide-disk.md#buddha) | <span class="num">74.3 MB</span> |
+| [`amix-1.1.4-k30-buddha-2g.zip`](%MEDIA_1_1_4%/amix-1.1.4-k30-buddha-2g.zip) | Buddha image, 68030 — the same, with a 68030; tested in emulation only | <span class="num">74.0 MB</span> |
 
 </div>
 
@@ -43,6 +44,8 @@ Next: [write the image](write-image.md), then [install](../install/index.md).
 
 ### Z3660 SD card kit {#kit}
 
+The kit is 1.1.2's; 1.1.4 has none. Its disks are 1.1.2's: put the 1.1.4 68060 image in place of
+its system disk, or let the 1.1.2 system take 1.1.4 with `apkg` ([upgrading](../release-notes/1.1.4.md#upgrade)).
 Everything a Z3660's microSD card needs for 1.1.2, in two folders, one per partition: the firmware
 CDEB9618 with upstream's stock start-up loader, the settings and presets, and the disks: the ready
 installed 68060 system (the same as the 68060 image), the Z3660 boot disk, the network installer
@@ -87,13 +90,13 @@ One install CD for every machine and both lines, and three ways to start it:
 
 | File | What | Size |
 |---|---|---|
-| [`amix-1.1.2-install.iso`](%MEDIA_1_1_2%/amix-1.1.2-install.iso) | Install CD — every supported machine, the A1200 among them; the 68060 and the 68030 line | <span class="num">131.1 MB</span> |
-| [`amix-1.1.2-netinstall.iso`](%MEDIA_1_1_2%/amix-1.1.2-netinstall.iso) | Network-install CD — starts like the install CD, takes the packages from the repository | <span class="num">16.5 MB</span> |
-| [`amix-1.1.2-boot-k46-1.adf`](%MEDIA_1_1_2%/amix-1.1.2-boot-k46-1.adf) | Boot floppy 1, 68040/68060 — starts the install CD | <span class="num">880 KB</span> |
-| [`amix-1.1.2-boot-k46-2.adf`](%MEDIA_1_1_2%/amix-1.1.2-boot-k46-2.adf) | Boot floppy 2, 68040/68060 | <span class="num">880 KB</span> |
-| [`amix-1.1.2-boot-k30-1.adf`](%MEDIA_1_1_2%/amix-1.1.2-boot-k30-1.adf) | Boot floppy 1, 68030 line — starts the install CD | <span class="num">880 KB</span> |
-| [`amix-1.1.2-boot-k30-2.adf`](%MEDIA_1_1_2%/amix-1.1.2-boot-k30-2.adf) | Boot floppy 2, 68030 line | <span class="num">880 KB</span> |
-| [`amix-1.1.2-boot-z3660.hdf`](%MEDIA_1_1_2%/amix-1.1.2-boot-z3660.hdf) | Z3660 boot disk — starts the install CD from the Z3660's SD card | <span class="num">14.0 MB</span> |
+| [`amix-1.1.4-install.iso`](%MEDIA_1_1_4%/amix-1.1.4-install.iso) | Install CD — every supported machine, the A1200 among them; the 68060 and the 68030 line | <span class="num">121.2 MB</span> |
+| [`amix-1.1.4-netinstall.iso`](%MEDIA_1_1_4%/amix-1.1.4-netinstall.iso) | Network-install CD — starts like the install CD, takes the packages from the repository | <span class="num">17.0 MB</span> |
+| [`amix-1.1.4-boot-k46-1.adf`](%MEDIA_1_1_4%/amix-1.1.4-boot-k46-1.adf) | Boot floppy 1, 68040/68060 — starts the install CD | <span class="num">880 KB</span> |
+| [`amix-1.1.4-boot-k46-2.adf`](%MEDIA_1_1_4%/amix-1.1.4-boot-k46-2.adf) | Boot floppy 2, 68040/68060 | <span class="num">880 KB</span> |
+| [`amix-1.1.4-boot-k30-1.adf`](%MEDIA_1_1_4%/amix-1.1.4-boot-k30-1.adf) | Boot floppy 1, 68030 line — starts the install CD | <span class="num">880 KB</span> |
+| [`amix-1.1.4-boot-k30-2.adf`](%MEDIA_1_1_4%/amix-1.1.4-boot-k30-2.adf) | Boot floppy 2, 68030 line | <span class="num">880 KB</span> |
+| [`amix-1.1.4-boot-z3660.hdf`](%MEDIA_1_1_4%/amix-1.1.4-boot-z3660.hdf) | Z3660 boot disk — starts the install CD from the Z3660's SD card | <span class="num">14.0 MB</span> |
 
 </div>
 
@@ -102,8 +105,8 @@ network install: [Network install](../install/network.md).
 
 ### Z3660 firmware {#z3660}
 
-We recommend Z3660 firmware CDEB9618, unchanged from 1.1; 1.1.2 also runs on the stock firmware,
-1.03 BETA 21, without its fixes. Its source is the branch
+We recommend Z3660 firmware CDEB9618, unchanged from 1.1, in the 1.1.2 release's files; 1.1.4
+also runs on the stock firmware, 1.03 BETA 21, without its fixes. Its source is the branch
 [`amix-1.1`](https://github.com/jusii/Z3660-amix/tree/amix-1.1) of the firmware's repository. What
 it fixes, and putting it on the card: [Z3660 SD card](../install/z3660-sd.md#firmware).
 
@@ -116,5 +119,6 @@ it fixes, and putting it on the card: [Z3660 SD card](../install/z3660-sd.md#fir
 
 </div>
 
-The 1.1.1 files stay on [GitHub](https://github.com/amigaux/amix-media/releases/tag/1.1.1), and the
-1.1 files [too](https://github.com/amigaux/amix-media/releases/tag/1.1). The 1.0 files stay at [`/files/1.0/`](https://amigaux.org/files/1.0/SHA256SUMS).
+The 1.1.2 files stay on [GitHub](https://github.com/amigaux/amix-media/releases/tag/1.1.2), the
+1.1.1 files [too](https://github.com/amigaux/amix-media/releases/tag/1.1.1), and the 1.1 files
+[as well](https://github.com/amigaux/amix-media/releases/tag/1.1). The 1.0 files stay at [`/files/1.0/`](https://amigaux.org/files/1.0/SHA256SUMS).

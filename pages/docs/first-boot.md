@@ -16,6 +16,7 @@ is still starting are lost.
 | `What is this machine's network domain? []` | <kbd>RETURN</kbd>, or your domain |
 | (time zone menu) | <kbd>RETURN</kbd> keeps the default, or the number of your zone |
 | `Do you want to configure networking? [y]` | <kbd>RETURN</kbd> |
+| `Station address of zzn0? [card]` | asked only with a ZZ9000, from 1.1.4: <kbd>RETURN</kbd> keeps the card's own; with another ZZ9000 on the network, type one such as `02:66:01:00:00:03`, which takes effect from the next start |
 | `Use DHCP to configure the network? [y]` | <kbd>RETURN</kbd> if your network has a DHCP server; **n** for a fixed address (below) |
 | `What is the package repository host? [pkg.amigaux.org]` | <kbd>RETURN</kbd> |
 | `Would you like to assign a password to all of the system accounts? [y]` | <kbd>RETURN</kbd>, then the password twice: this is root's |
@@ -30,7 +31,8 @@ is still starting are lost.
 
 </div>
 
-Without a network card (an A2065 or the Z3660's), the network questions are skipped. A card fitted
+Without a network card (an A2065, the Z3660's, an X-Surf, or from 1.1.4 a ZZ9000), the network
+questions are skipped. A card fitted
 later asks a DHCP server for its address at its first boot.
 
 DHCP also sets the name servers (`/etc/resolv.conf`). If your DHCP server gives none, `apkg` cannot

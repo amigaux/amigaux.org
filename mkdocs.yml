@@ -67,10 +67,12 @@ extra:
     MEDIA_1_1: https://github.com/amigaux/amix-media/releases/download/1.1   # the 1.1 release files
     MEDIA_1_1_1: https://github.com/amigaux/amix-media/releases/download/1.1.1   # the 1.1.1 release files
     MEDIA_1_1_2: https://github.com/amigaux/amix-media/releases/download/1.1.2   # the 1.1.2 release files
+    MEDIA_1_1_4: https://github.com/amigaux/amix-media/releases/download/1.1.4   # the 1.1.4 release files
     DATE_1_1_1: '2026-11-15'   # the 1.1.1 release date
     DATE_1_1_2: '2026-11-16'   # the 1.1.2 release date
     DATE_MEDIA_1_1_2: '2026-11-17'   # the 1.1.2 install media's release date
     DATE_1_1_3: '2026-11-27'   # the 1.1.3 release date
+    DATE_1_1_4: '<span class="ph">PLACEHOLDER: the 1.1.4 release date</span>'   # SET AT RELEASE: the 1.1.4 release date (packages and media)
   nav_primary: 4
   footer_extra:                # in the footer only, not the bar
     - {title: Licences, url: licences/}

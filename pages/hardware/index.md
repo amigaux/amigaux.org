@@ -1,6 +1,9 @@
 ## Supported hardware
 
 An MMU is required: the stock A4000's 68EC030 and the 68000/68020 Amigas cannot run Amiga UNIX.
+On the 68030 line a floating-point unit, a 68881 or 68882, is required too: Commodore's own
+programs, the C compiler `cc` among them, are built for it and do not run on a 68030 without one.
+On the 68040/68060 line a 68LC060 runs them through the kernel's floating-point emulation.
 
 Labels: <span class="tier t-hw">Supported · hardware</span> tested on real machines;
 <span class="tier t-emu">Supported · emulation</span> tested in an emulator only;
@@ -37,7 +40,7 @@ other setup installs from the [install CD](../install/cd.md).
 | Setup | Status | Notes |
 |---|---|---|
 | A3000, the disk on its own SCSI | <span class="tier t-emu">Supported · emulation</span> | |
-| A4000 with a full 68030 (MMU) card and an A4091 | <span class="tier t-emu">Supported · emulation</span> | A4091 ROM 40.13 |
+| A4000 with a full 68030 card (MMU and a 68881/68882) and an A4091 | <span class="tier t-emu">Supported · emulation</span> | A4091 ROM 40.13 |
 | The Z3660 in 68030 mode | <span class="tier t-emu">Supported · emulation</span> | the 68030 kernel with its system on the Z3660, from the install CD; the 68030 image does not boot there |
 
 </div>
@@ -58,8 +61,8 @@ other setup installs from the [install CD](../install/cd.md).
 
 The accelerator needs an MMU, and its fast memory must sit below 1 GiB. The system disk is the
 master on the A1200's own IDE port; install from the [install CD](../install/cd.md) on the IDE
-slave, started from the boot floppies: the 68030 pair (`amix-1.1.2-boot-k30-1/-2.adf`) for a 68030 card,
-the 68040/68060 pair (`amix-1.1.2-boot-k46-1/-2.adf`) for a 68040.
+slave, started from the boot floppies: the 68030 pair (`amix-1.1.4-boot-k30-1/-2.adf`) for a 68030 card,
+the 68040/68060 pair (`amix-1.1.4-boot-k46-1/-2.adf`) for a 68040.
 Or write an [IDE image](../install/ide-disk.md) to a CF or SD card for the master. The network
 install needs a network card 1.1 drives; on
 an A1200 that means an A2065 on a Zorro busboard (networking works in emulation; the
@@ -133,7 +136,7 @@ slave 0.
 | Z3660: Ethernet, `zen0` | `z3660eth` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line, with DHCP (an A4000T) or a fixed address; 68030 mode as the disks. No emulator has this card |
 | Z3660: graphics (RTG) | `z3660rtg` | <span class="tier t-hw">Supported · hardware</span> on both lines, from [1.1.2](../release-notes/1.1.2.md). In the Z3660's 68030 mode, with `z3660rtg` 1.1.2-3: on an A4000T the graphics are found with no setting, and X came up at 1024x768 and ended cleanly. On the 68060 line, with the final 1.1.2 packages from one plain `apkg upgrade`: on an A4000D the graphics attach by AutoConfig, and `xstart` brought the default session up on them at 1024x768. Modes 640x480, 800x600, 1024x768, 1280x720, 1280x800, 1280x1024 and 1920x1080, 16-bit colour only. Needs the Z3660's RTG AutoConfig off (its default) and the `monsw` module: [X and RTG](../docs/x11.md) |
 | MNT ZZ9000: graphics (RTG) | `z3660rtg`, from [1.1.2](../release-notes/1.1.2.md) | <span class="tier t-emu">Supported · emulation</span>, both lines, in Zorro II or Zorro III, alone or beside a Z3660 as its second card (`/dev/zz9001`); not yet on a real card. A Zorro III card on the 68030 line needs 1.1.2's 68030 kernel |
-| MNT ZZ9000: Ethernet, `zzn0` | `zz9knet`, from [2026-11-29](../release-notes/2026-11-29.md) | <span class="tier t-emu">Supported · emulation</span>, both lines, in Zorro II or Zorro III: tested in emulation only, never on a real card. Polled by default, or on the card's interrupt (`intr=6`, or `intr=2`). Every card has the same station address until `mac=` gives it its own: [setting it up](../release-notes/2026-11-29.md#zz9knet), [without a network](../release-notes/2026-11-29.md#zz9knet-offline) |
+| MNT ZZ9000: Ethernet, `zzn0` | `zz9knet`, from [2026-11-29](../release-notes/2026-11-29.md); on every system installed from [1.1.4](../release-notes/1.1.4.md) | <span class="tier t-emu">Supported · emulation</span>, both lines, in Zorro II or Zorro III: tested in emulation only, never on a real card. From 1.1.0-1 (1.1.4) it works with both firmware lines, MNT's own and BlitterStudio's 2.8.0–2.9.1. Polled by default, or on the card's interrupt (`intr=6`, or `intr=2`). Every card has the same station address until `mac=` gives it its own: [setting it up](../release-notes/2026-11-29.md#zz9knet), [without a network](../release-notes/2026-11-29.md#zz9knet-offline) |
 | MNT VA2000: graphics (RTG) | `va2000`, from [1.1.2](../release-notes/1.1.2.md) | Not yet on a real card: the VA2000 cannot be emulated, so only the install and a boot with no card fitted are tested, on both lines. The packages install its card file `/etc/display.d/va2000`, so `xstart` starts X on it (`Xrtg -card va2000`); beside another card, `card` in `/etc/display` chooses. The console stays on the Amiga's own display. Needs the card's firmware 5 or later |
 | A4091 SCSI | `a4091` | <span class="tier t-emu">Supported · emulation</span>, both lines; the system disk can sit behind it. With a boot ROM that carries a CD filesystem it boots the [install CD](../install/cd.md) by itself (tested in emulation) |
 | A4092 SCSI | `a4091` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line, as the system disk or beside the Z3660; <span class="tier t-emu">Supported · emulation</span> on the 68030 line. Its ROM does not boot the [install CD](../install/cd.md): start from the boot floppies or the Z3660 boot disk, then install from a CD drive on it (tested on an A4000) |
@@ -144,7 +147,7 @@ slave 0.
 | X-Surf-100 (Zorro II or Zorro III) and X-Surf Ethernet, `xsf0` | `xsurf`, from 1.1.1 | <span class="tier t-emu">Supported · emulation</span>, both lines, tested by us with DHCP or a fixed address. Users report an X-Surf-100 working on real hardware with 1.0.0-3 in two A4000D machines, each with a CyberStorm 68060: one with DHCP and traffic both ways, the other in Zorro III with the system disk on a Buddha, with DHCP, ping, telnet and ftp, after a first report of it failing that was a bad solder joint on the card, not the driver. From [1.1.2](../release-notes/1.1.2.md) (1.0.0-4, run in emulation only) it reads the X-Surf-100's link, and `xsf` prints the board, the link and the counters: [networking](../docs/networking.md) |
 | A2065 Ethernet, `aen0` | in the kernels | <span class="tier t-emu">Supported · emulation</span>, both lines, with a fixed address; DHCP ran in emulation with an earlier kernel, not yet with 1.1's |
 | A4000 Gayle IDE | `gayle` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line (the system disk on the IDE port, or beside the Z3660 or an A4092; an ATAPI CD-ROM as slave); <span class="tier t-emu">Supported · emulation</span> on the 68030 line. A CF card works as the master only. A4000T untested; A600 planned; the A1200's own IDE port: [above](#the-a1200). Installing onto it: the master only; tested in emulation (A1200 and A4000), not yet on real hardware. |
-| CD-ROM (ISO 9660 with Rock Ridge) | `cdfs` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line (an ATAPI drive on the IDE port); <span class="tier t-emu">Supported · emulation</span> on the 68030 line. Read-only, for reading discs: never the system disk. Joliet, UDF and HFS untested. Installed on every 1.1 system; it loads at the first CD mount, so a machine without a CD drive spends no memory on it. Mount by card and unit, e.g. `mount -F cdfs 1,5 /cdrom` |
+| CD-ROM (ISO 9660 with Rock Ridge or Joliet) | `cdfs` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line (an ATAPI drive on the IDE port); <span class="tier t-emu">Supported · emulation</span> on the 68030 line. Read-only, for reading discs: never the system disk. Joliet names work too (tested in emulation); a disc with neither Rock Ridge nor Joliet shows only short upper-case names. UDF and HFS untested. Installed on every 1.1 system; it loads at the first CD mount, so a machine without a CD drive spends no memory on it. Mount by card and unit, e.g. `mount -F cdfs 1,5 /cdrom` |
 | Paula sound | `paula` | <span class="tier t-emu">Supported · emulation</span>: [Sound](../docs/sound.md) |
 
 </div>

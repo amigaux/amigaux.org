@@ -22,14 +22,14 @@ the emulated disk's image, at id 6. Everything on the disk is lost.
 **Linux:** find the disk with `lsblk`, then, with the disk at `/dev/sdX`:
 
 ```
-sudo dd if=amix-1.1.2-k30-4g.img of=/dev/sdX bs=4M conv=fsync status=progress
+sudo dd if=amix-1.1.4-k30-4g.img of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 **macOS:** find the disk with `diskutil list`, then, with the disk at `/dev/diskN`:
 
 ```
 diskutil unmountDisk /dev/diskN
-sudo dd if=amix-1.1.2-k30-4g.img of=/dev/rdiskN bs=4m
+sudo dd if=amix-1.1.4-k30-4g.img of=/dev/rdiskN bs=4m
 ```
 
 **Windows:** use a raw disk-image writer, for example Win32 Disk Imager, and pick the whole disk.
@@ -44,12 +44,12 @@ which then goes on the IDE port as the master; the rest of a larger card stays u
 on the card is lost.
 
 ```
-sudo dd if=amix-1.1.2-k46-ide-2g.img of=/dev/sdX bs=4M conv=fsync status=progress
+sudo dd if=amix-1.1.4-k46-ide-2g.img of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
-Use `amix-1.1.2-k30-ide-2g.img` for a 68030. On macOS and Windows, as for the 68030 image above.
+Use `amix-1.1.4-k30-ide-2g.img` for a 68030. On macOS and Windows, as for the 68030 image above.
 Then [install](../install/ide-disk.md).
 
-The Buddha images, `amix-1.1.2-k46-buddha-2g.img` and `amix-1.1.2-k30-buddha-2g.img`, are written
+The Buddha images, `amix-1.1.4-k46-buddha-2g.img` and `amix-1.1.4-k30-buddha-2g.img`, are written
 the same way, to a disk or card that then goes on the Buddha's first port as the master:
 [on a Buddha](../install/ide-disk.md#buddha).

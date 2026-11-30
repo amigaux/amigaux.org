@@ -5,7 +5,7 @@ title: "What's new in amigaux"
 ## What's new
 
 New packages and features, one line each, newest release first. Fixes and the rest are in the
-release notes: [2026-11-29](../release-notes/2026-11-29.md), [1.1.3](../release-notes/1.1.3.md),
+release notes: [1.1.4](../release-notes/1.1.4.md), [2026-11-29](../release-notes/2026-11-29.md), [1.1.3](../release-notes/1.1.3.md),
 [1.1.2](../release-notes/1.1.2.md), [1.1.1](../release-notes/1.1.1.md), [1.1](../release-notes/1.1.md).
 
 ### Coming to 1.1 as packages {#packages}
@@ -30,6 +30,32 @@ Plans, with no dates; they may change.
 - Shared libraries for the rest of the packages, to save memory and disk; X11, Motif and CDE
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
+
+### 1.1.4
+
+A point release with new install media and ready images, released %DATE_1_1_4%. Its packages go
+into the 1.1 repository (`http://pkg.amigaux.org/1.1`), and an installed 1.1 system takes them in
+place with `apkg` ([upgrading](../release-notes/1.1.4.md#upgrade)). The ZZ9000 Ethernet is tested in
+emulation only, never on a real card.
+
+- The MNT ZZ9000's Ethernet on every new install, from the install CD, the boot floppies, the
+  Z3660 boot disk, the network installer and the ready images; the first-boot dialog offers `zzn0`
+  and asks for its station address (`zz9knet-k30`, `zz9knet-k46` 1.1.0-1).
+  [Release notes](../release-notes/1.1.4.md#media)
+- `zz9knet` 1.1.0-1 works with both ZZ9000 firmware lines, MNT's own and BlitterStudio's
+  2.8.0–2.9.1, and no longer loses received frames on firmware 2.8 and later; with thanks to
+  pete02a.
+- The socket libraries without their memory leak on every new install (`libsockfix` 1.0-1);
+  an upgraded system adds them with `apkg install libsockfix`.
+- `kbootset` 1.1.0.261130-48: knows the ZZ9000 Ethernet, and removes the stale
+  `/etc/netstat_data` when it writes a new kernel.
+- `apkg` 0.3.18: a real description for each kernel module package in `info`, `list` and `search`;
+  a CD repository on `/cdrom` that an upgrade would lay over is refused, with `/cd` named instead;
+  a CD without Rock Ridge or Joliet names is named as such.
+- `dropbear` 2026.94-7: a command run over SSH finds the programs a login does, in the stock
+  order.
+- The install media: the swap question on an 8 MB 68030 warns past 107 MB, what the kernel can
+  use there; the network installer's RAM disk on the 68040/68060 line grows to 6.5 MiB.
 
 ### Packages of 2026-11-29 {#2026-11-29}
 

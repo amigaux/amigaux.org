@@ -16,10 +16,10 @@ Each network card is an interface, named by its driver and a number from 0. Use 
 
 | Name | What it is | Driver | Bus | Tested |
 |---|---|---|---|---|
-| `zen0` | the Z3660's own Ethernet | `z3660eth-k46` or `-k30`, in every system installed from the 1.1.1 or 1.1.2 files | on the Z3660 | on real hardware, on the 68060 line, with DHCP and with a fixed address |
-| `zzn0` | an MNT ZZ9000's Ethernet; a second card is `zzn1` | `zz9knet-k46` or `-k30`, from the [2026-11-29 packages](../release-notes/2026-11-29.md#zz9knet) | Zorro II or Zorro III | in emulation only, on both lines; never on a real card |
+| `zen0` | the Z3660's own Ethernet | `z3660eth-k46` or `-k30`, in every system installed from the 1.1.1, 1.1.2 or 1.1.4 files | on the Z3660 | on real hardware, on the 68060 line, with DHCP and with a fixed address |
+| `zzn0` | an MNT ZZ9000's Ethernet; a second card is `zzn1` | `zz9knet-k46` or `-k30`, from the [2026-11-29 packages](../release-notes/2026-11-29.md#zz9knet), in every system installed from the [1.1.4](../release-notes/1.1.4.md) files | Zorro II or Zorro III | in emulation only, on both lines; never on a real card |
 | `aen0` | an A2065 | in both kernels | Zorro II | in emulation only, on both lines, with a fixed address |
-| `xsf0` | an X-Surf-100 or an X-Surf; a second board is `xsf1` (not yet tested) | `xsurf-k46` or `-k30`, from [1.1.1](../release-notes/1.1.1.md), in every system installed from the 1.1.1 or 1.1.2 files | X-Surf-100: Zorro II or Zorro III; X-Surf: Zorro II | in emulation only, on both lines, with DHCP and with a fixed address |
+| `xsf0` | an X-Surf-100 or an X-Surf; a second board is `xsf1` (not yet tested) | `xsurf-k46` or `-k30`, from [1.1.1](../release-notes/1.1.1.md), in every system installed from the 1.1.1, 1.1.2 or 1.1.4 files | X-Surf-100: Zorro II or Zorro III; X-Surf: Zorro II | in emulation only, on both lines, with DHCP and with a fixed address |
 | `lo0` | the loopback, `127.0.0.1` | in both kernels | | always up; it needs no line |
 
 </div>
@@ -70,7 +70,7 @@ again.
 
 ### An X-Surf {#x-surf}
 
-- **A system installed from the 1.1.1 or 1.1.2 files:** the driver is already there. The first boot
+- **A system installed from the 1.1.1, 1.1.2 or 1.1.4 files:** the driver is already there. The first boot
   offers the card as `xsf0`, with DHCP or a fixed address.
 - **A card fitted later to such a system:** with the `* dhcp` line it comes up by DHCP at the
   next boot. Otherwise add a line for `xsf0`, DHCP or a fixed address as above; check it with

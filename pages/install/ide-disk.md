@@ -5,8 +5,8 @@ title: "Install: IDE disk"
 ## Install: IDE disk
 
 An A1200 or an A4000, with the system on a CF or SD card as the master on the machine's own IDE
-port. Two images, one for each line: `amix-1.1.2-k46-ide-2g` for a 68040 or 68060,
-`amix-1.1.2-k30-ide-2g` for a 68030.
+port. Two images, one for each line: `amix-1.1.4-k46-ide-2g` for a 68040 or 68060,
+`amix-1.1.4-k30-ide-2g` for a 68030.
 
 <span class="tier t-emu">Supported · emulation</span> Tested in emulation only:
 
@@ -23,10 +23,11 @@ OPEN LOOK desktop. On the disk: the root (1671 MiB), swap (64 MiB) and the boot 
 
 - the [IDE image](../downloads/index.md#ide) for your processor, unzipped: 1800 MiB;
 - a CF or SD card of 2 GB or more, with an adapter for the IDE port;
-- on an A1200, an accelerator with an MMU and its fast memory below 1 GiB; with memory above it,
+- on an A1200, an accelerator with an MMU (a 68030 also with a 68881 or 68882 floating-point
+  unit) and its fast memory below 1 GiB; with memory above it,
   as on a Blizzard 1260, the boot loader stops with `no fast memory below 0x40000000`;
 - on an A4000, a 68040 or 68060 card (tested: the Z3660; the A3640 is untested) or a full 68030
-  card with an MMU: not the stock A4000/030 card, a 68EC030 with no MMU
+  card with an MMU and a 68881 or 68882: not the stock A4000/030 card, a 68EC030 with no MMU
   ([hardware](../hardware/index.md));
 - the Kickstart ROM for your machine, from your own ROMs.
 
@@ -56,8 +57,8 @@ Stuck? Report it in [%SUPPORT_REPO%](%SUPPORT_ISSUES%); see [Support](../about/i
 ### On a Buddha {#buddha}
 
 From [1.1.1](../release-notes/1.1.1.md): a ready-made image for the master on the first port of an
-Individual Computers Buddha, one for each line: `amix-1.1.2-k46-buddha-2g` for a 68040 or 68060,
-`amix-1.1.2-k30-buddha-2g` for a 68030.
+Individual Computers Buddha, one for each line: `amix-1.1.4-k46-buddha-2g` for a 68040 or 68060,
+`amix-1.1.4-k30-buddha-2g` for a 68030.
 
 <span class="tier t-emu">Supported · emulation</span> Tested in emulation only: the 68040/68060
 image with the Buddha beside a Z3660, the 68030 image with the Buddha alone.

@@ -58,6 +58,9 @@ Every 1.1 install has these packages from its first boot. The essential ones can
 - `libcfix`: the system's C library (`libc.so.1`) with two memory-allocation faults fixed: a
   program that ran short of memory could have its data overwritten without any error (Vim saved
   files with lines missing). Essential.
+- `libsockfix`, from 1.1.4: the socket libraries without the memory they lost on every reused
+  socket or accept, under their stock names; removing it puts the stock files back. A system
+  installed before 1.1.4 adds it with `apkg install libsockfix`.
 - `rdate`: sets the clock from a time server (SNTP or the older time protocol). The base system's
   clock sync runs it at boot and hourly; there is nothing to configure.
 - `syslog`: starts the system log at boot, from the original `/etc/syslog.conf`; `syslogd=no` in
