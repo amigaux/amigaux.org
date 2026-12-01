@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-01 — amix-base 1.0-41
+
+X on a graphics card starts as root only: the X page says so and gains a Starting CDE section
+(xstart -dtlogin, start dtlogin at boot, leaving with EXIT, the three harmless boot lines of
+1.0-40); known issues and the 1.1.4 notes list the silent fall-back to the Amiga's own display,
+fixed by amix-base 1.0-41. The 68030 image boots on a Z3660 as unit 6 or after moving the system
+disk, whose step now gives the Z3660's id (tested in emulation only). The ZZ9000 graphics row and
+the X page note a user's report of X on a real card. The man pages are built from the package
+tree with amix-base 1.0-41: xstart(1) and display.d(4).
+
 ## 2026-11-30 — 1.1.4
 
 The 1.1.4 pages: the release notes; the downloads with the 1.1.4 media, images, sizes and SHA-256
@@ -14,7 +24,7 @@ listed as working. The offline ZZ9000 install names the 1.1.4 files and apkg's /
 pkg.amigaux.org answers / and /1.1/ with short pages in place of the 403: what the host is, where
 the 1.1 packages are, a link to amigaux.org, and, for a 1.0 system, that 1.1 is a clean install
 (Coming from 1.0). The pages live in server/pkg-index/ and are installed outside the package tree;
-catalog and package URLs answer exactly as before. Not on the server yet.
+catalog and package URLs answer exactly as before. Installed on the server.
 
 ## 2026-11-29
 
