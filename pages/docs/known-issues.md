@@ -137,6 +137,12 @@ title: "Known issues"
 - **X on the Z3660's RTG needs X11R6.3**: the *x11* set from the install CD, the *full* set over
   the network, or `apkg install x11r6.3`. On a standard install `xstart` uses the Amiga's own
   display: [X and RTG](x11.md).
+- **X on a graphics card starts as root only.** As an ordinary user, `xstart` on 1.1.4 passes over
+  the Z3660, ZZ9000 or VA2000 without saying so and starts the Amiga's own display's X server,
+  whose screen is behind the console. The console text stays and no prompt comes back. Left
+  Alt-Esc shows that screen; ending its `twm` ends the session. Start X as root, or use CDE's login
+  screen, where you log in as yourself: [starting CDE](x11.md#cde-start). Fixed in `amix-base`
+  1.0-41 (`apkg update`, then `apkg upgrade`): `xstart` then stops and says why.
 - **CDE programs run as root leave a `/.dt` directory**, and the login screen can then hang. Run
   them as an ordinary user.
 - **On a rare login the CDE desktop comes up without the File Manager.** Log out and log in again;
