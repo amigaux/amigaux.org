@@ -35,7 +35,8 @@ Z3660 firmware: we recommend CDEB9618, from the 1.1 release; 1.1 also runs on th
 The 68030 image is for the A3000: it boots from SCSI id 6 on the A3000's own controller. Every
 other setup installs from the [install CD](../install/cd.md). Its boot generation names the A3000's
 controller as the root's, so on a Z3660 in 68030 mode the image boots only as the Z3660's unit 6;
-on another unit, only after [moving the system disk](#moving-disk) to the Z3660.
+on another unit, only after [moving the system disk](#moving-disk) to the Z3660 (tested in
+emulation only).
 
 <div class="tbl" markdown>
 
@@ -43,7 +44,7 @@ on another unit, only after [moving the system disk](#moving-disk) to the Z3660.
 |---|---|---|
 | A3000, the disk on its own SCSI | <span class="tier t-emu">Supported · emulation</span> | |
 | A4000 with a full 68030 card (MMU and a 68881/68882) and an A4091 | <span class="tier t-emu">Supported · emulation</span> | A4091 ROM 40.13 |
-| The Z3660 in 68030 mode | <span class="tier t-emu">Supported · emulation</span> | the 68030 kernel with its system on the Z3660, from the install CD; the 68030 image boots there only as unit 6, or after [moving the system disk](#moving-disk) |
+| The Z3660 in 68030 mode | <span class="tier t-emu">Supported · emulation</span> | the 68030 kernel with its system on the Z3660, from the install CD; the 68030 image boots there only as unit 6, or after [moving the system disk](#moving-disk) (in emulation) |
 
 </div>
 
