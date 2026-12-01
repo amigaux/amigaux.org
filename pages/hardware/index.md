@@ -33,7 +33,9 @@ Z3660 firmware: we recommend CDEB9618, from the 1.1 release; 1.1 also runs on th
 ### The 68030 line
 
 The 68030 image is for the A3000: it boots from SCSI id 6 on the A3000's own controller. Every
-other setup installs from the [install CD](../install/cd.md).
+other setup installs from the [install CD](../install/cd.md). Its boot generation names the A3000's
+controller as the root's, so on a Z3660 in 68030 mode the image boots only as the Z3660's unit 6;
+on another unit, only after [moving the system disk](#moving-disk) to the Z3660.
 
 <div class="tbl" markdown>
 
@@ -41,7 +43,7 @@ other setup installs from the [install CD](../install/cd.md).
 |---|---|---|
 | A3000, the disk on its own SCSI | <span class="tier t-emu">Supported · emulation</span> | |
 | A4000 with a full 68030 card (MMU and a 68881/68882) and an A4091 | <span class="tier t-emu">Supported · emulation</span> | A4091 ROM 40.13 |
-| The Z3660 in 68030 mode | <span class="tier t-emu">Supported · emulation</span> | the 68030 kernel with its system on the Z3660, from the install CD; the 68030 image does not boot there |
+| The Z3660 in 68030 mode | <span class="tier t-emu">Supported · emulation</span> | the 68030 kernel with its system on the Z3660, from the install CD; the 68030 image boots there only as unit 6, or after [moving the system disk](#moving-disk) |
 
 </div>
 
@@ -114,7 +116,7 @@ the new one. Do it before the move, or after it from a boot that mounted the roo
    are fitted);
 2. `kbootset build --bootdev K --rootdev K --root "sd id=<id> base=<base or 00000000> unit=U
    slice=1"`, with `U` the disk's unit and `<id>` the controller's id (a Buddha is `id=12120000`,
-   a Catweasel Z-II `id=12122a00`);
+   a Catweasel Z-II `id=12122a00`, a Z3660 `id=144b0100`);
 3. `kbootset commit`; the next boot tries it, and `mark-good`, run at the end of every boot, makes
    it the default.
 
@@ -135,7 +137,7 @@ slave 0.
 | Z3660: disks (images on its SD card) | `z3660scsi` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line; in the Z3660's 68030 mode <span class="tier t-emu">Supported · emulation</span> (the 1.0 built-in driver also ran on hardware) |
 | Z3660: Ethernet, `zen0` | `z3660eth` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line, with DHCP (an A4000T) or a fixed address; 68030 mode as the disks. No emulator has this card |
 | Z3660: graphics (RTG) | `z3660rtg` | <span class="tier t-hw">Supported · hardware</span> on both lines, from [1.1.2](../release-notes/1.1.2.md). In the Z3660's 68030 mode, with `z3660rtg` 1.1.2-3: on an A4000T the graphics are found with no setting, and X came up at 1024x768 and ended cleanly. On the 68060 line, with the final 1.1.2 packages from one plain `apkg upgrade`: on an A4000D the graphics attach by AutoConfig, and `xstart` brought the default session up on them at 1024x768. Modes 640x480, 800x600, 1024x768, 1280x720, 1280x800, 1280x1024 and 1920x1080, 16-bit colour only. Needs the Z3660's RTG AutoConfig off (its default) and the `monsw` module: [X and RTG](../docs/x11.md) |
-| MNT ZZ9000: graphics (RTG) | `z3660rtg`, from [1.1.2](../release-notes/1.1.2.md) | <span class="tier t-emu">Supported · emulation</span>, both lines, in Zorro II or Zorro III, alone or beside a Z3660 as its second card (`/dev/zz9001`); not yet on a real card. A Zorro III card on the 68030 line needs 1.1.2's 68030 kernel |
+| MNT ZZ9000: graphics (RTG) | `z3660rtg`, from [1.1.2](../release-notes/1.1.2.md) | <span class="tier t-emu">Supported · emulation</span>, both lines, in Zorro II or Zorro III, alone or beside a Z3660 as its second card (`/dev/zz9001`); not tested by us on a real card. A user reports X working on a real ZZ9000 with BlitterStudio's latest firmware (December 2026). X on it starts as root only: [X and RTG](../docs/x11.md#zz9000). A Zorro III card on the 68030 line needs 1.1.2's 68030 kernel |
 | MNT ZZ9000: Ethernet, `zzn0` | `zz9knet`, from [2026-11-29](../release-notes/2026-11-29.md); on every system installed from [1.1.4](../release-notes/1.1.4.md) | <span class="tier t-emu">Supported · emulation</span>, both lines, in Zorro II or Zorro III: tested in emulation only, never on a real card. From 1.1.0-1 (1.1.4) it works with both firmware lines, MNT's own and BlitterStudio's 2.8.0–2.9.1. Polled by default, or on the card's interrupt (`intr=6`, or `intr=2`). Every card has the same station address until `mac=` gives it its own: [setting it up](../release-notes/2026-11-29.md#zz9knet), [without a network](../release-notes/2026-11-29.md#zz9knet-offline) |
 | MNT VA2000: graphics (RTG) | `va2000`, from [1.1.2](../release-notes/1.1.2.md) | Not yet on a real card: the VA2000 cannot be emulated, so only the install and a boot with no card fitted are tested, on both lines. The packages install its card file `/etc/display.d/va2000`, so `xstart` starts X on it (`Xrtg -card va2000`); beside another card, `card` in `/etc/display` chooses. The console stays on the Amiga's own display. Needs the card's firmware 5 or later |
 | A4091 SCSI | `a4091` | <span class="tier t-emu">Supported · emulation</span>, both lines; the system disk can sit behind it. With a boot ROM that carries a CD filesystem it boots the [install CD](../install/cd.md) by itself (tested in emulation) |
