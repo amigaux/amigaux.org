@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 — two known issues
+
+Known issues: two caught signals delivered back to back can make a program misjudge a comparison
+(seen with two interval timers at once; use one timer, or block the other signal in each handler's
+sa_mask); after a reboot syslogd is sometimes not started when its old process number is in use,
+with the check and the fix (rm /etc/syslog.pid, then sh /etc/init.d/syslogd start).
+
 ## 2026-12-01 — amix-base 1.0-41
 
 X on a graphics card starts as root only: the X page says so and gains a Starting CDE section
