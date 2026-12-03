@@ -24,6 +24,13 @@ title: "Known issues"
   it halts by itself within five minutes. Do not switch off until the console says the system is
   halted. If `who -r` still shows the old run level half a minute after the shutdown, type
   `/sbin/init 0` (or `/sbin/init 6` for a restart) once more; the system then halts at once.
+- **After a reboot the system log is sometimes not started.** The start script reads the previous
+  boot's `syslogd` process number from `/etc/syslog.pid`; when another program happens to have
+  that number now, it takes the daemon as running and skips it, and that boot logs nothing to
+  `/var/adm/messages`. `ps -e | grep syslogd` then shows nothing. As root: `rm /etc/syslog.pid`,
+  then `sh /etc/init.d/syslogd start`, or reboot. Do not run `sh /etc/init.d/syslogd stop` while
+  `syslogd` is not running: it signals whatever process has the recorded number. Seen in test
+  boots in emulation.
 
 ### What the boot messages mean {#boot-messages}
 
