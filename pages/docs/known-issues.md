@@ -159,6 +159,15 @@ title: "Known issues"
   it fails with `ENOMEM`, not `EAGAIN`); on non-blocking stream sockets use `write(2)`, which
   returns the count that went and `EAGAIN`. Blocking sends are not affected, nor are Python and
   programs built on GNU Pth.
+- **Two caught signals back to back can upset a comparison.** A fault of the original kernel, in
+  every 1.1 release: when a program catches two signals and the second arrives just as the first
+  handler returns, the interrupted code can go on with the processor's condition codes cleared, so
+  a comparison made just before it is judged wrongly. One caught signal at a time is not affected.
+  Seen with two interval timers at once (`SIGALRM` and `SIGVTALRM` every 10 ms, for example): a
+  rare wrong branch or a crash (`SIGSEGV`), at about 1 to 2 % of the signals in a program making
+  system calls and far more often in a pure computation loop. Use one timer; blocking the other
+  signal in each handler's `sa_mask` (`sigaction(2)`) should avoid it too. Measured on the 68030
+  kernel in emulation; the 68040/68060 kernel has the same code.
 - **Closing a TCP socket right after writing can lose the data not yet sent.** Call
   `shutdown(fd, 1)`, read to end of file, then `close`. A kernel fix is planned after 1.1.
 
