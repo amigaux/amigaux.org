@@ -175,6 +175,20 @@ title: "Known issues"
   system calls and far more often in a pure computation loop. Use one timer; blocking the other
   signal in each handler's `sa_mask` (`sigaction(2)`) should avoid it too. Measured on the 68030
   kernel in emulation; the 68040/68060 kernel has the same code.
+- **On the 68030 kernel, a program that takes signals can crash at random.** A fault of the
+  original kernel, in every 1.1 release. On the 68040/68060 kernel a 68040 is probably affected the
+  same way (not tested); a 68060 is not. When a signal arrives just as a function is saving
+  registers onto a stack page that is not ready yet (not in memory, or not yet copied after a
+  `fork`), the kernel builds the signal's frame over the registers already saved; after the
+  handler returns, the function goes on with wrong values and usually dies with `SIGSEGV`. It is
+  rare: seen with the interval timer signals (`SIGALRM`, `SIGVTALRM`), for example in threaded
+  Python scripts, whose threads use a timer signal, where about 1 to 2 runs in 80 of a network test
+  crashed. A program that takes no signals is not affected; one that fails only now and then can
+  be run again. What helps: run the signal handlers on an alternate signal stack
+  (`sigaltstack(2)`, and `SA_ONSTACK` in the `sigaction` of every signal that can arrive, such as
+  `SIGALRM`, `SIGVTALRM` and `SIGPROF`). The kernel then builds the frame on that stack, so the
+  fault does not occur in code running on the normal stack. The kernel that follows 1.1 fixes it.
+  Measured on the 68030 kernel in emulation.
 - **On the 68030 kernel, starting a program in a crowded address space can halt the machine.** A
   fault of the original kernel, in every 1.1 release; the 68040/68060 kernel is not affected. When
   a program has filled its address space with mappings, so that the stack of a program it starts
