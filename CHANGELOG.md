@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 — a known issue
+
+Known issues: on the 68030 kernel, starting a program from one that has crowded its address space
+with mappings can halt the machine with a kernel panic or give the new program a wrong stack; any
+local user can cause it on purpose; no work-around on 1.1, fixed in the kernel that follows 1.1.
+
 ## 2026-12-03 — two known issues
 
 Known issues: two caught signals delivered back to back can make a program misjudge a comparison
