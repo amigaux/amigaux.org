@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 — another known issue
+
+Known issues: on the 68030 kernel, a program that takes signals (such as the interval timer signals, used
+by threaded Python) can crash at random when a signal arrives while the stack is growing; running the
+handlers on an alternate signal stack (sigaltstack, SA_ONSTACK) avoids it; fixed in the kernel that follows
+1.1.
+
 ## 2026-12-05 — a known issue
 
 Known issues: on the 68030 kernel, starting a program from one that has crowded its address space
