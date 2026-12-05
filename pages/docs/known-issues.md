@@ -176,8 +176,9 @@ title: "Known issues"
   signal in each handler's `sa_mask` (`sigaction(2)`) should avoid it too. Measured on the 68030
   kernel in emulation; the 68040/68060 kernel has the same code.
 - **On the 68030 kernel, a program that takes signals can crash at random.** A fault of the
-  original kernel, in every 1.1 release. On the 68040/68060 kernel a 68040 is probably affected the
-  same way (not tested); a 68060 is not. When a signal arrives just as a function is saving
+  original kernel, in every 1.1 release. On the 68040/68060 kernel, going by the processors'
+  documentation, a 68040 is probably affected the same way and a 68060 is not; neither has been
+  tested. When a signal arrives just as a function is saving
   registers onto a stack page that is not ready yet (not in memory, or not yet copied after a
   `fork`), the kernel builds the signal's frame over the registers already saved; after the
   handler returns, the function goes on with wrong values and usually dies with `SIGSEGV`. It is
