@@ -175,6 +175,15 @@ title: "Known issues"
   system calls and far more often in a pure computation loop. Use one timer; blocking the other
   signal in each handler's `sa_mask` (`sigaction(2)`) should avoid it too. Measured on the 68030
   kernel in emulation; the 68040/68060 kernel has the same code.
+- **On the 68030 kernel, starting a program in a crowded address space can halt the machine.** A
+  fault of the original kernel, in every 1.1 release; the 68040/68060 kernel is not affected. When
+  a program has filled its address space with mappings, so that the stack of a program it starts
+  has to be built in a gap that does not sit on a 128 KiB boundary, starting that program (`exec`)
+  can stop the machine with a kernel panic, or start the program with wrong stack contents. It
+  takes a program written to crowd its address space that way, and it has not been seen in
+  ordinary use; but any local user can do it on purpose, so on a machine with local users you do
+  not trust it is a way to stop the machine. There is no work-around on 1.1; the kernel that
+  follows 1.1 fixes it. Measured on the 68030 kernel in emulation.
 - **Closing a TCP socket right after writing can lose the data not yet sent.** Call
   `shutdown(fd, 1)`, read to end of file, then `close`. A kernel fix is planned after 1.1.
 
