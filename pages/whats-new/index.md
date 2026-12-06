@@ -31,6 +31,19 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-06 {#2026-12-06}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them.
+
+- A shorter start: `kbootset` 1.1.0.261206-49 makes the kernel's symbol list without reading the
+  whole kernel and every module, and `amix-base` 1.0-42 checks only the driver modules' device
+  nodes while no package has changed. From the loader to the login prompt, 87 s becomes 35 s on a
+  68030 kernel and 82 s about 60 s on a 68040/68060 kernel (in emulation, with 64 MB).
+- `amix-base` 1.0-42: `devnodes` no longer removes and remakes every device node when it cannot
+  list them; `bootswap(1M)` shows how to add a new swap file in 32 MiB areas (64 MiB on a
+  68040/68060 kernel).
+
 ### 1.1.4
 
 A point release with new install media and ready images, released %DATE_1_1_4%. Its packages go
