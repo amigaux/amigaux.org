@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 — three known issues
+
+Known issues: a program that has mapped about 2 GiB and reads its memory map through /proc stops the
+machine for minutes; writing a file from a mapping of the same file can write leftover memory instead of
+the data, a data loss and leak a local user can cause; a dd with no count to a partition's block device
+hangs the machine (use /dev/rdsk or give a count). The 68030 kernel that follows 1.1 fixes all three.
+
 ## 2026-12-05 — another known issue
 
 Known issues: on the 68030 kernel, a program that takes signals (such as the interval timer signals, used
