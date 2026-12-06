@@ -56,6 +56,13 @@ title: "Known issues"
   master): a drive alone as slave is not found. A CD-ROM alone on the port works, without
   interrupts. The Buddha and Catweasel ports do not have this limit.
 - **A second disk on the A3000's own SCSI** has stopped Kickstart 3.2 from booting the first one.
+- **A copy with no size limit to a partition's block device hangs the machine.** A fault of the
+  original kernel, in every 1.1 release. A copy to `/dev/dsk/...` with no count, such as
+  `dd if=/dev/zero of=/dev/dsk/c5d0s1 bs=8k`, does not stop at the partition's end: each write
+  reports success, and after about 40 seconds the machine stops responding and needs a reset.
+  Nothing is written past the partition, and file systems are not affected. For a whole-partition
+  copy use the raw device (`/dev/rdsk/...`), or give `dd` a `count`. The 68030 kernel that follows
+  1.1 fixes it. Measured on the 68030 kernel.
 - **`/etc/rdb -V` shows a slice of 2 GiB or more with a negative size in bytes.** The block counts
   on the same line are right; only the display is wrong.
 - **A file over 256 MiB needs the `ulimit` raised.** Every login has it raised already, to 2 GiB,
