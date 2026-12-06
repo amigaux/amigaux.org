@@ -199,6 +199,13 @@ title: "Known issues"
   ordinary use; but any local user can do it on purpose, so on a machine with local users you do
   not trust it is a way to stop the machine. There is no work-around on 1.1; the kernel that
   follows 1.1 fixes it. Measured on the 68030 kernel in emulation.
+- **Reading a large memory map through `/proc` stops the machine for minutes.** A fault of the
+  original kernel, in every 1.1 release. When a program that has mapped about 2 GiB of address
+  space reads its own memory map through `/proc`, the kernel walks every page, and the whole
+  machine stops meanwhile: about two minutes on an A4000T running the 68030 kernel, with the
+  network and the keyboard dead. Any user can do it. Nothing in the system or the packages reads
+  `/proc` this way, so ordinary use does not meet it. The 68030 kernel that follows 1.1 fixes it.
+  Measured on the 68030 kernel.
 - **Closing a TCP socket right after writing can lose the data not yet sent.** Call
   `shutdown(fd, 1)`, read to end of file, then `close`. A kernel fix is planned after 1.1.
 
