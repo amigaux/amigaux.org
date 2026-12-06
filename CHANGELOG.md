@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 — a known issue; the packages of 2026-12-06
+
+Known issues: adding or removing a disk controller's driver renames the disks numbered after it, and /etc/vfstab's swap and /home lines keep the old names; what to do before the next start. What's new: the 2026-12-06 package update (kbootset 1.1.0.261206-49, amix-base 1.0-42), a shorter start. The man pages are built from the 2026-12-06 served tree (catalog e5f07c17).
+
 ## 2026-12-06 — three known issues
 
 Known issues: a program that has mapped about 2 GiB and reads its memory map through /proc stops the
