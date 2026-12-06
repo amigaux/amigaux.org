@@ -206,6 +206,14 @@ title: "Known issues"
   network and the keyboard dead. Any user can do it. Nothing in the system or the packages reads
   `/proc` this way, so ordinary use does not meet it. The 68030 kernel that follows 1.1 fixes it.
   Measured on the 68030 kernel.
+- **Writing a file from a mapping of the same file can write other memory instead.** A fault of
+  the original kernel, on both kernels, in every 1.1 release. When a program writes to a file from
+  its own memory mapping of that file, from a point past the mapping's first page, the first 8 KiB
+  of each write can receive leftover memory from other processes instead of the data, while the
+  write reports success. That is both data loss and a leak of other programs' memory, and a local
+  user can cause it on purpose. No tool in the system or the packages is known to write a file
+  this way. Writing from a mapping of another file is not affected. The 68030 kernel that follows
+  1.1 fixes it.
 - **Closing a TCP socket right after writing can lose the data not yet sent.** Call
   `shutdown(fd, 1)`, read to end of file, then `close`. A kernel fix is planned after 1.1.
 
