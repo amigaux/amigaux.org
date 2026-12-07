@@ -31,6 +31,16 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-07 {#2026-12-07}
+
+An updated package in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings it.
+
+- `amix-base` 1.0-44: at the start, a swap slice is added only from the root disk, or from a line
+  of `/etc/vfstab` marked `otherdisk`. After disks are renamed by a change of controllers, a swap
+  line with an old name is left alone and named on the console, instead of overwriting another
+  disk's slice: [known issues](../docs/known-issues.md#disk-names), `bootswap(1M)`.
+
 ### Packages of 2026-12-06 {#2026-12-06}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
