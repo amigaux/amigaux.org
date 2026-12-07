@@ -33,13 +33,17 @@ Plans, with no dates; they may change.
 
 ### Packages of 2026-12-07 {#2026-12-07}
 
-An updated package in the 1.1 repository, with no new install media: `apkg update`, then
-`apkg upgrade`, brings it.
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them.
 
 - `amix-base` 1.0-44: at the start, a swap slice is added only from the root disk, or from a line
   of `/etc/vfstab` marked `otherdisk`. After disks are renamed by a change of controllers, a swap
   line with an old name is left alone and named on the console, instead of overwriting another
   disk's slice: [known issues](../docs/known-issues.md#disk-names), `bootswap(1M)`.
+- `dropbear` 2026.94-8: an SSH login that cannot get a pty (all 32 in use, or `/dev/ptmx`,
+  `/dev/pts` or `pt_chmod` missing) now gets a working shell without one instead of a closed
+  connection; `dropbear(8)` says how to find and repair the cause:
+  [known issues](../docs/known-issues.md#ssh-no-pty).
 
 ### Packages of 2026-12-06 {#2026-12-06}
 

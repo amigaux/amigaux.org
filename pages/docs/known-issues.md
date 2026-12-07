@@ -24,13 +24,13 @@ title: "Known issues"
   it halts by itself within five minutes. Do not switch off until the console says the system is
   halted. If `who -r` still shows the old run level half a minute after the shutdown, type
   `/sbin/init 0` (or `/sbin/init 6` for a restart) once more; the system then halts at once.
-- **After a reboot the system log is sometimes not started.** The start script reads the previous
-  boot's `syslogd` process number from `/etc/syslog.pid`; when another program happens to have
-  that number now, it takes the daemon as running and skips it, and that boot logs nothing to
-  `/var/adm/messages`. `ps -e | grep syslogd` then shows nothing. As root: `rm /etc/syslog.pid`,
-  then `sh /etc/init.d/syslogd start`, or reboot. Do not run `sh /etc/init.d/syslogd stop` while
-  `syslogd` is not running: it signals whatever process has the recorded number. Seen in test
-  boots in emulation.
+- <span id="syslog-not-started"></span>**After a reboot the system log is sometimes not started.**
+  The start script reads the previous boot's `syslogd` process number from `/etc/syslog.pid`; when
+  another program happens to have that number now, it takes the daemon as running and skips it, and
+  that boot logs nothing to `/var/adm/messages`. `ps -e | grep syslogd` then shows nothing. As root:
+  `rm /etc/syslog.pid`, then `sh /etc/init.d/syslogd start`, or reboot. Do not run `sh
+  /etc/init.d/syslogd stop` while `syslogd` is not running: it signals whatever process has the
+  recorded number. Seen in test boots in emulation.
 
 ### What the boot messages mean {#boot-messages}
 
@@ -153,6 +153,21 @@ title: "Known issues"
   ([remote login](services.md#remote-login)); after an FTP upload, compare the size at the other
   end. Downloads from the system's own FTP server arrive whole: `ftpdfix`, in the base set, fixes
   that server.
+- <span id="ssh-no-pty"></span>**An SSH login can end at once with `PTY allocation request failed on
+  channel 0`** and `shell request failed on channel 0`, with `dropbear` 2026.94-7, the one in 1.1.4,
+  or -6, in 1.1.3. The cause is on the machine, not the network: the server could not give the
+  session a pty. As root, on the console or over `telnet`, `grep dropbear /var/log/security | tail
+  -20` shows which, on the line before `No pty was allocated, couldn't execute`: `pty_allocate:
+  /dev/ptmx: No such device` (its end may be cut off), all 32 ptys are in use, and `who` lists the
+  sessions that hold them; `pty_allocate: /dev/ptmx: No such file or directory`, `/dev/ptmx` is
+  missing; `grantpt: No such file or directory` followed by `grantpt: Interrupted system call`,
+  `/usr/lib/pt_chmod` is missing; `grantpt: Invalid argument`, the `/dev/pts` nodes are missing. No
+  lines at all, and `ps -e | grep syslogd` shows nothing: the log is not running
+  ([above](#syslog-not-started)). Until it is fixed, `ssh -T`, or a command given to `ssh`, logs in
+  without a pty. Fixed in `dropbear` 2026.94-8: `apkg update`, then `apkg upgrade`, which also
+  brings `amix-base` 1.0-44; then, as root, `sh /etc/init.d/devnodes start` makes a missing
+  `/dev/ptmx` or `/dev/pts` node again (`devnodes(1M)`). From the next start of the machine a login
+  that cannot get a pty gets a shell without one, and the log names the cause (`dropbear(8)`).
 
 ### The clock
 
