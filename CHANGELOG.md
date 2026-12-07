@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — networking in the emulator
+
+New page Docs › Networking in the emulator: three ways to connect an emulated machine, easiest first (Amiberry's own network, a tap in an existing bridge with DHCP, a routed tap by the grimoire's script), tested with Amiberry 8.5.0. Install › Emulator gives the A3000 machine lines the 68030 image runs with; the 68060 image needs the amigaux build's Z3660 emulation. Linked from Install › Emulator and Networking.
+
 ## 2026-12-07 — the packages of 2026-12-07; a known issue updated
 
 What's new: amix-base 1.0-44, whose start adds a swap slice only from the root disk or a vfstab line marked otherdisk. Known issues: disk names after a change of controllers — what 1.0-44 changes and what holds before it; fitting or taking out a board whose driver is installed renames disks too; kbootset cards gives the new names. The man pages are built from the 2026-12-07 served tree (catalog 03af5936).
