@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — dropbear 2026.94-8
+
+What's new lists dropbear 2026.94-8: an ssh login no longer fails when the system cannot give it a terminal, the session runs without one and the cause is logged. Known issues gains the entry for the failure on older versions, with the work-around and the repair.
+
 ## 2026-12-07 — networking in the emulator
 
 New page Docs › Networking in the emulator: three ways to connect an emulated machine, easiest first (Amiberry's own network, a tap in an existing bridge with DHCP, a routed tap by the grimoire's script), tested with Amiberry 8.5.0. Install › Emulator gives the A3000 machine lines the 68030 image runs with; the 68060 image needs the amigaux build's Z3660 emulation. Linked from Install › Emulator and Networking.
