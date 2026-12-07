@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — syslog 1.0-3
+
+What's new: syslog 1.0-3 added to the packages of 2026-12-07. Known issues: the system log that sometimes does not start is fixed in 1.0-3, with the work-around kept for systems not yet updated; the entry names /var/log instead of /var/adm/messages.
+
 ## 2026-12-07 — dropbear 2026.94-8
 
 What's new lists dropbear 2026.94-8: an ssh login no longer fails when the system cannot give it a terminal, the session runs without one and the cause is logged. Known issues gains the entry for the failure on older versions, with the work-around and the repair.
