@@ -63,26 +63,31 @@ title: "Known issues"
   Nothing is written past the partition, and file systems are not affected. For a whole-partition
   copy use the raw device (`/dev/rdsk/...`), or give `dd` a `count`. The 68030 kernel that follows
   1.1 fixes it. Measured on the 68030 kernel.
-- **Adding or removing a disk controller's driver can rename disks.** A disk's name carries its
-  card number, and the cards are numbered among the disk controllers that have a driver loaded:
-  the Z3660's SCSI first, then Zorro SCSI cards, then the motherboard's SCSI, then IDE. Installing
-  or removing such a driver (`a4091`, `z3660scsi`, `gayle` and the like) with `apkg` while its
-  board is fitted renames, from the next start, the disks of every controller numbered after it:
-  an A3000's built-in disk is `ced0` with the A4091's driver and `c6d0` without it. This concerns
-  an A3000 with an A4091 or A4092, an A4000T with a Zorro SCSI card, the Z3660's SCSI beside
-  another controller, and any SCSI controller beside the motherboard's IDE port; not a Buddha,
-  which is numbered last, and not a driver whose board is not fitted. Both kernel lines. The
-  system still starts, as it finds its root disk by itself, but `/etc/vfstab` names the swap slice
-  and `/home` by the card number they had at the first start, and nothing says so on the console.
-  A line whose old name no longer opens a disk is not mounted, or its swap is not added (only
-  `/var/adm/rc.log` says so); nothing on the disks is lost. A line whose old name now opens another
-  disk uses that disk: a swap line adds the other disk's slice as swap and overwrites what is on
-  it. So after installing or removing such a driver, before starting the machine again, put a `#`
-  before the lines of `/etc/vfstab` other than the root's, the swap line (type `swap`,
-  `bootswap(1M)`) among them. After the start, write the new names in them and take the `#` off;
-  `mount` and `swap -l` then show them in use. The number after `c` is the unit plus 8 for each
-  card before it, in hexadecimal: unit 6 is `c6d0` on the first card, `ced0` on the second,
-  `c16d0` on the third. A later version is to warn when names move.
+- **Adding or removing a disk controller's driver, or moving a disk to another controller, can
+  rename disks.** A disk's name carries its card number, and the cards are numbered among the disk
+  controllers that have a driver loaded: the Z3660's SCSI first, then Zorro SCSI cards, then the
+  motherboard's SCSI, then IDE. Installing or removing such a driver (`a4091`, `z3660scsi`,
+  `gayle` and the like) with `apkg` while its board is fitted renames, from the next start, the
+  disks of every controller numbered after it: an A3000's built-in disk is `ced0` with the
+  A4091's driver and `c6d0` without it. A disk moved to another controller, such as from an
+  A3000's own SCSI to a Z3660 ([moving the system disk](../hardware/index.md#moving-disk)), takes
+  that controller's card number. This concerns an A3000 with an A4091 or A4092, an A4000T with a
+  Zorro SCSI card, the Z3660's SCSI beside another controller, and any SCSI controller beside the
+  motherboard's IDE port; not a Buddha, which is numbered last, and not a driver whose board is
+  not fitted. Both kernel lines. The system still starts, as it finds its root disk by itself, but
+  `/etc/vfstab` names the swap slice and `/home` by the card number they had at the first start,
+  and nothing says so on the console. A line whose old name no longer opens a disk is not
+  mounted, or its swap is not added (only `/var/adm/rc.log` says so); nothing on the disks is
+  lost. A line whose old name now opens another disk uses that disk: a swap line adds the other
+  disk's slice as swap and overwrites what is on it. So after installing or removing such a
+  driver, or moving a disk, and before starting the machine again, put a `#` before the lines of
+  `/etc/vfstab` other than the root's, the swap line (type `swap`, `bootswap(1M)`) among them.
+  After the start, write the new names in every line, the root's too (the root is mounted from the
+  kernel's own record, but its line should not keep the old name), and take the `#` off. Then
+  start the machine again: only from that start is `/home` mounted and the whole swap slice
+  added, which `mount` and `swap -l` show. The number after `c` is the unit plus 8 for each card
+  before it, in hexadecimal: unit 6 is `c6d0` on the first card, `ced0` on the second, `c16d0`
+  on the third. A later version is to warn when names move.
 - **`/etc/rdb -V` shows a slice of 2 GiB or more with a negative size in bytes.** The block counts
   on the same line are right; only the display is wrong.
 - **A file over 256 MiB needs the `ulimit` raised.** Every login has it raised already, to 2 GiB,
