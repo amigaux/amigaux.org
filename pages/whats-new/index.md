@@ -44,6 +44,10 @@ Updated packages in the 1.1 repository, with no new install media: `apkg update`
   `/dev/pts` or `pt_chmod` missing) now gets a working shell without one instead of a closed
   connection; `dropbear(8)` says how to find and repair the cause:
   [known issues](../docs/known-issues.md#ssh-no-pty).
+- `syslog` 1.0-3: the system log now starts on every boot. Before, on some boots (seen on the first
+  boot after a package update, on the 68030 and 68060 lines) a process number left from the previous
+  boot made the start step skip it without a word, and the shutdown could send a stop signal to an
+  unrelated process: [known issues](../docs/known-issues.md#syslog-not-started).
 
 ### Packages of 2026-12-06 {#2026-12-06}
 
