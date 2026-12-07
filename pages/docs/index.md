@@ -13,6 +13,7 @@
 - [First boot and network](first-boot.md) — the questions, logging in, the network later
 - [Starting and stopping safely](start-stop.md) — halting, switching off, never a reboot on a 68060
 - [Networking](networking.md) — DHCP or a fixed address, changing it later
+- [Networking in the emulator](emulator-network.md) — connecting an emulated machine to your network
 - [Services, SSH and the clock](services.md) — `/etc/rc.conf`, SSH, time sync
 - [Users](users.md) — accounts and home directories
 - [Disks](disks.md) — the layout, the 2047 MiB limit, device names
