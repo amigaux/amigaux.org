@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — the packages of 2026-12-07; a known issue updated
+
+What's new: amix-base 1.0-44, whose start adds a swap slice only from the root disk or a vfstab line marked otherdisk. Known issues: disk names after a change of controllers — what 1.0-44 changes and what holds before it; fitting or taking out a board whose driver is installed renames disks too; kbootset cards gives the new names. The man pages are built from the 2026-12-07 served tree (catalog 03af5936).
+
 ## 2026-12-07 — a known issue corrected
 
 Known issues: the /etc/vfstab names after a controller change — start the machine again after writing the new names before checking with mount and swap -l, write the new name on the root line too, and the same holds for a disk moved to another controller.
