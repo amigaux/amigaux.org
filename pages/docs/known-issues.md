@@ -164,13 +164,17 @@ title: "Known issues"
   /dev/ptmx: No such device` (its end may be cut off), all 32 ptys are in use, and `who` lists the
   sessions that hold them; `pty_allocate: /dev/ptmx: No such file or directory`, `/dev/ptmx` is
   missing; `grantpt: No such file or directory` followed by `grantpt: Interrupted system call`,
-  `/usr/lib/pt_chmod` is missing; `grantpt: Invalid argument`, the `/dev/pts` nodes are missing. No
-  lines at all, and `ps -e | grep syslogd` shows nothing: the log is not running
-  ([above](#syslog-not-started)). Until it is fixed, `ssh -T`, or a command given to `ssh`, logs in
-  without a pty. Fixed in `dropbear` 2026.94-8: `apkg update`, then `apkg upgrade`, which also
-  brings `amix-base` 1.0-44; then, as root, `sh /etc/init.d/devnodes start` makes a missing
-  `/dev/ptmx` or `/dev/pts` node again (`devnodes(1M)`). From the next start of the machine a login
-  that cannot get a pty gets a shell without one, and the log names the cause (`dropbear(8)`).
+  `/usr/lib/pt_chmod` is missing; `grantpt: Interrupted system call` alone, most often on a 68030
+  just after a package upgrade: the wait for `pt_chmod` was cut short, fixed in 2026.94-9; `grantpt:
+  Invalid argument`, the `/dev/pts` nodes are missing. No lines at all, and `ps -e | grep syslogd`
+  shows nothing: the log is not running ([above](#syslog-not-started)). Until it is fixed, `ssh -T`,
+  or a command given to `ssh`, logs in without a pty. Fixed in `dropbear` 2026.94-8: `apkg update`,
+  then `apkg upgrade`, which also brings `amix-base` 1.0-44 and, from 2026.94-9, restarts a running
+  server; then, as root, `sh /etc/init.d/devnodes start` makes a missing `/dev/ptmx` or `/dev/pts`
+  node again (`devnodes(1M)`). A login that still cannot get a pty gets a shell without one, and the
+  log names the cause (`dropbear(8)`).
+- <span id="ssh-first-login"></span>**On a 68030 the first SSH login after the server starts can end
+  without output**; the next one works. Seen in emulation with `dropbear` 2026.94-7 and 2026.94-9.
 
 ### The clock
 

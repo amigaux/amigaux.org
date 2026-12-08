@@ -31,6 +31,17 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-08 {#2026-12-08}
+
+An updated package in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings it.
+
+- `dropbear` 2026.94-9: users other than root can log in over SSH at a terminal, where the login
+  ended at once before; a login keeps its terminal when the pty helper is slow to start; and an
+  upgrade restarts a running server (`apkg upgrade dropbear`). On a 68030 the first login after the
+  server starts can still end without output: [known
+  issues](../docs/known-issues.md#ssh-first-login).
+
 ### Packages of 2026-12-07 {#2026-12-07}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
