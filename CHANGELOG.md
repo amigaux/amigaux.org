@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — dropbear 2026.94-9
+
+What's new: the packages of 2026-12-08, dropbear 2026.94-9. Known issues: the pty entry names the interrupted pt_chmod wait and the upgrade's server restart; a new entry covers the first SSH login on a 68030 that can end without output. dropbear(8) rebuilt from the 2026-12-08 tree.
+
 ## 2026-12-07 — syslog 1.0-3
 
 What's new: syslog 1.0-3 added to the packages of 2026-12-07. Known issues: the system log that sometimes does not start is fixed in 1.0-3, with the work-around kept for systems not yet updated; the entry names /var/log instead of /var/adm/messages.
