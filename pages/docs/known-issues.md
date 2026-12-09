@@ -25,7 +25,9 @@ title: "Known issues"
   and once the console says the system is halted, wait 10 seconds before switching off or resetting:
   the last writes may still be going to the disk, and the disk is already marked clean, so the next
   start does not check it. If you cannot halt, type `sync` and wait two minutes before switching
-  off: `sync` starts the writes but does not wait for them.
+  off: `sync` starts the writes but does not wait for them. On a Z3660, if the first start after a
+  crash or power cut goes blank after the disk check,
+  [switch off and on once](../hardware/index.md#z3660-blank).
 - **Wait before switching off.** The Z3660 keeps your disks as files on its SD card and may still be
   writing for a few seconds after the halt: wait 10 seconds.
 - **`shutdown` can return before the system halts.** After a lot of disk writing on a machine with
