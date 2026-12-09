@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 — the packages of 2026-12-09 (0e772a1)
+
+What's new for the packages of 2026-12-09 (amix-base 1.0-49, amix-benchmark-gcc14 1.3-12, dropbear 2026.94-11, kbootset 1.1.0.261209-50, python3 3.11.18-7). Known issues: disk names after a controller change rewritten for amix-base 1.0-49, a new kbootset check entry, switching off too soon, and the Z3660 blank screen after the disk check. Deployed 2026-12-09 with the man pages of that package tree.
+
 ## 2026-12-09 — the 1.1.2 Z3660 SD card kit re-packed
 
 Z3660 SD card kit: the 1.1.2 kit zip was re-packed so its system disk unzips writable (new zip checksum on the Z3660 page); a kit downloaded earlier needs only the read-only attribute cleared on hdf/amix-1.1.2-k46.hdf.
