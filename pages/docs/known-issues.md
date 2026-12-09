@@ -128,7 +128,9 @@ title: "Known issues"
   panic, `freeing free frag`. Nothing was written to the image: make it writable (`chmod u+w` and
   the image's name) and start again: [unzipping](../downloads/verify.md#unzip). On a Z3660, an image
   that is read-only on the card is not offered as a disk at all; as the system disk, nothing starts
-  from it (read from the firmware, not seen on a machine).
+  from it (read from the firmware, not seen on a machine). A Z3660 SD card kit downloaded before
+  2026-12-09 stores its system disk, `amix-1.1.2-k46.hdf`, read-only too:
+  [clear its read-only attribute](../install/z3660-sd.md#kit-read-only).
 - **A disk at SCSI id 5 is not offered as a target**: the installer looks for the CD there.
 - **A reinstall can keep the old layout's size.** The installer offers a disk's own size, but in
   two cases it keeps the size of the layout already on the disk, and says so: on the A3000's own
