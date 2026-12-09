@@ -4,8 +4,9 @@ title: "Writing the image"
 
 ## Writing the image
 
-First check and unzip the download: [Checking a download](verify.md). The image is then
-3600 MiB, or 1800 MiB for an IDE or Buddha image.
+First check and unzip the download, and make the image writable:
+[Checking a download](verify.md). The image is then 3600 MiB, or 1800 MiB for an IDE or Buddha
+image.
 
 ### The 68060 image: copy it to the Z3660 card {#k46}
 

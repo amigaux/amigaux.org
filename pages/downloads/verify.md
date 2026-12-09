@@ -44,6 +44,12 @@ for it.
 - **Windows:** right-click the zip, *Extract All*; or in PowerShell,
   `Expand-Archive .\amix-1.1.4-k46-4g.zip -DestinationPath .`
 
+**Then make the image writable.** The zip stores the `.img` read-only, and unzipping on Linux and
+macOS keeps that; a copy made with `cp` is read-only too. Amiberry opens a read-only image
+read-only, and the system's first start then stops ([known
+issues](../docs/known-issues.md#read-only-image)). On Linux and macOS: `chmod u+w
+amix-1.1.4-k46-4g.img`. On Windows, if the file's *Properties* show *Read-only* ticked, untick it.
+
 Then check the `.img` the same way, with its own line, and [write the image](write-image.md).
 
 ### The 1.1.4 sums {#sums}
