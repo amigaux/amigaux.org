@@ -25,8 +25,10 @@ title: "Known issues"
   and once the console says the system is halted, wait 10 seconds before switching off or resetting:
   the last writes may still be going to the disk, and the disk is already marked clean, so the next
   start does not check it. If you cannot halt, type `sync` and wait two minutes before switching
-  off: `sync` starts the writes but does not wait for them. On a Z3660, if the first start after a
-  crash or power cut goes blank after the disk check,
+  off: `sync` starts the writes but does not wait for them. The files and directories that `apkg`
+  0.3.18.2 with `apkgeng` 1.12.12 installs are on the disk when `apkg` returns; the rest of the
+  system still writes in the background, so halt first all the same. On a Z3660, if the first start
+  after a crash or power cut goes blank after the disk check,
   [switch off and on once](../hardware/index.md#z3660-blank).
 - **Wait before switching off.** The Z3660 keeps your disks as files on its SD card and may still be
   writing for a few seconds after the halt: wait 10 seconds.
@@ -224,7 +226,9 @@ title: "Known issues"
   `generation N: its major table differs from this kbootset's registry`** for older boot
   generations, generation 1 included, and exits 1. It is harmless: such a generation boots normally.
   Only the modules added since it was made, `xsurf`, `va2000` and `zz9knet`, do not load while it
-  runs. Seen with every `kbootset` since 1.1.0.261114-45.
+  runs. Seen with every `kbootset` from 1.1.0.261114-45 to 1.1.0.261209-50. Fixed in `kbootset`
+  1.1.0.261209-51 (`apkg update`, then `apkg upgrade`): `kbootset check` then names the majors such
+  a generation lacks in a note, and exits 0 when it finds nothing else.
 - **`crash` does not work on the 68060 kernel** yet, and `adb -k` there reads the kernel's own
   variables right but can show wrong values at addresses from `0x40000000` on (the kernel heap, the
   u-area); read those through `/dev/kmem`. On the 68030 kernel both work; there `crash`'s `od`
