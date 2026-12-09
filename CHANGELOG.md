@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 — the 1.1.4 ready-image zips re-packed
+
+Downloads: the six 1.1.4 ready-image zips were re-packed so the image unzips writable (images and their sums unchanged); new zip sums, and the writable check kept for earlier downloads and the ready-image zips of 1.1 and 1.1.2.
+
 ## 2026-12-09 — read-only ready images; Amiberry machine files
 
 Ready images: the unzip steps say to make the image writable (`chmod u+w`; the zips store it read-only), and a known issue explains the first-start panic in Amiberry when it is not. The Amiberry 8.5.0 tested lines say what ran: the 68030 image from its first start; the Z3660 image does not run on 8.5.0. Install: emulator: five ready-made Amiberry 8.5.0 machine files (A3000/68030 SCSI; A4000 with a 68030, 68040 or 68060 on IDE; A4000/68060 with a ZZ9000), each tested as published from the first start to a halt.
