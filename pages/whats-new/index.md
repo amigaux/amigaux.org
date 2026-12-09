@@ -31,6 +31,33 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-09 {#2026-12-09}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them.
+
+- `amix-base` 1.0-49: after a change of disk controllers, a mount line of `/etc/vfstab` whose disk
+  is on a card that changed is held at the start, not mounted, where before its old name was checked
+  and mounted wherever it now pointed, another disk included. The console and `/var/adm/rc.log` name
+  the line, the disk's new name when its card can be told, and what to edit; the other lines are
+  mounted as before, and `/etc/vfstab` is never written. The start after the edit takes the new
+  numbering, or `sh /etc/init.d/MOUNTFSYS accept` for a line that is right as it stands. The root
+  disk's swap slice is added under its new name when `/etc/vfstab` still has the old one:
+  [known issues](../docs/known-issues.md#disk-names), `mountfsys(1M)`.
+- `amix-benchmark-gcc14` 1.3-12: the same benchmarks; its build notes name the compiler by its
+  version.
+- `dropbear` 2026.94-11: a short command run on a terminal (`ssh -t` and a command) keeps its
+  output, where about one in four lost it on a 68030; and the system's own `ssh` client runs a
+  command with its input from `/dev/null`, where it ended with `Error in select`. `dropbear(8)` says
+  a login shell must be listed in `/etc/shells`.
+- `kbootset` 1.1.0.261209-50: building or committing a boot generation needs much less memory. When
+  memory runs short, it says so and writes nothing: `not enough swap`, with what to do (add swap
+  with `swap -a`, or free memory, and run it again), where before the shortage showed as a failed
+  check.
+- `python3` 3.11.18-7: `re.search`, `re.sub`, `re.findall`, `re.split` and `re.finditer` find their
+  matches when the pattern begins with two or more plain characters and the text holds a character
+  from U+0100 to U+FFFF; in 3.11.18-6 they found nothing there, through a compiler fault.
+
 ### Packages of 2026-12-08 {#2026-12-08}
 
 An updated package in the 1.1 repository, with no new install media: `apkg update`, then

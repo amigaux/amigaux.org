@@ -18,6 +18,10 @@ Z3660 firmware: we recommend CDEB9618, from the 1.1 release; 1.1 also runs on th
 21 (tested on an A4000T with a real 68060), without its fixes:
 [Z3660 SD card](../install/z3660-sd.md#firmware).
 
+<span id="z3660-blank"></span>After a crash or power cut, if the screen goes blank after the disk
+check and nothing more happens, switch the machine off and on once. The disk has already been
+repaired.
+
 <div class="tbl" markdown>
 
 | Setup | Status | Notes |

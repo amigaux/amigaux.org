@@ -17,6 +17,17 @@ title: "Known issues"
   [starting and stopping safely](start-stop.md).
 - **Halt from the console.** A change of run level asked for over `telnet` can stall. Use `init 0`
   from a root shell on the console; if it does not halt, `sync; sync; /sbin/uadmin 2 0`.
+- <span id="switch-off"></span>**Switching off too soon can lose recent changes.** The system writes
+  changes to the disk in the background, up to about two minutes after they are made. After a power
+  cut, or a switch-off without a halt, recently written files can be lost or empty, and so can new
+  directories and symbolic links. This is how Amiga UNIX 2.1 behaves; it is not new in 1.1. Always
+  halt first, with `init 0` as root on the console ([starting and stopping safely](start-stop.md)),
+  and once the console says the system is halted, wait 10 seconds before switching off or resetting:
+  the last writes may still be going to the disk, and the disk is already marked clean, so the next
+  start does not check it. If you cannot halt, type `sync` and wait two minutes before switching
+  off: `sync` starts the writes but does not wait for them. On a Z3660, if the first start after a
+  crash or power cut goes blank after the disk check,
+  [switch off and on once](../hardware/index.md#z3660-blank).
 - **Wait before switching off.** The Z3660 keeps your disks as files on its SD card and may still be
   writing for a few seconds after the halt: wait 10 seconds.
 - **`shutdown` can return before the system halts.** After a lot of disk writing on a machine with
@@ -80,25 +91,32 @@ title: "Known issues"
   SCSI card, the Z3660's SCSI beside another controller, and any SCSI controller beside the
   motherboard's IDE port; not a Buddha, which is numbered last. Both kernel lines. The system still
   starts, as it finds its root disk by itself, but `/etc/vfstab` names the swap slice and `/home` by
-  the card number they had at the first start. Update `amix-base` first (`apkg update`, then `apkg
-  upgrade`), before changing controllers or moving a disk. From `amix-base` 1.0-44 the start adds a
-  swap slice only when it is on the root disk as that start names it, or when its line has
-  `otherdisk` in its mount options (the last field): a swap line whose old name now opens no disk,
-  or another disk, is left alone, and the console and `/var/adm/rc.log` name it, so nothing is
-  overwritten (`bootswap(1M)`). A line marked `otherdisk` is used as it stands; check it after the
-  change. On an older `amix-base` a swap line with an old name that opens another disk adds that
-  disk's slice as swap and overwrites what is on it. A `/home` line, or any other mount line, uses
-  whatever its old name opens, with any `amix-base`: a name that opens no disk is not mounted, and
-  one that opens another disk mounts what is there. So after the change, and before starting the
-  machine again, put a `#` before the lines of `/etc/vfstab` other than the root's: the mount lines,
-  and on an `amix-base` older than 1.0-44 the swap line (type `swap`) too. After the start, write
-  the new names in every line, the root's too (the root is mounted from the kernel's own record, but
-  its line should not keep the old name), and take the `#` off. Then start the machine again: only
-  from that start is `/home` mounted and the whole swap slice added, which `mount` and `swap -l`
-  show. `kbootset cards` lists the cards as the running start numbers them, each with the names of
-  its disks (`card 1: c8-cf mobo:gayle`): the number after `c` is the unit plus 8 for each card
-  before it, in hexadecimal, so unit 6 is `c6d0` on the first card, `ced0` on the second, `c16d0` on
-  the third.
+  the card number they had at the first start. Update `amix-base` first (`apkg update`, then
+  `apkg upgrade`), before changing controllers or moving a disk. From `amix-base` 1.0-49 the start
+  compares the cards with those of the last start it accepted: a mount line of `/etc/vfstab` whose
+  disk is on a card that changed, such as `/home`, is held, not checked or mounted, and the console
+  and `/var/adm/rc.log` name the line, the disk's new name when its card can be told, and what to
+  edit; the other lines are mounted as before, and `/etc/vfstab` is never written (`mountfsys(1M)`).
+  Write the new name in each line named, and in the root's line (the root is mounted from the
+  kernel's own record, but its line should not keep the old name); the next start takes the new
+  numbering and mounts the edited lines, which `mount` shows. For a line that is right as it stands,
+  as for a disk moved with its controller, `sh /etc/init.d/MOUNTFSYS accept` lets it go. The root
+  disk's swap slice is added under its new name when its line still has the old one. A swap line for
+  another disk is added only when it has `otherdisk` in its mount options (the last field), as from
+  1.0-44; one whose old name now opens no disk, or another disk, is left alone and named, so nothing
+  is overwritten (`bootswap(1M)`). A line marked `otherdisk` is used as it stands; check it after
+  the change, and check the `/var` and `/stand` lines too, which are mounted before this step. On an
+  `amix-base` older than 1.0-49, a mount line uses whatever its old name opens: a name that opens no
+  disk is not mounted, and one that opens another disk mounts what is there; older than 1.0-44, a
+  swap line with an old name that opens another disk adds that disk's slice as swap and overwrites
+  what is on it. So with an older `amix-base`, after the change and before starting the machine
+  again, put a `#` before the lines of `/etc/vfstab` other than the root's: the mount lines, and
+  before 1.0-44 the swap line (type `swap`) too. After the start, write the new names in every line,
+  the root's too, and take the `#` off. Then start the machine again: only from that start is
+  `/home` mounted and the whole swap slice added, which `mount` and `swap -l` show. `kbootset cards`
+  lists the cards as the running start numbers them, each with the names of its disks
+  (`card 1: c8-cf mobo:gayle`): the number after `c` is the unit plus 8 for each card before it, in
+  hexadecimal, so unit 6 is `c6d0` on the first card, `ced0` on the second, `c16d0` on the third.
 - **`/etc/rdb -V` shows a slice of 2 GiB or more with a negative size in bytes.** The block counts
   on the same line are right; only the display is wrong.
 - **A file over 256 MiB needs the `ulimit` raised.** Every login has it raised already, to 2 GiB,
@@ -202,6 +220,11 @@ title: "Known issues"
 - **No crash dump.** A panic's message on the console screen is the only record.
 - **`sysdef` stops with `/etc/master.d not a directory`**: in 1.1 the drivers are modules. Use
   `modadmin -s` for what is loaded, `kbootset status` for the kernel you booted.
+- <span id="kbootset-check"></span>**`kbootset check` says
+  `generation N: its major table differs from this kbootset's registry`** for older boot
+  generations, generation 1 included, and exits 1. It is harmless: such a generation boots normally.
+  Only the modules added since it was made, `xsurf`, `va2000` and `zz9knet`, do not load while it
+  runs. Seen with every `kbootset` since 1.1.0.261114-45.
 - **`crash` does not work on the 68060 kernel** yet, and `adb -k` there reads the kernel's own
   variables right but can show wrong values at addresses from `0x40000000` on (the kernel heap, the
   u-area); read those through `/dev/kmem`. On the 68030 kernel both work; there `crash`'s `od`
