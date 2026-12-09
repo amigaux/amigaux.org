@@ -17,6 +17,15 @@ title: "Known issues"
   [starting and stopping safely](start-stop.md).
 - **Halt from the console.** A change of run level asked for over `telnet` can stall. Use `init 0`
   from a root shell on the console; if it does not halt, `sync; sync; /sbin/uadmin 2 0`.
+- <span id="switch-off"></span>**Switching off too soon can lose recent changes.** The system writes
+  changes to the disk in the background, up to about two minutes after they are made. After a power
+  cut, or a switch-off without a halt, recently written files can be lost or empty, and so can new
+  directories and symbolic links. This is how Amiga UNIX 2.1 behaves; it is not new in 1.1. Always
+  halt first, with `init 0` as root on the console ([starting and stopping safely](start-stop.md)),
+  and once the console says the system is halted, wait 10 seconds before switching off or resetting:
+  the last writes may still be going to the disk, and the disk is already marked clean, so the next
+  start does not check it. If you cannot halt, type `sync` and wait two minutes before switching
+  off: `sync` starts the writes but does not wait for them.
 - **Wait before switching off.** The Z3660 keeps your disks as files on its SD card and may still be
   writing for a few seconds after the halt: wait 10 seconds.
 - **`shutdown` can return before the system halts.** After a lot of disk writing on a machine with
