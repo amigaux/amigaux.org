@@ -224,8 +224,7 @@ title: "Known issues"
   `generation N: its major table differs from this kbootset's registry`** for older boot
   generations, generation 1 included, and exits 1. It is harmless: such a generation boots normally.
   Only the modules added since it was made, `xsurf`, `va2000` and `zz9knet`, do not load while it
-  runs. Seen with every `kbootset` since 1.1.0.261114-45; a later update turns the message into a
-  note.
+  runs. Seen with every `kbootset` since 1.1.0.261114-45.
 - **`crash` does not work on the 68060 kernel** yet, and `adb -k` there reads the kernel's own
   variables right but can show wrong values at addresses from `0x40000000` on (the kernel heap, the
   u-area); read those through `/dev/kmem`. On the 68030 kernel both work; there `crash`'s `od`
