@@ -1,0 +1,34 @@
+; amigaux 1.1 on Amiberry: an A4000T with a full 68060, installing from the install CD
+; amix-1.1.4-install.iso onto an empty disk on the A4000T's own SCSI. Tested on Amiberry 8.5.0.
+; Fill in the four paths.
+; Kickstart: 3.2.1 (47.102) for the A4000T, SHA-1 a75fcd349680cedeab06e496c6338394e81788d7
+; Memory: 2 MB chip, 16 MB motherboard, 128 MB processor slot (1.1's 68060 kernel uses one block of at most 128 MB).
+; The disk: an empty file of 1 GB, made before the first start, e.g. truncate -s 1G amigaux-a4000t.img.
+; The install starts from boot floppy 1 in DF0. When the screen says "L11 insert boot volume 2 of 2",
+; put amix-1.1.4-boot-k46-2.adf in DF0 (F12, Floppy drives). The CD is SCSI id 3, the disk id 0.
+; When the install is done: empty the floppy0= line before the next start; the CD may stay.
+cpu_model=68060
+fpu_model=68060
+mmu_model=68060
+fpu_no_unimplemented=true
+cpu_no_unimplemented=true
+cpu_compatible=false
+cpu_24bit_addressing=false
+cpu_speed=max
+cycle_exact=false
+cachesize=0
+chipset=aga
+chipset_compatible=A4000T
+chipmem_size=4
+a3000mem_size=16
+mbresmem_size=128
+scsi_a4000t=true
+kickstart_rom_file=/path/to/kickstart-a4000t-3.2.1.rom
+floppy0=/path/to/amix-1.1.4-boot-k46-1.adf
+cdimage0=/path/to/amix-1.1.4-install.iso,image
+uaehf0=cd0,ro,:,0,0,0,2048,0,,scsi3_a4000t
+hardfile2=rw,DH0:/path/to/amigaux-a4000t.img,32,1,2,512,0,,scsi0_a4000t
+a2065=slirp
+slirp_redir=tcp:2323:23:10.0.2.15
+slirp_redir=tcp:2222:22:10.0.2.15
+sound_output=normal

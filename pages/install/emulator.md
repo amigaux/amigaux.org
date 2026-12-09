@@ -22,9 +22,10 @@ first start then stops.
 
 ### Ready-made Amiberry files {#uae-files}
 
-Each file is a whole machine for one ready image, tested as it is on the released Amiberry 8.5.0, on
-a Linux host: from the first start to a halt, with the first-boot questions, login, the network,
-`apkg install`, `telnet`, `ssh` and `scp`. Change no line but the two paths.
+Each of the first five files is a whole machine for one ready image, tested as it is on the released
+Amiberry 8.5.0, on a Linux host: from the first start to a halt, with the first-boot questions,
+login, the network, `apkg install`, `telnet`, `ssh` and `scp`. Change no line but the two paths. The
+A4000T file installs from the install CD instead: [below](#uae-cd).
 
 | File | Machine | Image | Kickstart |
 |---|---|---|---|
@@ -33,6 +34,7 @@ a Linux host: from the first start to a halt, with the first-boot questions, log
 | [amigaux-a4000-040-ide.uae](../downloads/amiberry/amigaux-a4000-040-ide.uae) | A4000, 68040, IDE | `amix-1.1.4-k46-ide-2g` | 3.1 (40.68) for the A4000 |
 | [amigaux-a4000-060-ide.uae](../downloads/amiberry/amigaux-a4000-060-ide.uae) | A4000, 68060, IDE | `amix-1.1.4-k46-ide-2g` | 3.2.1 (47.102) for the A4000 |
 | [amigaux-a4000-060-zz9000.uae](../downloads/amiberry/amigaux-a4000-060-zz9000.uae) | A4000, 68060, MNT ZZ9000, IDE | `amix-1.1.4-k46-ide-2g` | 3.2.1 (47.102) for the A4000 |
+| [amigaux-a4000t-060-cd-install.uae](../downloads/amiberry/amigaux-a4000t-060-cd-install.uae) | A4000T, 68060, SCSI | the install CD `amix-1.1.4-install.iso`, onto an empty 1 GB disk | 3.2.1 (47.102) for the A4000T |
 
 <!-- More files join this table once each has run as it is. -->
 
@@ -48,6 +50,21 @@ the ZZ9000 file the network is the ZZ9000's, and X also ran on its graphics, wit
 
 The network is [way 1](../docs/emulator-network.md#user-mode): from the host,
 `telnet 127.0.0.1 2323` or `ssh -p 2222 root@127.0.0.1`, and `scp -O -P 2222`.
+
+<span id="uae-cd"></span>**The A4000T file** installs from the install CD onto an empty disk on
+the A4000T's own SCSI, the CD at id 3 and the disk at id 0. It was tested as it is on the released
+Amiberry 8.5.0, on a Linux host, with every installer answer the default: the install, the first
+start with the first-boot questions, `telnet`, `ssh` and `apkg update`, and a second start straight
+to login.
+
+1. Make an empty disk file of 1 GB: `truncate -s 1G amigaux-a4000t.img` on Linux.
+2. In the file, replace the four `/path/to/` paths: your Kickstart ROM image, the boot floppy
+   `amix-1.1.4-boot-k46-1.adf`, the install CD and the disk file.
+3. Start `amiberry -f` and the file's name, and press *Start*. When the screen says
+   `L11 insert boot volume 2 of 2`, put `amix-1.1.4-boot-k46-2.adf` in DF0. Then
+   [install](cd.md#install).
+4. When the install is done, empty the `floppy0=` line in the file; the CD may stay. Start again:
+   [first boot](../docs/first-boot.md).
 
 ### Your own `.uae` file {#lines}
 
