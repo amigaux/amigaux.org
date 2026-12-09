@@ -33,8 +33,10 @@ Plans, with no dates; they may change.
 
 ### Packages of 2026-12-10 {#2026-12-10}
 
-Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
-`apkg upgrade`, brings them.
+Updated packages in the 1.1 repository, with no new install media. Bring them in this order:
+`apkg update`, then `apkg upgrade apkg`, then `apkg upgrade`. The new `apkg` then updates its own
+engine and guards that step, as below; a single `apkg upgrade` ends the same, but updates the
+engine with the old `apkg`, without that guard.
 
 - `apkg` 0.3.18.2 and its package engine, `apkgeng` 1.12.12: the files an install or upgrade writes,
   the package records and the directories it makes are on the disk before `apkg` goes on, so a power
