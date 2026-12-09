@@ -33,8 +33,8 @@ the first four, on the IDE port as the slave, or on a Buddha.
 1. Start from the CD, the floppies or the Z3660 boot disk.
 2. The installer finds the controllers, the CD and the disks by itself. It shows each disk with
    its controller and what it holds; choose the target by its id. It offers the disk's own size,
-   also over an older layout. Then choose the package set: *standard*, the standard Amiga UNIX
-   installation, or *x11*, everything on the disc (150.8 MB). The menu shows each set's whole
+   also over an older layout. Then choose the package set: on the 1.1.4 disc, *Standard Amiga UNIX
+   installation* (69.9 MB) or *Everything on the disc* (128.9 MB). The menu shows each set's whole
    size, and a root too small for the set is refused before anything is written, with the root
    size that holds it.
 3. When it is done, take out the floppies or the boot disk, and the CD. A boot disk left in place
