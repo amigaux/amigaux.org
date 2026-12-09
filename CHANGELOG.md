@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 — the 1.1.2 Z3660 SD card kit re-packed
+
+Z3660 SD card kit: the 1.1.2 kit zip was re-packed so its system disk unzips writable (new zip checksum on the Z3660 page); a kit downloaded earlier needs only the read-only attribute cleared on hdf/amix-1.1.2-k46.hdf.
+
 ## 2026-12-09 — the 1.1.4 ready-image zips re-packed
 
 Downloads: the six 1.1.4 ready-image zips were re-packed so the image unzips writable (images and their sums unchanged); new zip sums, and the writable check kept for earlier downloads and the ready-image zips of 1.1 and 1.1.2.
