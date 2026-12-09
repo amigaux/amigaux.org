@@ -1,0 +1,26 @@
+; amigaux 1.1 on Amiberry: an A4000 with a full 68060, for the 68060 IDE ready image
+; amix-1.1.4-k46-ide-2g.img on the A4000's IDE port. Tested on Amiberry 8.5.0. Fill in the two paths.
+; Kickstart: 3.2.1 (47.102) for the A4000, SHA-1 7db3c3226acc0bfe548c788cf1bc7c4c8774d66f
+; Memory: 2 MB chip, 16 MB motherboard, 128 MB processor slot (1.1's 68060 kernel uses one block of at most 128 MB).
+cpu_model=68060
+fpu_model=68060
+mmu_model=68060
+fpu_no_unimplemented=true
+cpu_no_unimplemented=true
+cpu_compatible=false
+cpu_24bit_addressing=false
+cpu_speed=max
+cycle_exact=false
+cachesize=0
+chipset=aga
+chipset_compatible=A4000
+chipmem_size=4
+a3000mem_size=16
+mbresmem_size=128
+ide=a4000
+kickstart_rom_file=/path/to/kickstart-a4000-3.2.1.rom
+hardfile2=rw,DH0:/path/to/amix-1.1.4-k46-ide-2g.img,32,1,2,512,0,,ide0
+a2065=slirp
+slirp_redir=tcp:2323:23:10.0.2.15
+slirp_redir=tcp:2222:22:10.0.2.15
+sound_output=normal

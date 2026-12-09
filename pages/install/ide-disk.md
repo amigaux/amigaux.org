@@ -14,7 +14,8 @@ port. Two images, one for each line: `amix-1.1.4-k46-ide-2g` for a 68040 or 6806
 - the 68030 image on an A4000 with a 68030.
 
 On the released Amiberry 8.5.0, both images also ran from the first start to a halt, in an emulated
-A4000: the 68030 image with a 68030, the 68040/68060 image with a 68060.
+A4000: the 68030 image with a 68030, the 68040/68060 image with a 68040 and with a 68060
+([the Amiberry files](emulator.md#uae-files)).
 
 1.1's IDE images, the same system without the two new drivers, also ran in emulation on an A1200,
 with a DKB 1240 (68040) and with a Blizzard 1230-III (68030).
