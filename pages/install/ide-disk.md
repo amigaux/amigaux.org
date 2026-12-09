@@ -13,6 +13,10 @@ port. Two images, one for each line: `amix-1.1.4-k46-ide-2g` for a 68040 or 6806
 - the 68040/68060 image on an A4000 with a Z3660;
 - the 68030 image on an A4000 with a 68030.
 
+On the released Amiberry 8.5.0, both images also ran from the first start to a halt, in an emulated
+A4000: the 68030 image with a 68030, the 68040/68060 image with a 68040 and with a 68060
+([the Amiberry files](emulator.md#uae-files)).
+
 1.1's IDE images, the same system without the two new drivers, also ran in emulation on an A1200,
 with a DKB 1240 (68040) and with a Blizzard 1230-III (68030).
 
@@ -21,7 +25,8 @@ OPEN LOOK desktop. On the disk: the root (1671 MiB), swap (64 MiB) and the boot 
 
 ### You need
 
-- the [IDE image](../downloads/index.md#ide) for your processor, unzipped: 1800 MiB;
+- the [IDE image](../downloads/index.md#ide) for your processor, unzipped and
+  [made writable](../downloads/verify.md#unzip): 1800 MiB;
 - a CF or SD card of 2 GB or more, with an adapter for the IDE port;
 - on an A1200, an accelerator with an MMU (a 68030 also with a 68881 or 68882 floating-point
   unit) and its fast memory below 1 GiB; with memory above it,
@@ -68,7 +73,8 @@ root (1671 MiB), swap (64 MiB) and the boot store (64 MiB).
 
 You need:
 
-- the [Buddha image](../downloads/index.md#buddha) for your processor, unzipped: 1800 MiB;
+- the [Buddha image](../downloads/index.md#buddha) for your processor, unzipped and
+  [made writable](../downloads/verify.md#unzip): 1800 MiB;
 - a disk, or a CF or SD card, of 2 GB or more, with an adapter for the Buddha's IDE port;
 - the Buddha in a Zorro slot: an A2000, A3000 or A4000 with a 68030 for the 68030 image, with a
   68040 or 68060 for the other (an A4000 with a Z3660, for example);

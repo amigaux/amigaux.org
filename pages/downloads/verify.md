@@ -44,9 +44,20 @@ for it.
 - **Windows:** right-click the zip, *Extract All*; or in PowerShell,
   `Expand-Archive .\amix-1.1.4-k46-4g.zip -DestinationPath .`
 
+**Then check that the image is writable.** A 1.1.4 zip downloaded from 2026-12-09 on unzips the
+`.img` writable. One downloaded before then, and the ready-image zips of 1.1 and 1.1.2, store it
+read-only, and unzipping on Linux and macOS keeps that; a copy made with `cp` is read-only too.
+Amiberry opens a read-only image read-only, and the system's first start then stops
+([known issues](../docs/known-issues.md#read-only-image)). On Linux and macOS, `ls -l` shows a
+read-only image as `-r--r--r--`: make it writable with `chmod u+w amix-1.1.4-k46-4g.img`. On
+Windows, if the file's *Properties* show *Read-only* ticked, untick it.
+
 Then check the `.img` the same way, with its own line, and [write the image](write-image.md).
 
 ### The 1.1.4 sums {#sums}
+
+The six ready-image zips were re-packed on 2026-12-09 so that the image unzips writable; the images
+and their checksums are unchanged.
 
 ```
 6b96c34ad3261843c38edb1b9227a5450465e2dc0f9208b52d8e2f392bf63423  amix-1.1.4-install.iso
@@ -56,16 +67,16 @@ bb2669190deb59ef48f80fb306f70baddafeecc6cb079f188bcec9657963383c  amix-1.1.4-boo
 a207f5dd4729ef319508ea6d6fc5d29eb97df2d3b64048ecc42500625fd8e287  amix-1.1.4-boot-k46-1.adf
 057abcdc8ed01cbecef4f31f0e9589ae3301c9c63b56ace30dc0d98a59cc75cf  amix-1.1.4-boot-k46-2.adf
 915656211c53cee55f9df73c0c4586bb53da4b854ae1b66022f48244bc903440  amix-1.1.4-boot-z3660.hdf
-3a993af1d5db753b07e3758833537441675de3a64d44f341e374e9b629222029  amix-1.1.4-k30-4g.zip
-84e36e0c7f081b27e24c75bf1aea2f127983f939fefcc72267e20e7443ce0ed0  amix-1.1.4-k46-4g.zip
+45d9a5cad4179909a52e8e8183325b6291202be26d1e0a8881cd99d0b945302f  amix-1.1.4-k30-4g.zip
+7a9a73ef334f2e33d843333bd0fef458e8a262df63343cef3d3572011be5f6ab  amix-1.1.4-k46-4g.zip
 356db4aa294fe751327152ab64cc17fc47291f38b3746bfde11cea54c56ebe4c  amix-1.1.4-k30-4g.img
 08c80e41c86c1de807980071b5160228a1a53f38c49490fbccbc2ecaa8b4877f  amix-1.1.4-k46-4g.img
-367e051ab61b5389a83b8567824faa89a998212cc04c9fcd61e957a936becf17  amix-1.1.4-k30-ide-2g.zip
-e621164fdfa53467b503691a173bcf17d08f1bdb59637f0552aa9b116625f647  amix-1.1.4-k46-ide-2g.zip
+df88ab1bb3930a5377b74b823a76b0a728b67785cca5c018ae0ded7461b91186  amix-1.1.4-k30-ide-2g.zip
+6b947984f17c57a8a78f929ab81840afc39c1142b21f4d25f87cfed73eea3eb5  amix-1.1.4-k46-ide-2g.zip
 a1742044dae75df1189baa34ff9bf4c66edddbff03789ead451342ead1926965  amix-1.1.4-k30-ide-2g.img
 b9a7861eb820ac3832a999b4f0675010145353a8bf36ade028b249b6f4707325  amix-1.1.4-k46-ide-2g.img
-0d75d364b75a37d094303db2de7a24481a2b76c623f9cc1808f4000000947ed2  amix-1.1.4-k30-buddha-2g.zip
-e1e91a19462769b8cfa9aeaeb4238808b8802c95de5004fa0050a858757c69e2  amix-1.1.4-k46-buddha-2g.zip
+53f0bb84c742366fc22b9b65e519e59ee52aa9f7f74642ccdd3d1332d78aa95d  amix-1.1.4-k30-buddha-2g.zip
+8939cf576a56fd55f728757c9b66d85aec722b6367ca028bf8501344c2d384a3  amix-1.1.4-k46-buddha-2g.zip
 f50cdec11b2c4a7e751cbcb3410eae232ba79e56d4921f0b39f1a4acf198413a  amix-1.1.4-k30-buddha-2g.img
 d10994c9cfbf98a6a199a47eadfe07323d9432ec2d6fbfd883fb8ed6ce71d8a1  amix-1.1.4-k46-buddha-2g.img
 ```

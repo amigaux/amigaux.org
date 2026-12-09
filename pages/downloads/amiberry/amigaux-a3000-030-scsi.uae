@@ -1,0 +1,22 @@
+; amigaux 1.1 on Amiberry: an A3000 with a 68030, for the 68030 ready image
+; amix-1.1.4-k30-4g.img. Tested on Amiberry 8.5.0. Fill in the two paths.
+; Kickstart: 2.04 (37.175) for the A3000, CRC32 234a7233,
+; SHA-1 d82ebb59afc53540ddf2d7187ecf239b7ea91590
+cpu_model=68030
+fpu_model=68882
+mmu_model=68030
+cpu_compatible=false
+cpu_24bit_addressing=false
+cpu_speed=max
+cycle_exact=false
+cachesize=0
+chipset_compatible=A3000
+chipmem_size=4
+a3000mem_size=64
+scsi_a3000=true
+kickstart_rom_file=/path/to/kickstart-a3000-2.04.rom
+hardfile2=rw,DH0:/path/to/amix-1.1.4-k30-4g.img,32,1,2,512,0,,scsi6_a3000
+a2065=slirp
+slirp_redir=tcp:2323:23:10.0.2.15
+slirp_redir=tcp:2222:22:10.0.2.15
+sound_output=normal

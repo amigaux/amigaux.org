@@ -130,6 +130,14 @@ title: "Known issues"
 
 ### Installing
 
+- <span id="read-only-image"></span>**A ready image from a zip downloaded before 2026-12-09 is
+  read-only** when unzipped on Linux or macOS, as that zip stores it; so is one from the ready-image
+  zips of 1.1 and 1.1.2. The 1.1.4 zips were re-packed on 2026-12-09 and unzip writable. Started
+  read-only in Amiberry, the system cannot write to its disk, and the first start stops with a UFS
+  panic, `freeing free frag`. Nothing was written to the image: make it writable (`chmod u+w` and
+  the image's name) and start again: [unzipping](../downloads/verify.md#unzip). On a Z3660, an image
+  that is read-only on the card is not offered as a disk at all; as the system disk, nothing starts
+  from it (read from the firmware, not seen on a machine).
 - **A disk at SCSI id 5 is not offered as a target**: the installer looks for the CD there.
 - **A reinstall can keep the old layout's size.** The installer offers a disk's own size, but in
   two cases it keeps the size of the layout already on the disk, and says so: on the A3000's own
