@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 — the packages of 2026-12-10 (0869a5e)
+
+What's new for the packages of 2026-12-10 (apkg 0.3.18.2 with apkgeng 1.12.12, kbootset 1.1.0.261209-51), installed with apkg update, apkg upgrade apkg, apkg upgrade, with no switch-off while they run. Known issues: kbootset check fixed in -51, and what apkg installs is on the disk when it returns. Amiberry files: a sixth, an A4000T with a 68060 installing 1.1.4 from the install CD. Install CD page: the 1.1.4 disc's set names and sizes. Packages page: a downloaded package file is given to pkgadd -d by its full path.
+
 ## 2026-12-09 — the packages of 2026-12-09 (0e772a1)
 
 What's new for the packages of 2026-12-09 (amix-base 1.0-49, amix-benchmark-gcc14 1.3-12, dropbear 2026.94-11, kbootset 1.1.0.261209-50, python3 3.11.18-7). Known issues: disk names after a controller change rewritten for amix-base 1.0-49, a new kbootset check entry, switching off too soon, and the Z3660 blank screen after the disk check. Deployed 2026-12-09 with the man pages of that package tree.
