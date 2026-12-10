@@ -18,8 +18,9 @@ check the free space with `df -k /` first, as a full disk shows only as a networ
 `/etc/apkg.conf` (`repo`, timeouts); `-v` with any command, such as `apkg -v update`, prints them
 first. A 1.1 system has `repo=http://pkg.amigaux.org/1.1`.
 
-A package file you downloaded yourself installs with `pkgadd -d <file> all`; leave out `all` and
-`pkgadd` asks which package to install. Allow about twice the file's size free in `/var/tmp`.
+A package file you downloaded yourself installs with its full path, such as
+`pkgadd -d /var/tmp/less-704-10.pkg all`; a relative name such as `./less-704-10.pkg` is not
+accepted. Leave out `all` and `pkgadd` asks which package to install. Allow about twice the file's size free in `/var/tmp`.
 `libcfix` replaces a file of the core package, `/usr/lib/libc.so.1`: install it with
 `apkg install libcfix`. `apkg` will not remove an essential package, such as `libcfix` or
 `amix-base`. `libsockfix` replaces the socket libraries the same way, with
