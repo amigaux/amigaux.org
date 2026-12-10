@@ -227,8 +227,9 @@ title: "Known issues"
   generations, generation 1 included, and exits 1. It is harmless: such a generation boots normally.
   Only the modules added since it was made, `xsurf`, `va2000` and `zz9knet`, do not load while it
   runs. Seen with every `kbootset` from 1.1.0.261114-45 to 1.1.0.261209-50. Fixed in `kbootset`
-  1.1.0.261209-51 (`apkg update`, then `apkg upgrade`): `kbootset check` then names the majors such
-  a generation lacks in a note, and exits 0 when it finds nothing else.
+  1.1.0.261209-51: install it with [the packages of 2026-12-10](../whats-new/index.md#2026-12-10),
+  in the order given there. `kbootset check` then names the majors such a generation lacks in a
+  note, and exits 0 when it finds nothing else.
 - **`crash` does not work on the 68060 kernel** yet, and `adb -k` there reads the kernel's own
   variables right but can show wrong values at addresses from `0x40000000` on (the kernel heap, the
   u-area); read those through `/dev/kmem`. On the 68030 kernel both work; there `crash`'s `od`
