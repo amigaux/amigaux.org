@@ -31,6 +31,24 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-10 {#2026-12-10}
+
+Updated packages in the 1.1 repository, with no new install media. Bring them in this order:
+`apkg update`, then `apkg upgrade apkg`, then `apkg upgrade`, and do not switch the machine off
+while any of them is running. The new `apkg` then updates its own engine and guards that step, as
+below; a single `apkg upgrade` ends the same, but updates the engine with the old `apkg`, without
+that guard.
+
+- `apkg` 0.3.18.2 and its package engine, `apkgeng` 1.12.12: the files an install or upgrade writes,
+  the package records and the directories it makes are on the disk before `apkg` goes on, so a power
+  cut after it no longer leaves them empty or lost. With this `apkg` installed, a power cut while it
+  updates the engine is put right by the next `apkg upgrade` or `apkg recover`, which says so in one
+  line and installs the engine again: `apkg(1)`,
+  [switching off too soon](../docs/known-issues.md#switch-off).
+- `kbootset` 1.1.0.261209-51: `kbootset check` no longer reports a boot generation that an older
+  `kbootset` composed, such as a 1.1 install's, as a problem: it names the majors that generation
+  lacks in a note: [known issues](../docs/known-issues.md#kbootset-check).
+
 ### Packages of 2026-12-09 {#2026-12-09}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
