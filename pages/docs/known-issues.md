@@ -259,9 +259,17 @@ title: "Known issues"
   not started since the last boot. Tested in emulation only, not on a real card.
 - **On a rare login the CDE desktop comes up without the File Manager.** Log out and log in again;
   if it keeps happening, start the machine again.
-- **The File Manager window can freeze on the second use of its Home icon.** Clear it from a
-  terminal: `ps -e | grep dtfile` shows its process number, and `kill -9` with that number ends
-  it. A fix is in work.
+- **The File Manager window could freeze on the second use of its Home icon,** or after a path was
+  typed. Fixed in `cde` 2.5.3-5.s: `apkg update`, then `apkg upgrade`, then start X again as given
+  in [the packages of 2026-12-11, second update](../whats-new/index.md#2026-12-11-2). A File
+  Manager that froze before that outlives a logout: `ps -e | grep dtfile` shows its process
+  number, and `kill -9` with that number ends it.
+- <span id="x-refused"></span>**A local X program can be refused** when it connects at the very
+  moment the last other local program leaves. The X server goes on: run the program again. Before
+  `x11r6.3` 6.3-17.s the server could hang instead:
+  [the packages of 2026-12-11, second update](../whats-new/index.md#2026-12-11-2).
+- **After `sh /etc/init.d/display start`, stay logged in until the login screen is back.** A
+  logout before that stops `dtlogin` while it starts.
 - **A graphical login at boot** (`start xdm`) is not yet tested on 1.1 hardware:
   [X and RTG](x11.md).
 

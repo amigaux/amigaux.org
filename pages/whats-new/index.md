@@ -31,6 +31,32 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-11, second update {#2026-12-11-2}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them. No power cycle is needed, but a running X server and CDE keep the old
+programs until X starts again, in the way given below.
+
+- `x11r6.3` 6.3-17.s: the X server no longer hangs when local programs connect one after another.
+  A local program that connects at the very moment the last one leaves is still refused, and the
+  server goes on: [known issues](../docs/known-issues.md#x-refused).
+- `cde` 2.5.3-5.s: the File Manager no longer freezes at the Home icon of the front panel or after
+  a path is typed.
+
+With CDE's login screen, after `apkg upgrade`: log out of CDE, log in as root on a text login or
+over the network, and type
+
+```
+kill `cat /var/dt/Xpid`
+sleep 10
+sh /etc/init.d/display start
+```
+
+Stay logged in there until the login screen is back: a logout before that stops `dtlogin` while it
+starts. An X started with `xstart`: end the session and start it again. Starting the machine again does it
+too. A File Manager that had frozen outlives the logout: end it with `kill`
+([known issues](../docs/known-issues.md#x)), or start the machine again.
+
 ### Packages of 2026-12-11 {#2026-12-11}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
