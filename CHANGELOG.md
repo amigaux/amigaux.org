@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — the packages of 2026-12-11 (7ea8583)
+
+What's new for the packages of 2026-12-11: z3660rtg-k46 and z3660rtg-k30 1.1.2-5 (zrtg46, zrtg30) and prngd 0.9.29-6, installed with apkg update, then apkg upgrade. With a Zorro III ZZ9000 on a 68040/68060: no X since boot, then halt and power-cycle, then check with pkginfo. Known issues: the Zorro III ZZ9000 address-space fault, marked fixed in 1.1.2-5, and the File Manager freeze at the second use of its Home icon, with the work-around. X page: a Zorro III ZZ9000 on a 68040/68060 needs z3660rtg-k46 1.1.2-5.
+
 ## 2026-12-10 — the packages of 2026-12-10 (0869a5e)
 
 What's new for the packages of 2026-12-10 (apkg 0.3.18.2 with apkgeng 1.12.12, kbootset 1.1.0.261209-51), installed with apkg update, apkg upgrade apkg, apkg upgrade, with no switch-off while they run. Known issues: kbootset check fixed in -51, and what apkg installs is on the disk when it returns. Amiberry files: a sixth, an A4000T with a 68060 installing 1.1.4 from the install CD. Install CD page: the 1.1.4 disc's set names and sizes. Packages page: a downloaded package file is given to pkgadd -d by its full path.
