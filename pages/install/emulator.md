@@ -9,16 +9,13 @@ The 68030 image runs in an emulated A3000, as the emulated SCSI disk at id 6, an
 does not emulate: see [below](#k46).
 
 - **Amiberry:** tested with the released Amiberry 8.5.0, on a Linux host: the published 68030 image,
-  unzipped and made writable, from its first start to a halt (the first-boot questions, login, the
-  network, `apkg install`, `ssh` and `scp`), with the lines below and the network lines of
+  unzipped, from its first start to a halt (the first-boot questions, login, the network,
+  `apkg install`, `ssh` and `scp`), with the lines below and the network lines of
   [way 1](../docs/emulator-network.md#user-mode).
 - **WinUAE:** not tested with 1.1.
 
-Bring your own Kickstart ROM image.
-
-Unzip the image and make it writable first: `chmod u+w amix-1.1.4-k30-4g.img` on Linux and macOS
-([unzipping](../downloads/verify.md#unzip)). Amiberry opens a read-only image read-only, and the
-first start then stops.
+Bring your own Kickstart ROM image, and unzip the image first
+([unzipping](../downloads/verify.md#unzip)).
 
 ### Ready-made Amiberry files {#uae-files}
 
@@ -42,14 +39,29 @@ The first lines of each file name its Kickstart by version and SHA-1 checksum; b
 the ZZ9000 file the network is the ZZ9000's, and X also ran on its graphics, with the CDE desktop
 ([X11](../docs/x11.md#zz9000)).
 
-1. Unzip the image and make it writable: `chmod u+w` and the image's name, on Linux and macOS
-   ([unzipping](../downloads/verify.md#unzip)).
+1. Unzip the image ([unzipping](../downloads/verify.md#unzip)).
 2. In the file, replace the two `/path/to/` paths: your Kickstart ROM image and the image.
-3. Start `amiberry -f` and the file's name. Amiberry opens with the file loaded: press *Start*. Then
-   [first boot](../docs/first-boot.md).
+3. Start Amiberry from a shell where `trap '' PIPE` was run first, for example
+   `trap '' PIPE; amiberry -f amigaux-a3000-030-scsi.uae`. Without it, an interrupted copy out of
+   the machine ends Amiberry 8.5.0. Amiberry opens with the file loaded. If it says
+   `First-run setup: Only the bundled AROS fallback was detected`, ignore it: the file names your
+   own Kickstart. Press *Start*. Then [first boot](../docs/first-boot.md).
+4. Once `login:` is on the machine's screen, log in from the host. Before that, `ssh` answers
+   `Connection reset by peer`.
 
 The network is [way 1](../docs/emulator-network.md#user-mode): from the host,
-`telnet 127.0.0.1 2323` or `ssh -p 2222 root@127.0.0.1`, and `scp -O -P 2222`.
+`telnet 127.0.0.1 2323` or `ssh -p 2222 root@127.0.0.1`, and `scp -O -P 2222`. A second `scp -r`
+into a directory that already exists on the machine lands one level deeper, inside it: remove the
+target first.
+
+**These ports are open to your whole network.** Amiberry listens on 2222 and 2323 on all of the
+host's network interfaces, not only on the local machine, and it has no setting to limit that.
+Give root a real password at the first-boot questions. A firewall on the host that blocks the two
+ports, or removing the two `slirp_redir` lines from the file, closes them:
+[networking in the emulator](../docs/emulator-network.md#open-ports).
+
+If the first start stops with `freeing free frag`, the image is read-only: make it writable with
+`chmod u+w` and the image's name, on Linux and macOS ([known issues](../docs/known-issues.md#read-only-image)).
 
 <span id="uae-cd"></span>**The A4000T file** installs from the install CD onto an empty disk on
 the A4000T's own SCSI, the CD at id 3 and the disk at id 0. It was tested as it is on the released
@@ -60,7 +72,8 @@ to login.
 1. Make an empty disk file of 1 GB: `truncate -s 1G amigaux-a4000t.img` on Linux.
 2. In the file, replace the four `/path/to/` paths: your Kickstart ROM image, the boot floppy
    `amix-1.1.4-boot-k46-1.adf`, the install CD and the disk file.
-3. Start `amiberry -f` and the file's name, and press *Start*. When the screen says
+3. Start Amiberry as above, `trap '' PIPE; amiberry -f` and the file's name, and press *Start*.
+   When the screen says
    `L11 insert boot volume 2 of 2`, put `amix-1.1.4-boot-k46-2.adf` in DF0. Then
    [install](cd.md#install).
 4. When the install is done, empty the `floppy0=` line in the file; the CD may stay. Start again:
