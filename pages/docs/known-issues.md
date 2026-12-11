@@ -252,8 +252,16 @@ title: "Known issues"
   1.0-41 (`apkg update`, then `apkg upgrade`): `xstart` then stops and says why.
 - **CDE programs run as root leave a `/.dt` directory**, and the login screen can then hang. Run
   them as an ordinary user.
+- <span id="zz9000-z3"></span>**A ZZ9000 in Zorro III mode on a 68040 or 68060 left the kernel too
+  little room once X was running.** Programs, large writes and package upgrades could then fail,
+  and the machine could stop. Fixed in `z3660rtg-k46` 1.1.2-5 (package `zrtg46`): install it with
+  [the packages of 2026-12-11](../whats-new/index.md#2026-12-11), in the way given there, with X
+  not started since the last boot. Tested in emulation only, not on a real card.
 - **On a rare login the CDE desktop comes up without the File Manager.** Log out and log in again;
   if it keeps happening, start the machine again.
+- **The File Manager window can freeze on the second use of its Home icon.** Clear it from a
+  terminal: `ps -e | grep dtfile` shows its process number, and `kill -9` with that number ends
+  it. A fix is in work.
 - **A graphical login at boot** (`start xdm`) is not yet tested on 1.1 hardware:
   [X and RTG](x11.md).
 

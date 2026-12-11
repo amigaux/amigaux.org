@@ -31,6 +31,29 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-11 {#2026-12-11}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them. With a ZZ9000 in Zorro III mode on a 68040 or 68060, follow the steps
+below instead.
+
+- `z3660rtg-k46` and `z3660rtg-k30` 1.1.2-5 (packages `zrtg46`, `zrtg30`): on a 68040 or 68060
+  with a ZZ9000 in Zorro III mode, the display driver took almost all of the kernel's address space
+  once X was running, so programs, large writes and package upgrades could fail, and the machine
+  could stop. The new driver leaves the kernel room. On the 68030 kernel its code is unchanged.
+  Tested in emulation only, not on a real card: [known issues](../docs/known-issues.md#zz9000-z3).
+- `prngd` 0.9.29-6: only its description changed. It now says that 1.1 has `/dev/random` and that
+  nothing in 1.1 needs `prngd`; the programs are unchanged.
+
+With a ZZ9000 in Zorro III mode on a 68040 or 68060:
+
+1. Start the machine and do not start X. If the graphical login starts at boot, type
+   `echo display=no >> /etc/rc.conf` as root, then halt and switch off and on.
+2. As root on the console, `apkg update`, then `apkg upgrade`.
+3. Halt with `init 0`, then switch off and on: a reset is not enough.
+4. Check with `pkginfo -l zrtg46 | grep VERSION`: it shows 1.1.2-5. If you added the `display=no`
+   line, remove it from `/etc/rc.conf` again.
+
 ### Packages of 2026-12-10 {#2026-12-10}
 
 Updated packages in the 1.1 repository, with no new install media. Bring them in this order:
