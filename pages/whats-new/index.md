@@ -31,6 +31,19 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-13 {#2026-12-13}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, then `apkg install sftp-server`, brings them. `apkg upgrade` does not bring the new
+`sftp-server` by itself; it says so and names that command.
+
+- `sftp-server` 10.6p2-1, new: OpenSSH's SFTP server, for `dropbear`. A recent OpenSSH's `scp`,
+  without `-O`, and its `sftp` now work against Amix: `sftp-server(8)`. Tested in emulation, on the
+  68030 kernel.
+- `dropbear` 2026.94-12: it depends on `sftp-server`, and an upgrade says so when `sftp-server` is
+  missing, with the command that installs it; `scp -O` works meanwhile. A new
+  `apkg install dropbear` installs `sftp-server` first. `dropbear(8)`, `scp(1)`.
+
 ### Packages of 2026-12-11, second update {#2026-12-11-2}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then

@@ -66,7 +66,8 @@ The script has the service's name: `/etc/init.d/syslogd`, `/etc/init.d/display`.
 - Root may log in by password or by key; an empty password is refused. To limit that, set
   `dropbear_flags=` in `/etc/rc.conf`: `-w` refuses root altogether, `-g` lets root in by key
   only, `-s` lets every user in by key only.
-- There is no SFTP: from a recent OpenSSH, copy with `scp -O`.
+- SFTP needs the `sftp-server` package, from 2026-12-13: `apkg install sftp-server`. With it, a
+  recent OpenSSH's `scp` and `sftp` work; without it, copy with `scp -O`.
 - Logging in takes under 3 seconds on a 68060, and the key exchange under 2 seconds, the
   post-quantum hybrid included (measured on an A4000 with a Z3660); copying with `scp` runs at
   about 170 KB/s.
