@@ -17,8 +17,8 @@ ifup_dhcpwait=30
 
 `service=yes` or `no` switches a service; `service_key=value` is one of its settings, named in the
 service's own manual page. A service with no line gets its own default, which its page states. Installing, updating or
-removing a package never changes a line you have; `thttpd` adds its own `thttpd=no` line when the
-file has none. A bad value is reported in the boot log, `/var/adm/rc.log`. See `rc.conf(4)`.
+removing a package never changes the file. A bad value is reported in the boot log,
+`/var/adm/rc.log`. See `rc.conf(4)`.
 
 The original Amiga UNIX services in `/etc/rc2.d` do not read this file.
 
