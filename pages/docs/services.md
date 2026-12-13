@@ -91,7 +91,7 @@ new default beside it as `/etc/default/login.new`. The line does not apply to SS
 
 The `thttpd` package, from 2026-12-13, is a small web server: `apkg install thttpd`. It is off after
 installation: `thttpd=yes` in `/etc/rc.conf` switches it on, and it serves the pages in `/var/www`.
-See `thttpd(8)` and `thttpd.conf(5)`.
+See `thttpd.init(8)`, `thttpd(8)` and `thttpd.conf(5)`.
 
 ### The clock
 
