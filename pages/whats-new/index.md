@@ -31,6 +31,21 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-13, third update {#2026-12-13-3}
+
+New packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg install nano` or `apkg install thttpd`, adds them.
+
+- `nano` 9.3-1, new, a contributed port: GNU nano, a small and friendly editor, with `rnano`,
+  `nanorc(5)`, 44 syntax files and a sample nanorc. Syntax colours need a terminal entry with at
+  least 16 colour pairs; the stock entries and CDE's `dtterm` have fewer, so highlighting loads but
+  shows no colour there. `nano(1)`. Tested in emulation, on the 68030 kernel; with thanks to
+  SonnyJim.
+- `thttpd` 2.29-1, new, a contributed port: a small web server, off until `/etc/rc.conf` says
+  `thttpd=yes`; a statistics page ships as an example to switch on. It needs a floating-point unit:
+  on a 68030, a 68881 or 68882. `thttpd(8)`, [services](../docs/services.md#web-server). Tested in
+  emulation, on the 68030 kernel; with thanks to SonnyJim.
+
 ### Packages of 2026-12-13, second update {#2026-12-13-2}
 
 A new package in the 1.1 repository, with no new install media: `apkg update`, then

@@ -33,6 +33,8 @@ The original Amiga UNIX services in `/etc/rc2.d` do not read this file.
 | `dropbear=` | `yes` | the SSH server: [remote login](#remote-login) |
 | `dropbear_flags=` | none | options for the SSH server, e.g. `-g`: [remote login](#remote-login) |
 | `dropbear_keytime=` | `900` | seconds the first start may spend making the host key |
+| `thttpd=` | `no` | the web server, from the `thttpd` package: [web server](#web-server) |
+| `thttpd_flags=` | none | options for the web server: `thttpd(8)` |
 | `ntp=` | `yes` | setting the clock from the network: [the clock](#the-clock) |
 | `ntp_servers=` | `0.pool.ntp.org 1.pool.ntp.org 2.pool.ntp.org` | time servers asked after the ones DHCP gives |
 
@@ -84,6 +86,12 @@ question `Do you want to allow root to log in over the network?` sets it:
 To change it later, edit that line as root. An update of the system keeps your edit and puts any
 new default beside it as `/etc/default/login.new`. The line does not apply to SSH: use
 `dropbear_flags=` (above).
+
+### Web server
+
+The `thttpd` package, from 2026-12-13, is a small web server: `apkg install thttpd`. It is off after
+installation: `thttpd=yes` in `/etc/rc.conf` switches it on, and it serves the pages in `/var/www`.
+See `thttpd.init(8)`, `thttpd(8)` and `thttpd.conf(5)`.
 
 ### The clock
 
