@@ -9,6 +9,10 @@ title: "Known issues"
 - **A 68030 needs a 68881 or 68882 floating-point unit.** Commodore's own programs, the C compiler
   `cc` among them, are built for it and do not run on a 68030 without one:
   [hardware](../hardware/index.md).
+- **An early 68060, revision 5 or lower, can use stale data** when the accelerator's firmware or
+  AmigaOS has turned on its superscalar dispatch before Amix starts (Motorola errata I14 and I15).
+  The 1.1 kernel does not work around this. Not seen in our tests: on the boards we measured, the
+  feature is off when Amix starts.
 
 ### Starting and stopping
 
@@ -238,6 +242,9 @@ title: "Known issues"
   68060 lacks (64-bit multiply and divide, `movep`, `cmp2`, `chk2`) are emulated. No installed
   program uses either.
 - **Ending an X session** has twice crashed a 68060 machine.
+- **A logged-in user can stop the system with a crafted program**: the kernel does not check a
+  floating-point state that a program restores with its context. Commodore's original kernel has
+  the same fault. It matters only on a system with users you do not trust; 1.1 has no fix.
 
 ### X
 
