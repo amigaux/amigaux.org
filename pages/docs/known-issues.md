@@ -41,6 +41,12 @@ title: "Known issues"
   it halts by itself within five minutes. Do not switch off until the console says the system is
   halted. If `who -r` still shows the old run level half a minute after the shutdown, type
   `/sbin/init 0` (or `/sbin/init 6` for a restart) once more; the system then halts at once.
+- <span id="halt-message"></span>**The halt message can appear at the top of the screen.** After
+  `init 0`, the console sometimes draws `The system is halted; you may reboot or turn off power.` on
+  the top line of the screen instead of the bottom, so the screen seems to stop at
+  `The system is down.` and `dlm: halt pass: N module(s) stopped`. The system is halted all the
+  same: wait 10 seconds as usual, then switch off or reset. Every 1.1 kernel does this on the
+  Amiga's own screen; 1.1 has no fix.
 - <span id="syslog-not-started"></span>**After a reboot the system log is sometimes not started**,
   with `syslog` 1.0-2, the one in 1.1.4. The start script reads the previous boot's `syslogd`
   process number from `/etc/syslog.pid`; when another program happens to have that number now, it
