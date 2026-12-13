@@ -31,6 +31,14 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-13, second update {#2026-12-13-2}
+
+A new package in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg install watch`, adds it.
+
+- `watch` 0.4.0-1, new, a contributed port: it runs a command at an interval and shows its output.
+  `watch(1)`. Tested in emulation, on the 68030 kernel; with thanks to SonnyJim.
+
 ### Packages of 2026-12-13 {#2026-12-13}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
