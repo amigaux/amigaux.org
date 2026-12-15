@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 — Known issues: the 256 MiB file-size limit outside a login (7400855)
+
+The limit holds outside a login at the console or over telnet: SSH, rsh, rexec, cron, boot scripts and graphical logins. The entry gives the ulimit for sh, ksh and bash, and notes the bash 1.12.2 crash.
+
 ## 2026-12-15 — What's new: the packages of 2026-12-15 (bb171c3)
 
 apkg 0.3.18.3 and apkgeng 1.12.13: apkg's own pkgrm refuses an essential or kernel-module package. The Packages page's pkgrm sentence follows.
