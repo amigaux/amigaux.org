@@ -28,8 +28,7 @@ check the free space with `df -k /` first, as a full disk shows only as a networ
 `/etc/apkg.conf` (`repo`, timeouts); `-v` with any command, such as `apkg -v update`, prints them
 first. A 1.1 system has `repo=http://pkg.amigaux.org/1.1`.
 
-A package file you downloaded yourself installs, as root, with `apkg`'s own `pkgadd` and the file's
-full path; a relative name such as `./less-704-10.pkg` is not accepted:
+A package file you downloaded yourself installs, as root, with `apkg`'s own `pkgadd`:
 
 ```
 /usr/apkg/bin/pkgadd -n -a /var/apkg/admin -d /var/tmp/less-704-10.pkg all
