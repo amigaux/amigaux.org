@@ -31,6 +31,21 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-15 {#2026-12-15}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them. On 1.1.3 and 1.1.4 one `apkg upgrade` brings both; on 1.1 and 1.1.2,
+run `apkg upgrade` a second time for the engine. If the removal of a kernel-module package was tried
+after the engine was updated but before `apkg` was, and is left pending: `apkg -f recover`, then
+`apkg upgrade`.
+
+- `apkg` 0.3.18.3 and its package engine, `apkgeng` 1.12.13: `apkg`'s own `pkgrm`,
+  `/usr/apkg/bin/pkgrm`, typed by hand, no longer removes an essential package or a kernel-module
+  package. It refuses with one line that names `apkg`, and removes nothing. Remove packages with
+  `apkg remove`, an essential one with `apkg --force-remove-essential remove`; `pkgrm -E` overrides
+  by hand. The original `/usr/sbin/pkgrm` is unchanged. `apkg(1)` and `pkgrm-apkgeng(1M)`, the page
+  of `apkg`'s own `pkgrm`, say which command to type: [packages](../packages/index.md).
+
 ### Packages of 2026-12-13, third update {#2026-12-13-3}
 
 New packages in the 1.1 repository, with no new install media: `apkg update`, then

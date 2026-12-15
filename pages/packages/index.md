@@ -15,8 +15,10 @@
 
 **Install and remove with `apkg`**: `apkg install <name>` and `apkg remove <name>`. `apkg` refuses
 to remove an essential package, keeps the kernel-module record and the boot generation right, and
-runs a package's removal scripts without questions. A `pkgrm` typed by hand skips `apkg`'s checks;
-the original `pkgrm` also cannot remove a package that has removal scripts.
+runs a package's removal scripts without questions. The original `pkgrm`, which a typed `pkgrm`
+runs, skips these checks and cannot remove a package that has removal scripts. Since the
+[packages of 2026-12-15](../whats-new/index.md#2026-12-15), `apkg`'s own `/usr/apkg/bin/pkgrm`
+refuses an essential or kernel-module package.
 
 A `pkgadd`, `pkgrm` or `pkgchk` typed by name is the original 1991 tool in `/usr/sbin`, and
 `pkginfo` the one in `/usr/bin`; the ones `apkg` uses are in `/usr/apkg/bin`. Both work on the same
