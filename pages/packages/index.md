@@ -13,14 +13,34 @@
 <span class="u"># apkg upgrade apkg</span>        the client itself
 <span class="u"># apkg remove less</span></div>
 
+**Install and remove with `apkg`**: `apkg install <name>` and `apkg remove <name>`. `apkg` refuses
+to remove an essential package, keeps the kernel-module record and the boot generation right, and
+runs a package's removal scripts without questions. A `pkgrm` typed by hand skips `apkg`'s checks;
+the original `pkgrm` also cannot remove a package that has removal scripts.
+
+A `pkgadd`, `pkgrm` or `pkgchk` typed by name is the original 1991 tool in `/usr/sbin`, and
+`pkginfo` the one in `/usr/bin`; the ones `apkg` uses are in `/usr/apkg/bin`. Both work on the same
+package database, so the original `pkginfo` and `pkgchk` are fine for looking at what is installed.
+Remove packages with `apkg remove`.
+
 Run `apkg update` before an install or upgrade. A download goes to `/var/apkg/cache` on the root:
 check the free space with `df -k /` first, as a full disk shows only as a network error. Settings:
 `/etc/apkg.conf` (`repo`, timeouts); `-v` with any command, such as `apkg -v update`, prints them
 first. A 1.1 system has `repo=http://pkg.amigaux.org/1.1`.
 
-A package file you downloaded yourself installs with its full path, such as
-`pkgadd -d /var/tmp/less-704-10.pkg all`; a relative name such as `./less-704-10.pkg` is not
-accepted. Leave out `all` and `pkgadd` asks which package to install. Allow about twice the file's size free in `/var/tmp`.
+A package file you downloaded yourself installs, as root, with `apkg`'s own `pkgadd` and the file's
+full path; a relative name such as `./less-704-10.pkg` is not accepted:
+
+```
+/usr/apkg/bin/pkgadd -n -a /var/apkg/admin -d /var/tmp/less-704-10.pkg all
+```
+
+It installs no dependencies (install them first with `apkg install`) and does none of `apkg`'s
+steps: a kernel, loader or module package installs only with `apkg install`. A package that is in
+the catalog installs or upgrades better with `apkg install` or `apkg upgrade`. The original `pkgadd`
+may stop to ask, and cannot install every package. Allow about twice the file's size free in
+`/var/tmp`.
+
 `libcfix` replaces a file of the core package, `/usr/lib/libc.so.1`: install it with
 `apkg install libcfix`. `apkg` will not remove an essential package, such as `libcfix` or
 `amix-base`. `libsockfix` replaces the socket libraries the same way, with
