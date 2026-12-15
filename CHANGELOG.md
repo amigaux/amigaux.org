@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 — Packages: which package commands to type (0750a97, f2a620b)
+
+Packages: install and remove with apkg, and why; which pkgadd, pkgrm, pkgchk and pkginfo a typed name runs; a downloaded .pkg installs with /usr/apkg/bin/pkgadd -n -a /var/apkg/admin. Each command measured on 1.1.4, on both kernel lines.
+
 ## 2026-12-11 — the packages of 2026-12-11 (7ea8583)
 
 What's new for the packages of 2026-12-11: z3660rtg-k46 and z3660rtg-k30 1.1.2-5 (zrtg46, zrtg30) and prngd 0.9.29-6, installed with apkg update, then apkg upgrade. With a Zorro III ZZ9000 on a 68040/68060: no X since boot, then halt and power-cycle, then check with pkginfo. Known issues: the Zorro III ZZ9000 address-space fault, marked fixed in 1.1.2-5, and the File Manager freeze at the second use of its Home icon, with the work-around. X page: a Zorro III ZZ9000 on a 68040/68060 needs z3660rtg-k46 1.1.2-5.
