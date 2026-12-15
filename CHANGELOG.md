@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 — What's new: the packages of 2026-12-15 (bb171c3)
+
+apkg 0.3.18.3 and apkgeng 1.12.13: apkg's own pkgrm refuses an essential or kernel-module package. The Packages page's pkgrm sentence follows.
+
 ## 2026-12-15 — Packages: which package commands to type (0750a97, f2a620b)
 
 Packages: install and remove with apkg, and why; which pkgadd, pkgrm, pkgchk and pkginfo a typed name runs; a downloaded .pkg installs with /usr/apkg/bin/pkgadd -n -a /var/apkg/admin. Each command measured on 1.1.4, on both kernel lines.

@@ -34,7 +34,7 @@ Plans, with no dates; they may change.
 ### Packages of 2026-12-15 {#2026-12-15}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
-`apkg upgrade`, brings them. On 1.1.3 and 1.1.4 one `apkg upgrade` brings both; on 1.1 and 1.1.2,
+`apkg upgrade`, brings them. On 1.1.3 and 1.1.4 one `apkg upgrade` brings both; on 1.1, 1.1.1 and 1.1.2,
 run `apkg upgrade` a second time for the engine. If the removal of a kernel-module package was tried
 after the engine was updated but before `apkg` was, and is left pending: `apkg -f recover`, then
 `apkg upgrade`.
