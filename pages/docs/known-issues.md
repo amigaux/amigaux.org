@@ -131,8 +131,15 @@ title: "Known issues"
   hexadecimal, so unit 6 is `c6d0` on the first card, `ced0` on the second, `c16d0` on the third.
 - **`/etc/rdb -V` shows a slice of 2 GiB or more with a negative size in bytes.** The block counts
   on the same line are right; only the display is wrong.
-- **A file over 256 MiB needs the `ulimit` raised.** Every login has it raised already, to 2 GiB,
-  in `/etc/default/login`.
+- <span id="file-size"></span>**A file over 256 MiB can need the `ulimit` raised.** A login at the
+  console or over `telnet` has it raised to 2 GiB, by `/etc/default/login`, and so has what is
+  started from that login. Everything else keeps the system's default of 256 MiB: an SSH session
+  (`dropbear`), `rsh` and `rexec`, `cron` jobs, the boot scripts, and a graphical login at the login
+  screen (CDE or `xdm`). There a write past 256 MiB fails with `File too large`; the original
+  `bash`, 1.12.2, can crash instead, and an interactive `bash` session then ends. Raise the limit in
+  that session, or at the top of the script: in `sh`, `ulimit 4194303`; in `ksh`,
+  `ulimit -f 4194303`; in `bash`, `ulimit -f 2097151`, as `bash` counts in KiB and refuses 4194303.
+  A package update for 1.1 is to raise it for these too.
 
 ### Memory and swap
 
