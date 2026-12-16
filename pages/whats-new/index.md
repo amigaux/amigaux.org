@@ -31,6 +31,21 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-16 {#2026-12-16}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them; then restart the machine, as the new file-size limit takes effect from
+the next start.
+
+- `amix-base` 1.0-54: what the boot starts, such as SSH sessions, `rsh` and `rexec`, `cron` jobs and
+  the sessions of the login screen, gets a login's 2 GiB file-size limit instead of 256 MiB, from
+  the next start. An `/etc/inittab` edited by hand is kept, with the new one beside it as
+  `/etc/inittab.new`, and the update says so; merge it for the change to apply: `initlimit(1M)`,
+  [known issues](../docs/known-issues.md#file-size).
+- `apkg` 0.3.18.4: `apkg remove` and `apkg purge` refuse a kernel module that another installed
+  module needs, and name the module that needs it and what to remove first. If such a module was
+  removed before, `apkg install` it again. `apkg(1)`.
+
 ### Packages of 2026-12-15 {#2026-12-15}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
