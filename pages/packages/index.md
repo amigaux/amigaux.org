@@ -14,9 +14,11 @@
 <span class="u"># apkg remove less</span></div>
 
 **Install and remove with `apkg`**: `apkg install <name>` and `apkg remove <name>`. `apkg` refuses
-to remove an essential package, keeps the kernel-module record and the boot generation right, and
-runs a package's removal scripts without questions. The original `pkgrm`, which a typed `pkgrm`
-runs, skips these checks and cannot remove a package that has removal scripts. Since the
+to remove an essential package, and, since the
+[packages of 2026-12-16](../whats-new/index.md#2026-12-16), a kernel module that another installed
+module needs; it keeps the kernel-module record and the boot generation right, and runs a package's
+removal scripts without questions. The original `pkgrm`, which a typed `pkgrm` runs, skips these
+checks and cannot remove a package that has removal scripts. Since the
 [packages of 2026-12-15](../whats-new/index.md#2026-12-15), `apkg`'s own `/usr/apkg/bin/pkgrm`
 refuses an essential or kernel-module package.
 

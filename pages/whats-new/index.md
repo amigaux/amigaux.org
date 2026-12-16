@@ -35,7 +35,8 @@ Plans, with no dates; they may change.
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
 `apkg upgrade`, brings them; then restart the machine, as the new file-size limit takes effect from
-the next start.
+the next start. On 1.1, 1.1.1 or 1.1.2 without the [packages of 2026-12-15](#2026-12-15), run
+`apkg upgrade` a second time for the engine, as given there.
 
 - `amix-base` 1.0-54: what the boot starts, such as SSH sessions, `rsh` and `rexec`, `cron` jobs and
   the sessions of the login screen, gets a login's 2 GiB file-size limit instead of 256 MiB, from
