@@ -144,6 +144,10 @@ title: "Known issues"
   once your file's entries run `/sbin/initlimit` as the new one's do (`initlimit(1M)`). Until then,
   raise the limit in the session, or at the top of the script: in `sh`, `ulimit 4194303`; in `ksh`,
   `ulimit -f 4194303`; in `bash`, `ulimit -f 2097151`, as `bash` counts in KiB and refuses 4194303.
+- <span id="ufs-only"></span>**`openssl` and `wget` install only on a UFS file system.** Some of
+  their files have names longer than the 14 characters an s5 file system takes, so `apkg` refuses
+  them where `/opt` is on s5. Every system the installer makes has a UFS root; only one set up
+  another way can have `/opt` on s5.
 
 ### Memory and swap
 
@@ -207,6 +211,11 @@ title: "Known issues"
   ([remote login](services.md#remote-login)); after an FTP upload, compare the size at the other
   end. Downloads from the system's own FTP server arrive whole: `ftpdfix`, in the base set, fixes
   that server.
+- <span id="ncftp-passive"></span>**An NcFTP upload in passive mode can lose part of the file** on
+  1.1, while the transfer still reports success. Active mode, which the `ncftp` package uses by
+  default on Amix, is not affected. Where only passive mode works, for example behind a firewall
+  that refuses incoming connections, choose it with `-F` on `ncftpget`, `ncftpput` and `ncftpls`, or
+  with `set passive on` in `ncftp`, and check the size of what arrived.
 - <span id="ssh-no-pty"></span>**An SSH login can end at once with `PTY allocation request failed on
   channel 0`** and `shell request failed on channel 0`, with `dropbear` 2026.94-7, the one in 1.1.4,
   or -6, in 1.1.3. The cause is on the machine, not the network: the server could not give the

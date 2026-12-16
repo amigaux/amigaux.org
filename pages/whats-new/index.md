@@ -31,6 +31,35 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-16, second update {#2026-12-16-2}
+
+New packages in the 1.1 repository, with no new install media: `apkg update`, then `apkg install`
+with the package's name, adds them; `apkg install wget` brings `ca-cert` with it.
+
+- `openssl` 3.5.10-1, new, a contributed port: the `openssl` command, and the static `libcrypto` and
+  `libssl` libraries with their headers for building programs. It needs a floating-point unit (on a
+  68030, a 68881 or 68882) and `/dev/urandom`, from the `random` kernel module. It installs only
+  where `/opt` is on a UFS file system, as on every system the installer makes:
+  [known issues](../docs/known-issues.md#ufs-only). `openssl(1)`, and a page for each command, such
+  as `ossl-s_client(1)`. Tested in emulation, on the 68030 and 68060 kernels, and on an A4000T with
+  a 68060; with thanks to SonnyJim.
+- `ca-cert` 2026.11.20-1, new, contributed: Mozilla's root certificates, as
+  `/opt/amix/ssl/cert.pem`, where `openssl` and `wget` look for them. Newer certificates come as new
+  versions of the package. Tested with `openssl`, in emulation and on an A4000T with a 68060; with
+  thanks to SonnyJim.
+- `wget` 1.25.0-1, new, a contributed port: GNU Wget, downloads over HTTP, HTTPS and FTP. It checks
+  a server's certificate against those of `ca-cert`, which it brings with it. Like `openssl`, it
+  needs a floating-point unit and a UFS file system. `wget(1)`, `wgetrc(5)`. Tested in emulation, on
+  the 68030 and 68060 kernels; with thanks to SonnyJim.
+- `ncftp` 3.2.7-1, new, a contributed port: the NcFTP client, `ncftp`, with `ncftpget`, `ncftpput`
+  and `ncftpls` for scripts. On Amix it uses active mode by default, as a passive-mode upload can
+  lose part of the file: [known issues](../docs/known-issues.md#ncftp-passive). It needs a
+  floating-point unit. `ncftp(1)`. Tested in emulation, on the 68030 and 68060 kernels; with thanks
+  to SonnyJim.
+- `dopewars` 1.4.8-1, new, a contributed port: a turn-based trading game in a terminal,
+  single-player or over the network; `dopewars -n` starts a single-player game at once. Tested in
+  emulation, on the 68030 and 68060 kernels; with thanks to SonnyJim.
+
 ### Packages of 2026-12-16 {#2026-12-16}
 
 Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
