@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — What's new: the packages of 2026-12-16; the file-size limit fixed (dc5136a, 987ea80)
+
+amix-base 1.0-54: what the boot starts gets a login's 2 GiB file-size limit; apkg 0.3.18.4: remove and purge keep a kernel module another installed module needs. Known issues: the file-size entry says it is fixed by amix-base 1.0-54, with the restart and an edited inittab. The Packages page names the new refusal, and the 2026-12-16 section points a system that skipped 2026-12-15 to its second upgrade.
+
 ## 2026-12-15 — Known issues: the 256 MiB file-size limit outside a login (7400855)
 
 The limit holds outside a login at the console or over telnet: SSH, rsh, rexec, cron, boot scripts and graphical logins. The entry gives the ulimit for sh, ksh and bash, and notes the bash 1.12.2 crash.
