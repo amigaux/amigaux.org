@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — What's new: the packages of 2026-12-16, second update (5845f31)
+
+openssl 3.5.10-1, ca-cert 2026.11.20-1, wget 1.25.0-1, ncftp 3.2.7-1 and dopewars 1.4.8-1, contributed ports. Known issues: an NcFTP upload in passive mode can lose part of the file (active mode, the default, is not affected); openssl and wget install only on UFS.
+
 ## 2026-12-16 — What's new: the packages of 2026-12-16; the file-size limit fixed (dc5136a, 987ea80)
 
 amix-base 1.0-54: what the boot starts gets a login's 2 GiB file-size limit; apkg 0.3.18.4: remove and purge keep a kernel module another installed module needs. Known issues: the file-size entry says it is fixed by amix-base 1.0-54, with the restart and an edited inittab. The Packages page names the new refusal, and the 2026-12-16 section points a system that skipped 2026-12-15 to its second upgrade.
