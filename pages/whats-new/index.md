@@ -42,10 +42,10 @@ Updated packages in the 1.1 repository, with no new install media: `apkg update`
 - `openssl` 3.5.10-2: 68k assembly for its arithmetic. RSA is 1.5 to 1.7 times and P-256 1.3 to 1.5
   times as fast, ChaCha20-Poly1305 up to 1.8 times, on the 68030 and the 68060. Tested in emulation,
   on the 68030 and 68060 kernels, and on an A4000T with a 68060.
-- `ncftp` 3.2.7-2: uploads in passive mode arrive whole, and passive mode is the default again; a
-  passive download is slower than an active one:
+- `ncftp` 3.2.7-3: uploads in passive mode arrive whole, and passive mode is the default again, as
+  upstream; passive downloads are as fast as active ones. On 1.1, leave `so-bufsize` and `-B` unset:
   [known issues](../docs/known-issues.md#ncftp-passive). Tested in emulation, on the 68030 and 68060
-  kernels.
+  kernels, and on an A4000T with a 68060.
 - `wget` 1.25.0-2: rebuilt on `openssl` 3.5.10-2; an HTTPS connection is set up about a tenth
   faster. Tested in emulation, on the 68030 and 68060 kernels.
 

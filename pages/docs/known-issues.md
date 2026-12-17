@@ -213,11 +213,11 @@ title: "Known issues"
   that server.
 - <span id="ncftp-passive"></span>**An upload with `ncftp` 3.2.7-1 in passive mode can lose part of
   the file** on 1.1, while the transfer still reports success; 3.2.7-1 uses active mode by default
-  for that reason. Fixed in `ncftp` 3.2.7-2: `apkg update`, then `apkg upgrade`. Uploads then arrive
-  whole in both modes, and passive mode is the default again. A passive download is slower than an
-  active one on Amix: where the server can connect back, choose active mode with `-E` on `ncftpget`,
-  `ncftpput` and `ncftpls`, or with `set passive off` in `ncftp`. A user who ran `ncftp` 3.2.7-1
-  keeps active mode in `ncftp`, as that version saved it in the user's settings;
+  for that reason. Fixed in `ncftp` 3.2.7-3: `apkg update`, then `apkg upgrade`. Uploads then arrive
+  whole in both modes, passive mode is the default again, as upstream, and passive downloads are as
+  fast as active ones. On 1.1, leave `so-bufsize` in `ncftp` and `-B` on `ncftpget` unset: a receive
+  buffer larger than the system's 4 KB makes a transfer slower, not faster. A user who ran `ncftp`
+  3.2.7-1 keeps active mode in `ncftp`, as that version saved it in the user's settings;
   `set passive optional` in `ncftp` returns to the default.
 - <span id="ssh-no-pty"></span>**An SSH login can end at once with `PTY allocation request failed on
   channel 0`** and `shell request failed on channel 0`, with `dropbear` 2026.94-7, the one in 1.1.4,
