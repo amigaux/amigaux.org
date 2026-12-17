@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 — What's new: the packages of 2026-12-17 (66ee8aa, 5091c24, d41bda6)
+
+libsockfix 1.0-2, openssl 3.5.10-2, ncftp 3.2.7-3 and wget 1.25.0-2. Known issues: ncftp passive uploads fixed, passive downloads as fast as active ones, so-bufsize and -B best left unset on 1.1. Packages: the libsockfix line names 1.0-2's connect fix.
+
 ## 2026-12-16 — What's new: the packages of 2026-12-16, second update (5845f31)
 
 openssl 3.5.10-1, ca-cert 2026.11.20-1, wget 1.25.0-1, ncftp 3.2.7-1 and dopewars 1.4.8-1, contributed ports. Known issues: an NcFTP upload in passive mode can lose part of the file (active mode, the default, is not affected); openssl and wget install only on UFS.
