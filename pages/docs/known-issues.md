@@ -211,11 +211,14 @@ title: "Known issues"
   ([remote login](services.md#remote-login)); after an FTP upload, compare the size at the other
   end. Downloads from the system's own FTP server arrive whole: `ftpdfix`, in the base set, fixes
   that server.
-- <span id="ncftp-passive"></span>**An NcFTP upload in passive mode can lose part of the file** on
-  1.1, while the transfer still reports success. Active mode, which the `ncftp` package uses by
-  default on Amix, is not affected. Where only passive mode works, for example behind a firewall
-  that refuses incoming connections, choose it with `-F` on `ncftpget`, `ncftpput` and `ncftpls`, or
-  with `set passive on` in `ncftp`, and check the size of what arrived.
+- <span id="ncftp-passive"></span>**An upload with `ncftp` 3.2.7-1 in passive mode can lose part of
+  the file** on 1.1, while the transfer still reports success; 3.2.7-1 uses active mode by default
+  for that reason. Fixed in `ncftp` 3.2.7-2: `apkg update`, then `apkg upgrade`. Uploads then arrive
+  whole in both modes, and passive mode is the default again. A passive download is slower than an
+  active one on Amix: where the server can connect back, choose active mode with `-E` on `ncftpget`,
+  `ncftpput` and `ncftpls`, or with `set passive off` in `ncftp`. A user who ran `ncftp` 3.2.7-1
+  keeps active mode in `ncftp`, as that version saved it in the user's settings;
+  `set passive optional` in `ncftp` returns to the default.
 - <span id="ssh-no-pty"></span>**An SSH login can end at once with `PTY allocation request failed on
   channel 0`** and `shell request failed on channel 0`, with `dropbear` 2026.94-7, the one in 1.1.4,
   or -6, in 1.1.3. The cause is on the machine, not the network: the server could not give the

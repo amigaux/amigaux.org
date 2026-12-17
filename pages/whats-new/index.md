@@ -31,6 +31,24 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-17 {#2026-12-17}
+
+Updated packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings them.
+
+- `libsockfix` 1.0-2: a program that connects on a socket set non-blocking (`O_NONBLOCK`) no longer
+  loses the start of what it sends: the connection counts as made only once it is, and a refused one
+  is reported. Tested in emulation, on the 68030 and 68060 kernels.
+- `openssl` 3.5.10-2: 68k assembly for its arithmetic. RSA is 1.5 to 1.7 times and P-256 1.3 to 1.5
+  times as fast, ChaCha20-Poly1305 up to 1.8 times, on the 68030 and the 68060. Tested in emulation,
+  on the 68030 and 68060 kernels, and on an A4000T with a 68060.
+- `ncftp` 3.2.7-2: uploads in passive mode arrive whole, and passive mode is the default again; a
+  passive download is slower than an active one:
+  [known issues](../docs/known-issues.md#ncftp-passive). Tested in emulation, on the 68030 and 68060
+  kernels.
+- `wget` 1.25.0-2: rebuilt on `openssl` 3.5.10-2; an HTTPS connection is set up about a tenth
+  faster. Tested in emulation, on the 68030 and 68060 kernels.
+
 ### Packages of 2026-12-16, second update {#2026-12-16-2}
 
 New packages in the 1.1 repository, with no new install media: `apkg update`, then `apkg install`
