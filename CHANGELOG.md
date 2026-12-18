@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 — Known issues: the Z3660's CPU RAM and amix_mode (4e31d64)
+
+On the Z3660 in real-CPU mode, keep cpu_ram YES and amix_mode NO; either change runs the system in motherboard memory and turns off SCSI boot.
+
 ## 2026-12-17 — What's new: the packages of 2026-12-17 (66ee8aa, 5091c24, d41bda6)
 
 libsockfix 1.0-2, openssl 3.5.10-2, ncftp 3.2.7-3 and wget 1.25.0-2. Known issues: ncftp passive uploads fixed, passive downloads as fast as active ones, so-bufsize and -B best left unset on 1.1. Packages: the libsockfix line names 1.0-2's connect fix.
