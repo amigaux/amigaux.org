@@ -74,6 +74,14 @@ title: "Known issues"
 - **It can stop after loading the Kickstart**, rarely. Switch off and on.
 - **Every card has the same Ethernet address** until you change `mac_address` in `z3660cfg.txt`
   (digits only): [the Z3660 page](../install/z3660-sd.md).
+- <span id="z3660-cpu-ram"></span>**In the real-CPU mode, keep the card's CPU RAM on and `amix_mode`
+  off**, as they are by default. With `cpu_ram NO`, or with `amix_mode YES` under `bootmode CPU`,
+  Amix runs in the motherboard's memory, and on an A4000T that has shown a bus error during the disk
+  check at boot. Either setting also turns off booting from the Z3660's SCSI. Both are lines in
+  `z3660cfg.txt` on the card's SD, and a line in the preset you boot overrides it: keep
+  `cpu_ram YES` and `amix_mode NO` in both ([the Z3660 page](../install/z3660-sd.md)). Under
+  AmigaOS, ZTop's *CPU RAM enabled* box is the same switch as `cpu_ram`; ZTop has none for
+  `amix_mode`.
 
 ### Disks and file systems
 
