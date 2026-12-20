@@ -66,6 +66,10 @@ emulation only).
 
 </div>
 
+**1.1.4 does not start on a TF1260**, an A1200 68060 accelerator: soon after the kernel starts it
+stops with an `Illegal Instruction` kernel panic. A driver's hardware detection is at fault, not the
+card. A TF1230 may stop the same way; that is not confirmed. There is no workaround in 1.1.4.
+
 The accelerator needs an MMU, and its fast memory must sit below 1 GiB. The system disk is the
 master on the A1200's own IDE port; install from the [install CD](../install/cd.md) on the IDE
 slave, started from the boot floppies: the 68030 pair (`amix-1.1.4-boot-k30-1/-2.adf`) for a 68030 card,
@@ -148,7 +152,7 @@ slave 0.
 | A4091 SCSI | `a4091` | <span class="tier t-emu">Supported · emulation</span>, both lines; the system disk can sit behind it. With a boot ROM that carries a CD filesystem it boots the [install CD](../install/cd.md) by itself (tested in emulation) |
 | A4092 SCSI | `a4091` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line, as the system disk or beside the Z3660; <span class="tier t-emu">Supported · emulation</span> on the 68030 line. Its ROM does not boot the [install CD](../install/cd.md): start from the boot floppies or the Z3660 boot disk, then install from a CD drive on it (tested on an A4000) |
 | A4000T onboard SCSI (53C710) | `a4kt710` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line, as the system disk; not with the Z3660 in 68030 mode (the driver does not load there). Installing onto it, from the [install CD](../install/cd.md): on the 68060 line, <span class="tier t-emu">Supported · emulation</span> |
-| A3000 onboard SCSI | in both kernels | <span class="tier t-emu">Supported · emulation</span> on the 68030 line; untested on the 68060 line |
+| A3000 onboard SCSI | in both kernels | <span class="tier t-emu">Supported · emulation</span> on the 68030 line; untested on the 68060 line. A ZuluSCSI or other device that the Kickstart has put into synchronous transfers cannot be read: neither the installer nor the installed system can read the disk, and the boot stops at the first disk read, with `Bad address` or I/O errors. On a ZuluSCSI, set `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini`, which keeps it in asynchronous transfers. |
 | A2091, A2090 SCSI | in both kernels | untested on 1.1 |
 | Buddha IDE | `buddha`, from 1.1.1 | <span class="tier t-emu">Supported · emulation</span>, both lines: the system disk on either port, master or slave, and CD-ROM drives. Catweasel Z-II, its three ports: tested in emulation on both lines, the system disk on its first or third port, a data disk on the third and an ATAPI CD-ROM, with interrupt-driven I/O; not yet on a real card: [the system disk](#system-disk) |
 | X-Surf-100 (Zorro II or Zorro III) and X-Surf Ethernet, `xsf0` | `xsurf`, from 1.1.1 | <span class="tier t-emu">Supported · emulation</span>, both lines, tested by us with DHCP or a fixed address. Users report an X-Surf-100 working on real hardware with 1.0.0-3 in two A4000D machines, each with a CyberStorm 68060: one with DHCP and traffic both ways, the other in Zorro III with the system disk on a Buddha, with DHCP, ping, telnet and ftp, after a first report of it failing that was a bad solder joint on the card, not the driver. From [1.1.2](../release-notes/1.1.2.md) (1.0.0-4, run in emulation only) it reads the X-Surf-100's link, and `xsf` prints the board, the link and the counters: [networking](../docs/networking.md) |
