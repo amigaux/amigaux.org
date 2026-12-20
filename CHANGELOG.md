@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — 1.1.4 known issues: TF1260, A3000 SCSI in synchronous transfers (071e92d)
+
+Release notes and hardware page: 1.1.4 stops with an Illegal Instruction panic at boot on a TF1260, no workaround in 1.1.4; on the A3000's own SCSI a device in synchronous transfers cannot be read, on a ZuluSCSI set MaxSyncSpeed = 0.
+
 ## 2026-12-18 — Known issues: the Z3660's CPU RAM and amix_mode (4e31d64)
 
 On the Z3660 in real-CPU mode, keep cpu_ram YES and amix_mode NO; either change runs the system in motherboard memory and turns off SCSI boot.
