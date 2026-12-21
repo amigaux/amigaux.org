@@ -28,6 +28,11 @@ place, with its packages through `apkg`: 1.1 is the last release that only insta
 The CD drive goes at SCSI id 2 or 3 on the first or second disk controller, at id 5 on any of
 the first four, on the IDE port as the slave, or on a Buddha.
 
+**On the A3000's own SCSI, a ZuluSCSI or other device that the Kickstart has put into synchronous
+transfers cannot be read**: the installer and the installed system stop at the first disk read, with
+`Bad address` or I/O errors. On a ZuluSCSI, set `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini`
+before you start: [details](../hardware/index.md#a3000-sync).
+
 ### Install
 
 1. Start from the CD, the floppies or the Z3660 boot disk.

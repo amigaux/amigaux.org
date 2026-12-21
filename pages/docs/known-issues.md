@@ -90,6 +90,11 @@ title: "Known issues"
   master): a drive alone as slave is not found. A CD-ROM alone on the port works, without
   interrupts. The Buddha and Catweasel ports do not have this limit.
 - **A second disk on the A3000's own SCSI** has stopped Kickstart 3.2 from booting the first one.
+- <span id="a3000-sync"></span>**On the A3000's own SCSI, a ZuluSCSI or other device that the
+  Kickstart has put into synchronous transfers cannot be read**: the installer and the installed
+  system stop at the first disk read, with `Bad address` or I/O errors. On a ZuluSCSI, set
+  `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini` before you start:
+  [details](../hardware/index.md#a3000-sync).
 - **A copy with no size limit to a partition's block device hangs the machine.** A fault of the
   original kernel, in every 1.1 release. A copy to `/dev/dsk/...` with no count, such as
   `dd if=/dev/zero of=/dev/dsk/c5d0s1 bs=8k`, does not stop at the partition's end: each write

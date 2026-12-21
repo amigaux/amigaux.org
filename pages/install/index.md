@@ -29,6 +29,11 @@ place, with its packages through `apkg`: 1.1 is the last release that only insta
 **The A4000T's onboard SCSI** is an install target on the 68060 line (tested in emulation), not
 with the Z3660 in 68030 mode: use the [install CD](cd.md).
 
+**On the A3000's own SCSI, a ZuluSCSI or other device that the Kickstart has put into synchronous
+transfers cannot be read**: the installer and the installed system stop at the first disk read, with
+`Bad address` or I/O errors. On a ZuluSCSI, set `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini`
+before you start: [details](../hardware/index.md#a3000-sync).
+
 **Installing onto the IDE port** of an A1200 or A4000, the master only (a CF card as slave is often
 unstable on Amigas): tested in emulation (A1200 and A4000), not yet on real hardware.
 
