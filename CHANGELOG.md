@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Install CD: the CD drive goes at SCSI id 4 on an A3000 (3ed4e4c)
+
+On an A3000's own SCSI the CD drive goes at id 4, and the disc comes out before repair; on a 68030 the 1.1.4 installer stops with a disc at id 0 or 5, and repair also at 1, 2 or 3 (tested in emulation). Known issue added; links from the hardware, install index, 68030 disk and network install pages. The outdated known issue on disks at id 5 is removed.
+
 ## 2026-12-21 — Install pages: the A3000 SCSI warning (ed5d819)
 
 The install index, the 68030 disk and install CD pages and the known issues warn that on the A3000's own SCSI a device the Kickstart put into synchronous transfers cannot be read (ZuluSCSI: MaxSyncSpeed = 0), linking to the hardware page's A3000 SCSI row, which adds that the setting costs transfer speed only.
