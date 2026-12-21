@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Install pages: the A3000 SCSI warning (ed5d819)
+
+The install index, the 68030 disk and install CD pages and the known issues warn that on the A3000's own SCSI a device the Kickstart put into synchronous transfers cannot be read (ZuluSCSI: MaxSyncSpeed = 0), linking to the hardware page's A3000 SCSI row, which adds that the setting costs transfer speed only.
+
 ## 2026-12-20 — 1.1.4 known issues: TF1260, A3000 SCSI in synchronous transfers (071e92d)
 
 Release notes and hardware page: 1.1.4 stops with an Illegal Instruction panic at boot on a TF1260, no workaround in 1.1.4; on the A3000's own SCSI a device in synchronous transfers cannot be read, on a ZuluSCSI set MaxSyncSpeed = 0.
