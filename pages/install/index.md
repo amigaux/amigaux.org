@@ -34,6 +34,9 @@ transfers cannot be read**: the installer and the installed system stop at the f
 `Bad address` or I/O errors. On a ZuluSCSI, set `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini`
 before you start: [details](../hardware/index.md#a3000-sync).
 
+**A CD drive on the A3000's own SCSI** goes at id 4; at some other ids the installer stops on a
+68030: [the CD drive on an A3000](cd.md#a3000-cd).
+
 **Installing onto the IDE port** of an A1200 or A4000, the master only (a CF card as slave is often
 unstable on Amigas): tested in emulation (A1200 and A4000), not yet on real hardware.
 

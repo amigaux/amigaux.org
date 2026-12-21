@@ -189,7 +189,11 @@ title: "Known issues"
   from it (read from the firmware, not seen on a machine). A Z3660 SD card kit downloaded before
   2026-12-09 stores its system disk, `amix-1.1.2-k46.hdf`, read-only too:
   [clear its read-only attribute](../install/z3660-sd.md#kit-read-only).
-- **A disk at SCSI id 5 is not offered as a target**: the installer looks for the CD there.
+- <span id="a3000-cd"></span>**On an A3000 with a 68030, the 1.1.4 installer can stop when the CD
+  drive is on the A3000's own SCSI**: with the disc at id 0 or 5 before the keyboard question, and
+  in *repair* also with it at id 1, 2 or 3. Put the drive at id 4, and take the disc out before you
+  choose *repair*: [the CD drive on an A3000](../install/cd.md#a3000-cd). A later release fixes the
+  installer. Tested in emulation.
 - **A reinstall can keep the old layout's size.** The installer offers a disk's own size, but in
   two cases it keeps the size of the layout already on the disk, and says so: on the A3000's own
   SCSI controller, and for a disk on a third or fourth disk card (the IDE port beside a Z3660 and

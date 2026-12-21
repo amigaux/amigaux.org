@@ -19,7 +19,8 @@ broken download is tried again, and an interrupted second stage carries on where
   Zorro II;
 - the network-install CD, [`amix-1.1.4-netinstall.iso`](../downloads/index.md#media). It starts like
   the [install CD](cd.md): with the boot floppies or the Z3660 boot disk, or by itself through an
-  A4091 boot ROM that carries a CD filesystem;
+  A4091 boot ROM that carries a CD filesystem. On the A3000's own SCSI its drive goes at id 4 too:
+  [the CD drive on an A3000](cd.md#a3000-cd);
 - a target disk on a supported controller, which is erased. The full set needs 1 GiB; on a
   512 MiB disk the installer warns and lets you choose a smaller set;
 - the Kickstart ROM for your machine, from your own ROMs.

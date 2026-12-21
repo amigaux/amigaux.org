@@ -25,8 +25,21 @@ place, with its packages through `apkg`: 1.1 is the last release that only insta
   200 MiB for the standard set or 640 MiB for everything (the smallest disks tested);
 - the Kickstart ROM for your machine, from your own ROMs.
 
-The CD drive goes at SCSI id 2 or 3 on the first or second disk controller, at id 5 on any of
-the first four, on the IDE port as the slave, or on a Buddha.
+The CD drive goes on a SCSI controller, on the IDE port as the slave, or on a Buddha. On a SCSI
+controller other than the A3000's own, any id from 0 to 6 works (0, 3, 4 and 5 tested in emulation,
+on an A4091).
+
+<span id="a3000-cd"></span>**On the A3000's own SCSI, put the CD drive at id 4**, and take the disc
+out of the drive before you choose *repair*. On a 68030:
+
+- with the disc at id 0 or 5, the installer stops before the keyboard question, after a line that
+  starts `a3091: 0x49`;
+- with the disc at id 1, 2 or 3, an install works, but *repair* stops the same way at
+  `Scanning SCSI bus for hard disks...`.
+
+On a 68040 or 68060 every id works for an install; with the disc at id 0 or 5, and in *repair* also
+at 1, 2 or 3, the kernel prints some lines that start `a3p` or `a3091dbg` and carries on, which is
+harmless. If it stops there, see the warning below. Tested in emulation, with a 68030 and a 68040.
 
 **On the A3000's own SCSI, a ZuluSCSI or other device that the Kickstart has put into synchronous
 transfers cannot be read**: the installer and the installed system stop at the first disk read, with
