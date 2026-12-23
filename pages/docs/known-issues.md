@@ -76,8 +76,10 @@ title: "Known issues"
 
 ### The Z3660
 
-- **1.1.5 does not find a Z3660 in its 68030 mode on an A4000 or A4000T**:
-  [1.1.5](../release-notes/1.1.5.md#z3660-030).
+- **1.1.5 does not find a Z3660 in its 68030 mode on an A4000 or A4000T.** Fixed in `z3660scsi`
+  1.0.0-11 and `z3660eth` 1.0.0-15: `apkg update`, then `apkg upgrade`, then switch off and on. If
+  the upgrade from 1.1.4 left the system stopping with `cannot mount root`, switch off and on once
+  first: [1.1.5](../release-notes/1.1.5.md#z3660-030).
 - **It can stop after loading the Kickstart**, rarely. Switch off and on.
 - **It can stop at a black screen at start-up**, rarely, with a real 68040 or 68060: a start from
   power-off stops right after the Z3660's boot screen, a few times in a hundred. Switch off and on.
@@ -226,8 +228,8 @@ title: "Known issues"
 ### Networking
 
 - **After a restart with no answer from the DHCP server, an interface can stay with no address**,
-  also with a static fallback address, in 1.1.4 and 1.1.5:
-  [1.1.5](../release-notes/1.1.5.md#dhcp-held).
+  also with a static fallback address, in 1.1.4 and 1.1.5. Fixed in `dhcp-client` 1.0-11:
+  `apkg update`, then `apkg upgrade`: [1.1.5](../release-notes/1.1.5.md#dhcp-held).
 - **`netstat` after moving a disk to another machine.** With a `kbootset` older than
   1.1.0.261130-48, `netstat` and `ifconfig -a` can print wrong figures once the disk has been
   started on a machine whose memory is laid out differently; `rm /etc/netstat_data` puts it right.

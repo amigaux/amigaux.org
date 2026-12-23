@@ -31,6 +31,33 @@ Plans, with no dates; they may change.
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
 
+### Packages of 2026-12-23, second update {#2026-12-23-2}
+
+Updated and new packages in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings the updates; when it ends with `power-cycle to boot it`, switch the machine
+off and on. `apkg install olha` adds the new one.
+
+- `z3660scsi-k30`, `z3660scsi-k46` 1.0.0-11 and `z3660eth-k30`, `z3660eth-k46` 1.0.0-15: the
+  Z3660 is found again in its 68030 mode on an A4000 or A4000T, where 1.1.5's drivers took it for
+  absent. Tested on a real A4000 with the Z3660 in its 68030 mode.
+  [Known issues](../release-notes/1.1.5.md#z3660-030)
+- `dhcp-client` 1.0-11, with `amix-base` 1.0-56: after a restart with no answer from the DHCP
+  server, an interface gets its static fallback address, and the lease once the server answers;
+  before, it could stay with no address. Tested in emulation, on the 68030 and 68060 kernels.
+  [Known issues](../release-notes/1.1.5.md#dhcp-held)
+- `olha` 0.4.4-1, new, a contributed port: create and extract LHA (`.lha`, `.lzh`) archives, also
+  as `lha`. `olha(1)`. Tested in emulation, on the 68030 and 68060 kernels; with thanks to
+  SonnyJim.
+
+### Packages of 2026-12-23 {#2026-12-23}
+
+An updated package in the 1.1 repository, with no new install media: `apkg update`, then
+`apkg upgrade`, brings it.
+
+- `openssl` 3.5.10-2.s: with shared libraries, `libssl.so.3` and `libcrypto.so.3` in
+  `/opt/amix/lib` beside the static ones, and the `openssl` command linked against them. Tested in
+  emulation, on the 68030 and 68060 kernels.
+
 ### 1.1.5
 
 A point release with new install media, ready images, a Z3660 SD card kit and the Z3660 firmware
