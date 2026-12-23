@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — fixes after the 1.1.5 release: Z3660 68030 mode, DHCP; packages of 2026-12-23 (820df8a, e2b0cba)
+
+The z3660-030 known issue is marked fixed in z3660scsi 1.0.0-11 and z3660eth 1.0.0-15, with the way back after the 1.1.4 upgrade (switch off and on, `trial not confirmed`, then `apkg update`, `apkg upgrade`) and the note that the 1.1.5 media still carry the old drivers. dhcp-held is marked fixed in dhcp-client 1.0-11. What's new has the packages of 2026-12-23 (openssl 3.5.10-2.s shared) and its second update (Z3660 drivers, dhcp-client with amix-base 1.0-56, olha 0.4.4-1). The install CD and Z3660 SD pages say how to attach the install CD image on the Z3660 SD card (`iso4` plus `scsi4 4`).
+
 ## 2026-12-23 — 1.1.4 and 1.1.5 known issue: a DHCP interface left with no address (d63032b)
 
 After a restart with no answer from the DHCP server, a DHCP interface can stay with no address, even with a static fallback (dhcp-client 1.0-10 and older). The entry gives the boot-log line and the console workaround `ifdown -a; ifup -a`, and is in both release notes with a pointer under Networking in the known issues page.

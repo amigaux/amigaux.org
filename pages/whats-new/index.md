@@ -56,7 +56,7 @@ An updated package in the 1.1 repository, with no new install media: `apkg updat
 
 - `openssl` 3.5.10-2.s: with shared libraries, `libssl.so.3` and `libcrypto.so.3` in
   `/opt/amix/lib` beside the static ones, and the `openssl` command linked against them. Tested in
-  emulation, on the 68030 and 68060 kernels.
+  emulation, on the 68030 and 68060 kernels, and on a real A4000T with a 68060.
 
 ### 1.1.5
 
