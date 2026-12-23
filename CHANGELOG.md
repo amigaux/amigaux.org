@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — 1.1.4 and 1.1.5 known issue: a DHCP interface left with no address (d63032b)
+
+After a restart with no answer from the DHCP server, a DHCP interface can stay with no address, even with a static fallback (dhcp-client 1.0-10 and older). The entry gives the boot-log line and the console workaround `ifdown -a; ifup -a`, and is in both release notes with a pointer under Networking in the known issues page.
+
 ## 2026-12-23 — 1.1.5 known issue: Z3660 in 68030 mode on an A4000 (f0afcae, 1fea8eb)
 
 The 1.1.5 release notes list a known issue: on an A4000 or A4000T with the Z3660 in its 68030 mode and an A3000 Kickstart, the 1.1.5 Z3660 drivers do not find the card. The entry gives the console line, what happens at boot and in the installer, what is not affected, the way back after an upgrade from 1.1.4 and the workarounds (68060 mode, or stay on 1.1.4). The Known issues page points to it under "The Z3660".
