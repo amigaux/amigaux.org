@@ -11,7 +11,8 @@ place, with its packages through `apkg`: 1.1 is the last release that only insta
 
 ### You need
 
-- the install CD, burnt to a disc, or as an image on a CD emulator or on the Z3660's SD card;
+- the install CD, burnt to a disc, or as an image on a CD emulator or on the Z3660's SD card
+  ([below](#z3660-iso));
 - a way to start it, one of:
     - the CD itself, with the drive on an A4091 whose boot ROM carries a CD filesystem (tested in
       emulation). An A4092, or any other controller, does not boot the CD: start from the
@@ -28,6 +29,22 @@ place, with its packages through `apkg`: 1.1 is the last release that only insta
 The CD drive goes on a SCSI controller, on the IDE port as the slave, or on a Buddha. On a SCSI
 controller other than the A3000's own, any id from 0 to 6 works (0, 3, 4 and 5 tested in emulation,
 on an A4091).
+
+<span id="z3660-iso"></span>**The install CD as an image on the Z3660's SD card** goes in an `iso`
+line of `z3660cfg.txt`, not an `hdf` line: with an `hdf` line the image is a hard disk, and the
+installer finds no disc. The number in `isoN` is both the image slot and the SCSI unit, from 0 to
+6: take one that no `hdf` line uses and that is neither the boot disk's unit nor the target's, and
+in the preset you boot map that unit to the same number. With the [SD card kit](z3660-sd.md#kit)
+and the image copied into `hdf/`, for its CD install preset 1, add to `z3660cfg.txt`:
+
+```
+iso4 hdf/amix-1.1.5-install.iso
+```
+
+and in `presets/preset1.txt` change `scsi4 -1` to `scsi4 4`. The Z3660 then offers the image as a
+read-only CD drive at unit 4. Not yet tested by us on real hardware. On an A4000 with the Z3660 in
+its 68030 mode the 1.1.5 installer does not find the card at all:
+[known issue](../release-notes/1.1.5.md#z3660-030).
 
 <span id="a3000-cd"></span>**On the A3000's own SCSI, the CD drive can be at any id for an
 install** with the 1.1.5 disc. *Repair* asks for the disc to be taken out before it looks for
