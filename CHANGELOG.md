@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — 1.1.5 known issue: Z3660 in 68030 mode on an A4000 (f0afcae, 1fea8eb)
+
+The 1.1.5 release notes list a known issue: on an A4000 or A4000T with the Z3660 in its 68030 mode and an A3000 Kickstart, the 1.1.5 Z3660 drivers do not find the card. The entry gives the console line, what happens at boot and in the installer, what is not affected, the way back after an upgrade from 1.1.4 and the workarounds (68060 mode, or stay on 1.1.4). The Known issues page points to it under "The Z3660".
+
 ## 2026-12-23 — the 1.1.5 pages (719ebfb, f7707ae, b2b706b)
 
 New page: the 1.1.5 release notes (the Z3660 drivers' window check, so an A1200 with a TF1260 starts; kbootset -52; the packages since 1.1.4; gmp 6.3.0-1, contributed; the Z3660 firmware 1.1.5, E459ECAE; what was tested; known issues). Downloads, the checksum page, writing an image and the install pages name the 1.1.5 files; the SD card kit and firmware 1.1.5 have their own rows, firmware 1.1 in the 1.1.2 release is the way back. What's new, the front page and News carry 1.1.5. Known issues and hardware: the TF1260 stop fixed; an install works with the A3000 CD drive at any id; a new entry for the Z3660 black screen at start-up, fixed in firmware 1.1.5, beside the old Kickstart stop line; the two start-up lines on a machine without a Z3660; the network installer's two silent waits.
