@@ -225,6 +225,9 @@ title: "Known issues"
 
 ### Networking
 
+- **After a restart with no answer from the DHCP server, an interface can stay with no address**,
+  also with a static fallback address, in 1.1.4 and 1.1.5:
+  [1.1.5](../release-notes/1.1.5.md#dhcp-held).
 - **`netstat` after moving a disk to another machine.** With a `kbootset` older than
   1.1.0.261130-48, `netstat` and `ifconfig -a` can print wrong figures once the disk has been
   started on a machine whose memory is laid out differently; `rm /etc/netstat_data` puts it right.
