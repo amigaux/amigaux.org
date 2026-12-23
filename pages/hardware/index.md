@@ -14,9 +14,9 @@ Labels: <span class="tier t-hw">Supported · hardware</span> tested on real mach
 The 68060 image is for a Z3660: it boots from the Z3660's SCSI unit 6. Every other setup installs
 from the [install CD](../install/cd.md).
 
-Z3660 firmware: we recommend CDEB9618, from the 1.1 release; 1.1 also runs on the stock 1.03 BETA
-21 (tested on an A4000T with a real 68060), without its fixes:
-[Z3660 SD card](../install/z3660-sd.md#firmware).
+Z3660 firmware: we recommend the firmware 1.1.5, E459ECAE, from the 1.1.5 release; 1.1 also runs
+on the firmware 1.1, CDEB9618, and on the stock 1.03 BETA 21 (tested on an A4000T with a real
+68060), without their fixes: [Z3660 SD card](../install/z3660-sd.md#firmware).
 
 <span id="z3660-blank"></span>After a crash or power cut, if the screen goes blank after the disk
 check and nothing more happens, switch the machine off and on once. The disk has already been
@@ -28,7 +28,7 @@ repaired.
 |---|---|---|
 | A4000 + Z3660, 68LC060 | <span class="tier t-hw">Supported · hardware</span> | the kernel before the release one (68060-261106-65); the release kernel's one change, to the sound driver, in emulation |
 | A4000 + Z3660, full 68060 | <span class="tier t-emu">Supported · emulation</span> | |
-| A4000T + Z3660, real 68060 | <span class="tier t-hw">Supported · hardware</span> | the 68060 image on the release kernel: first boot, multi-user, packages from the repository, SSH and telnet logins, a clean halt (Kickstart 47.115, firmware CDEB9618) |
+| A4000T + Z3660, real 68060 | <span class="tier t-hw">Supported · hardware</span> | the 68060 image on the release kernel: first boot, multi-user, packages from the repository, SSH and telnet logins, a clean halt (Kickstart 47.115, firmware CDEB9618); 1.1.5's SD card kit, its 68060 image and a network install |
 | A3000 + Z3660, real 68060 | untested on 1.1 | 1.0 ran on this hardware |
 | A3000 or A4000 with a 68040 card | untested on 1.1 | the 68060 kernel runs on a 68040: tested on the A1200 (below) |
 
@@ -66,14 +66,18 @@ emulation only).
 
 </div>
 
-**1.1.4 does not start on a TF1260**, an A1200 68060 accelerator: soon after the kernel starts it
-stops with an `Illegal Instruction` kernel panic. A driver's hardware detection is at fault, not the
-card. A TF1230 may stop the same way; that is not confirmed. There is no workaround in 1.1.4.
+**A TF1260**, an A1200 68060 accelerator, no longer stops at start-up from 1.1.5: 1.1.4 stopped
+soon after the kernel started with an `Illegal Instruction` kernel panic, as the Z3660 drivers
+wrote to the Z3660's memory window, where the TF1260's memory answers. Tested with a beta of the
+fix on a real A1200 with a TF1260: [1.1.5](../release-notes/1.1.5.md#whats-new). At start-up an
+A1200 prints a line saying that the Z3660's window is left alone, and
+`dlm: boot module z3660eth not loaded: error 6`: both are normal there
+([boot messages](../docs/known-issues.md#boot-messages)).
 
 The accelerator needs an MMU, and its fast memory must sit below 1 GiB. The system disk is the
 master on the A1200's own IDE port; install from the [install CD](../install/cd.md) on the IDE
-slave, started from the boot floppies: the 68030 pair (`amix-1.1.4-boot-k30-1/-2.adf`) for a 68030 card,
-the 68040/68060 pair (`amix-1.1.4-boot-k46-1/-2.adf`) for a 68040.
+slave, started from the boot floppies: the 68030 pair (`amix-1.1.5-boot-k30-1/-2.adf`) for a 68030 card,
+the 68040/68060 pair (`amix-1.1.5-boot-k46-1/-2.adf`) for a 68040.
 Or write an [IDE image](../install/ide-disk.md) to a CF or SD card for the master. The network
 install needs a network card 1.1 drives; on
 an A1200 that means an A2065 on a Zorro busboard (networking works in emulation; the
@@ -152,7 +156,7 @@ slave 0.
 | A4091 SCSI | `a4091` | <span class="tier t-emu">Supported · emulation</span>, both lines; the system disk can sit behind it. With a boot ROM that carries a CD filesystem it boots the [install CD](../install/cd.md) by itself (tested in emulation) |
 | A4092 SCSI | `a4091` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line, as the system disk or beside the Z3660; <span class="tier t-emu">Supported · emulation</span> on the 68030 line. Its ROM does not boot the [install CD](../install/cd.md): start from the boot floppies or the Z3660 boot disk, then install from a CD drive on it (tested on an A4000) |
 | A4000T onboard SCSI (53C710) | `a4kt710` | <span class="tier t-hw">Supported · hardware</span> on the 68060 line, as the system disk; not with the Z3660 in 68030 mode (the driver does not load there). Installing onto it, from the [install CD](../install/cd.md): on the 68060 line, <span class="tier t-emu">Supported · emulation</span> |
-| A3000 onboard SCSI | in both kernels | <span class="tier t-emu">Supported · emulation</span> on the 68030 line; untested on the 68060 line. <span id="a3000-sync"></span>A ZuluSCSI or other device that the Kickstart has put into synchronous transfers cannot be read: neither the installer nor the installed system can read the disk, and the boot stops at the first disk read, with `Bad address` or I/O errors. On a ZuluSCSI, set `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini`, which keeps it in asynchronous transfers; that costs transfer speed only. On another device, switch synchronous transfers off if it has such a setting. To install from a CD drive on it, put the drive at id 4: [the CD drive on an A3000](../install/cd.md#a3000-cd). |
+| A3000 onboard SCSI | in both kernels | <span class="tier t-emu">Supported · emulation</span> on the 68030 line; untested on the 68060 line. <span id="a3000-sync"></span>A ZuluSCSI or other device that the Kickstart has put into synchronous transfers cannot be read: neither the installer nor the installed system can read the disk, and the boot stops at the first disk read, with `Bad address` or I/O errors. On a ZuluSCSI, set `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini`, which keeps it in asynchronous transfers; that costs transfer speed only. On another device, switch synchronous transfers off if it has such a setting. A CD drive on it may be at any id for an install from 1.1.5; for *repair*, take the disc out when asked, or put the drive at id 4: [the CD drive on an A3000](../install/cd.md#a3000-cd). |
 | A2091, A2090 SCSI | in both kernels | untested on 1.1 |
 | Buddha IDE | `buddha`, from 1.1.1 | <span class="tier t-emu">Supported · emulation</span>, both lines: the system disk on either port, master or slave, and CD-ROM drives. Catweasel Z-II, its three ports: tested in emulation on both lines, the system disk on its first or third port, a data disk on the third and an ATAPI CD-ROM, with interrupt-driven I/O; not yet on a real card: [the system disk](#system-disk) |
 | X-Surf-100 (Zorro II or Zorro III) and X-Surf Ethernet, `xsf0` | `xsurf`, from 1.1.1 | <span class="tier t-emu">Supported · emulation</span>, both lines, tested by us with DHCP or a fixed address. Users report an X-Surf-100 working on real hardware with 1.0.0-3 in two A4000D machines, each with a CyberStorm 68060: one with DHCP and traffic both ways, the other in Zorro III with the system disk on a Buddha, with DHCP, ping, telnet and ftp, after a first report of it failing that was a bad solder joint on the card, not the driver. From [1.1.2](../release-notes/1.1.2.md) (1.0.0-4, run in emulation only) it reads the X-Surf-100's link, and `xsf` prints the board, the link and the counters: [networking](../docs/networking.md) |

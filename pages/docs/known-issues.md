@@ -68,10 +68,18 @@ title: "Known issues"
   Buddha on 1.1: the boot loader read the disk through the card's own ROM, but the kernel cannot.
   Move the disk to a [supported controller](../hardware/index.md#system-disk); for the IDE images,
   the IDE port on the motherboard.
+- **`z3660: no Z3660 expected on an A600/A1200-class machine; 0x10000000 left alone (fixed=1
+  probes it)`** and **`dlm: boot module z3660eth not loaded: error 6`**, from 1.1.5 on a machine
+  without a Z3660: the Z3660 drivers left the Z3660's memory window alone, and the Ethernet module
+  found no card. Both are normal there. The window's setting is one line `param fixed=<n>` in
+  `/etc/conf/modreg.local.d/z3660-window`: [1.1.5](../release-notes/1.1.5.md#whats-new).
 
 ### The Z3660
 
-- **It can stop after loading the Kickstart**, rarely. Switch off and on.
+- **It can stop at a black screen at start-up**, rarely, with a real 68040 or 68060: a start from
+  power-off stops right after the Z3660's boot screen, a few times in a hundred. Switch off and on.
+  The firmware 1.1 and the stock firmware have it; fixed in the Z3660 firmware 1.1.5:
+  [the Z3660 page](../install/z3660-sd.md#firmware).
 - **Every card has the same Ethernet address** until you change `mac_address` in `z3660cfg.txt`
   (digits only): [the Z3660 page](../install/z3660-sd.md).
 - <span id="z3660-cpu-ram"></span>**In the real-CPU mode, keep the card's CPU RAM on and `amix_mode`
@@ -109,7 +117,7 @@ title: "Known issues"
   fitting or taking out a board whose driver is installed, or installing or removing a driver
   (`a4091`, `z3660scsi`, `gayle` and the like) with `apkg` while its board is fitted, renames from
   the next start the disks of every controller numbered after it: an A3000's built-in disk is `ced0`
-  with an A4091 and its driver, and `c6d0` without. Every 1.1.4 install carries the A4091's driver,
+  with an A4091 and its driver, and `c6d0` without. Every install from 1.1.4 on carries the A4091's driver,
   so fitting an A4091 is enough. A disk moved to another controller, such as from an A3000's own
   SCSI to a Z3660 ([moving the system disk](../hardware/index.md#moving-disk)), takes that
   controller's card number. This concerns an A3000 with an A4091 or A4092, an A4000T with a Zorro
@@ -181,7 +189,8 @@ title: "Known issues"
 
 - <span id="read-only-image"></span>**A ready image from a zip downloaded before 2026-12-09 is
   read-only** when unzipped on Linux or macOS, as that zip stores it; so is one from the ready-image
-  zips of 1.1 and 1.1.2. The 1.1.4 zips were re-packed on 2026-12-09 and unzip writable. Started
+  zips of 1.1 and 1.1.2. The 1.1.4 zips were re-packed on 2026-12-09 and unzip writable, as the
+  1.1.5 zips and SD card kit do. Started
   read-only in Amiberry, the system cannot write to its disk, and the first start stops with a UFS
   panic, `freeing free frag`. Nothing was written to the image: make it writable (`chmod u+w` and
   the image's name) and start again: [unzipping](../downloads/verify.md#unzip). On a Z3660, an image
@@ -189,11 +198,16 @@ title: "Known issues"
   from it (read from the firmware, not seen on a machine). A Z3660 SD card kit downloaded before
   2026-12-09 stores its system disk, `amix-1.1.2-k46.hdf`, read-only too:
   [clear its read-only attribute](../install/z3660-sd.md#kit-read-only).
-- <span id="a3000-cd"></span>**On an A3000 with a 68030, the 1.1.4 installer can stop when the CD
-  drive is on the A3000's own SCSI**: with the disc at id 0 or 5 before the keyboard question, and
-  in *repair* also with it at id 1, 2 or 3. Put the drive at id 4, and take the disc out before you
-  choose *repair*: [the CD drive on an A3000](../install/cd.md#a3000-cd). A later release fixes the
-  installer. Tested in emulation.
+- <span id="a3000-cd"></span>**On an A3000 with a 68030, *repair* can stop when the CD drive is on
+  the A3000's own SCSI** with a disc left in it, at id 0 to 3 or 5, while it looks for disks. Take
+  the disc out when repair asks, or put the drive at id 4:
+  [the CD drive on an A3000](../install/cd.md#a3000-cd). An install no longer stops at any id from
+  1.1.5; the 1.1.4 installer stopped with the disc at id 0 or 5 before the keyboard question.
+  Tested in emulation.
+- <span id="netinstall-wait"></span>**The network installer is silent for minutes, twice,** while
+  it works out the sizes of the sets from the repository: before the set menu, which then comes a
+  line at a time (on a Z3660 about 5 minutes in all), and after the set is chosen, before
+  `Verbose install?` (about 2.5 minutes). It has not stopped: wait for the question.
 - **A reinstall can keep the old layout's size.** The installer offers a disk's own size, but in
   two cases it keeps the size of the layout already on the disk, and says so: on the A3000's own
   SCSI controller, and for a disk on a third or fourth disk card (the IDE port beside a Z3660 and
