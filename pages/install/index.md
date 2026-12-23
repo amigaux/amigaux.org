@@ -1,9 +1,9 @@
 ## Install
 
-amigaux 1.1.4: Amiga UNIX (Amix) 2.1 as ready-installed disk images, for the Z3660, the A3000,
-the IDE port of an A1200 or A4000 and a Buddha, and an install CD and a network install for every
-supported machine. Pick your row. An installed 1.1 system takes 1.1.4 in place through `apkg`:
-[upgrading](../release-notes/1.1.4.md#upgrade).
+amigaux 1.1.5: Amiga UNIX (Amix) 2.1 as ready-installed disk images, for the Z3660, the A3000,
+the IDE port of an A1200 or A4000 and a Buddha, a Z3660 SD card kit, and an install CD and a
+network install for every supported machine. Pick your row. An installed 1.1 system takes 1.1.5 in
+place through `apkg`: [upgrading](../release-notes/1.1.5.md#upgrade).
 
 <div class="tbl" markdown>
 
@@ -34,8 +34,8 @@ transfers cannot be read**: the installer and the installed system stop at the f
 `Bad address` or I/O errors. On a ZuluSCSI, set `MaxSyncSpeed = 0` under `[SCSI]` in `zuluscsi.ini`
 before you start: [details](../hardware/index.md#a3000-sync).
 
-**A CD drive on the A3000's own SCSI** goes at id 4; at some other ids the installer stops on a
-68030: [the CD drive on an A3000](cd.md#a3000-cd).
+**A CD drive on the A3000's own SCSI** can be at any id for an install; on a 68030, take the disc
+out when *repair* asks, or put the drive at id 4: [the CD drive on an A3000](cd.md#a3000-cd).
 
 **Installing onto the IDE port** of an A1200 or A4000, the master only (a CF card as slave is often
 unstable on Amigas): tested in emulation (A1200 and A4000), not yet on real hardware.

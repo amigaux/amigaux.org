@@ -5,7 +5,7 @@ title: "What's new in amigaux"
 ## What's new
 
 New packages and features, one line each, newest release first. Fixes and the rest are in the
-release notes: [1.1.4](../release-notes/1.1.4.md), [2026-11-29](../release-notes/2026-11-29.md), [1.1.3](../release-notes/1.1.3.md),
+release notes: [1.1.5](../release-notes/1.1.5.md), [1.1.4](../release-notes/1.1.4.md), [2026-11-29](../release-notes/2026-11-29.md), [1.1.3](../release-notes/1.1.3.md),
 [1.1.2](../release-notes/1.1.2.md), [1.1.1](../release-notes/1.1.1.md), [1.1](../release-notes/1.1.md).
 
 ### Coming to 1.1 as packages {#packages}
@@ -30,6 +30,32 @@ Plans, with no dates; they may change.
 - Shared libraries for the rest of the packages, to save memory and disk; X11, Motif and CDE
   already use them in 1.1.3.
 - `crash` and `adb` on the 68040/68060 kernel, as a boot option.
+
+### 1.1.5
+
+A point release with new install media, ready images, a Z3660 SD card kit and the Z3660 firmware
+1.1.5, released %DATE_1_1_5%. Its packages go into the 1.1 repository
+(`http://pkg.amigaux.org/1.1`), and an installed 1.1 system takes them in place with `apkg`
+([upgrading](../release-notes/1.1.5.md#upgrade)).
+
+- An A1200 with a TF1260 starts again: the Z3660 drivers no longer write to the Z3660's fixed
+  memory window before they know a Z3660 is there (`z3660scsi-k30`, `z3660scsi-k46` 1.0.0-10,
+  `z3660eth-k30`, `z3660eth-k46` 1.0.0-14, with `kbootset` 1.1.0.261221-52). One line in
+  `/etc/conf/modreg.local.d/z3660-window` sets the window's probe for both drivers.
+  [Release notes](../release-notes/1.1.5.md#whats-new)
+- The 68030 installer starts with the CD drive at any SCSI id of an A3000's own controller, and
+  *repair* asks for the disc to be taken out before it looks for disks.
+  [The CD drive on an A3000](../install/cd.md#a3000-cd)
+- The Z3660 firmware 1.1.5 (E459ECAE) fixes an occasional black screen at start-up with a real
+  68060 or 68040. [Z3660 SD card](../install/z3660-sd.md#firmware)
+- A new Z3660 SD card kit with the firmware 1.1.5 and the 1.1.5 system.
+  [Downloads](../downloads/index.md#kit)
+- The media install the packages published since 1.1.4, among them `apkg` 0.3.18.4, `amix-base`
+  1.0-55, `dropbear` 2026.94-12 with `sftp-server` 10.6p2-1, `libsockfix` 1.0-2 and `x11r6.3`
+  6.3-17.s; `sftp-server` is in the base set, so a new system has SFTP from the start.
+- `gmp` 6.3.0-1, new, a contributed port: GNU MP, the arbitrary-precision arithmetic library, for
+  programs built with the GCC 14 cross-toolchain, with `gmp-test` to check it; it needs a
+  floating-point unit. `apkg install gmp`. `gmp(3)`; with thanks to SonnyJim.
 
 ### Packages of 2026-12-17 {#2026-12-17}
 

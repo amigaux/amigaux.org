@@ -17,9 +17,9 @@ broken download is tried again, and an interrupted second stage carries on where
   boot offers DHCP or a fixed address. Installing over an X-Surf is tested in emulation only: with
   a Z3660 (68060) and an X-Surf-100 in Zorro III, and on an A3000 with a 68030 and an X-Surf in
   Zorro II;
-- the network-install CD, [`amix-1.1.4-netinstall.iso`](../downloads/index.md#media). It starts like
+- the network-install CD, [`amix-1.1.5-netinstall.iso`](../downloads/index.md#media). It starts like
   the [install CD](cd.md): with the boot floppies or the Z3660 boot disk, or by itself through an
-  A4091 boot ROM that carries a CD filesystem. On the A3000's own SCSI its drive goes at id 4 too:
+  A4091 boot ROM that carries a CD filesystem. On the A3000's own SCSI:
   [the CD drive on an A3000](cd.md#a3000-cd);
 - a target disk on a supported controller, which is erased. The full set needs 1 GiB; on a
   512 MiB disk the installer warns and lets you choose a smaller set;
@@ -30,7 +30,10 @@ broken download is tried again, and an interrupted second stage carries on where
 1. Start the network-install CD as you would the install CD.
 2. Give the network settings (the interface, the address, the netmask, and the gateway and name
    server if there are any), choose the target disk by its id, and choose the package set:
-   *minimal*, *standard* or *full*.
+   *minimal*, *standard* or *full*. Before the set menu, and again after the set is chosen, the
+   installer is silent for minutes while it works out the sizes of the sets from the repository
+   (on a Z3660 about 5 minutes, then about 2.5 before `Verbose install?`): it has not stopped, wait
+   for the question.
 3. The first stage puts a minimal system on the disk: the base packages, the kernel and its
    modules. If the repository lacks a package of the set you chose, it stops here, before
    installing anything.

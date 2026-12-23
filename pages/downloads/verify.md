@@ -19,7 +19,7 @@ Every file you have prints `OK`. Anything else, download that file again.
 **macOS:**
 
 ```
-shasum -a 256 amix-1.1.4-k46-4g.zip
+shasum -a 256 amix-1.1.5-k46-4g.zip
 ```
 
 Compare the long number it prints with the file's line below or in `SHA256SUMS`.
@@ -27,7 +27,7 @@ Compare the long number it prints with the file's line below or in `SHA256SUMS`.
 **Windows (PowerShell):**
 
 ```
-Get-FileHash -Algorithm SHA256 .\amix-1.1.4-k46-4g.zip
+Get-FileHash -Algorithm SHA256 .\amix-1.1.5-k46-4g.zip
 ```
 
 Compare the `Hash` it prints with the file's line below or in `SHA256SUMS` (upper or lower case
@@ -40,47 +40,48 @@ Use the name of the file you downloaded.
 Each zip holds one `.img` file of 3600 MiB, or 1800 MiB for an IDE or Buddha image; make sure there is room
 for it.
 
-- **Linux and macOS:** `unzip amix-1.1.4-k46-4g.zip`
+- **Linux and macOS:** `unzip amix-1.1.5-k46-4g.zip`
 - **Windows:** right-click the zip, *Extract All*; or in PowerShell,
-  `Expand-Archive .\amix-1.1.4-k46-4g.zip -DestinationPath .`
+  `Expand-Archive .\amix-1.1.5-k46-4g.zip -DestinationPath .`
 
-**Then check that the image is writable.** A 1.1.4 zip downloaded from 2026-12-09 on unzips the
-`.img` writable. One downloaded before then, and the ready-image zips of 1.1 and 1.1.2, store it
+**Then check that the image is writable.** A 1.1.5 zip unzips the `.img` writable, and so does a
+1.1.4 zip downloaded from 2026-12-09 on. A 1.1.4 zip downloaded before then, and the ready-image
+zips of 1.1 and 1.1.2, store it
 read-only, and unzipping on Linux and macOS keeps that; a copy made with `cp` is read-only too.
 Amiberry opens a read-only image read-only, and the system's first start then stops
 ([known issues](../docs/known-issues.md#read-only-image)). On Linux and macOS, `ls -l` shows a
-read-only image as `-r--r--r--`: make it writable with `chmod u+w amix-1.1.4-k46-4g.img`. On
+read-only image as `-r--r--r--`: make it writable with `chmod u+w amix-1.1.5-k46-4g.img`. On
 Windows, if the file's *Properties* show *Read-only* ticked, untick it.
 
 Then check the `.img` the same way, with its own line, and [write the image](write-image.md).
 
-### The 1.1.4 sums {#sums}
-
-The six ready-image zips were re-packed on 2026-12-09 so that the image unzips writable; the images
-and their checksums are unchanged.
+### The 1.1.5 sums {#sums}
 
 ```
-6b96c34ad3261843c38edb1b9227a5450465e2dc0f9208b52d8e2f392bf63423  amix-1.1.4-install.iso
-9cdeac1b02d0a11fda12a3729fb72fa9c85857fff34ee0f3f626c1ecff8ca874  amix-1.1.4-netinstall.iso
-c8bf13f2c487ee9261b0d4461994b225d94a530048a3016778cdbf6b08ef1f9a  amix-1.1.4-boot-k30-1.adf
-bb2669190deb59ef48f80fb306f70baddafeecc6cb079f188bcec9657963383c  amix-1.1.4-boot-k30-2.adf
-a207f5dd4729ef319508ea6d6fc5d29eb97df2d3b64048ecc42500625fd8e287  amix-1.1.4-boot-k46-1.adf
-057abcdc8ed01cbecef4f31f0e9589ae3301c9c63b56ace30dc0d98a59cc75cf  amix-1.1.4-boot-k46-2.adf
-915656211c53cee55f9df73c0c4586bb53da4b854ae1b66022f48244bc903440  amix-1.1.4-boot-z3660.hdf
-45d9a5cad4179909a52e8e8183325b6291202be26d1e0a8881cd99d0b945302f  amix-1.1.4-k30-4g.zip
-7a9a73ef334f2e33d843333bd0fef458e8a262df63343cef3d3572011be5f6ab  amix-1.1.4-k46-4g.zip
-356db4aa294fe751327152ab64cc17fc47291f38b3746bfde11cea54c56ebe4c  amix-1.1.4-k30-4g.img
-08c80e41c86c1de807980071b5160228a1a53f38c49490fbccbc2ecaa8b4877f  amix-1.1.4-k46-4g.img
-df88ab1bb3930a5377b74b823a76b0a728b67785cca5c018ae0ded7461b91186  amix-1.1.4-k30-ide-2g.zip
-6b947984f17c57a8a78f929ab81840afc39c1142b21f4d25f87cfed73eea3eb5  amix-1.1.4-k46-ide-2g.zip
-a1742044dae75df1189baa34ff9bf4c66edddbff03789ead451342ead1926965  amix-1.1.4-k30-ide-2g.img
-b9a7861eb820ac3832a999b4f0675010145353a8bf36ade028b249b6f4707325  amix-1.1.4-k46-ide-2g.img
-53f0bb84c742366fc22b9b65e519e59ee52aa9f7f74642ccdd3d1332d78aa95d  amix-1.1.4-k30-buddha-2g.zip
-8939cf576a56fd55f728757c9b66d85aec722b6367ca028bf8501344c2d384a3  amix-1.1.4-k46-buddha-2g.zip
-f50cdec11b2c4a7e751cbcb3410eae232ba79e56d4921f0b39f1a4acf198413a  amix-1.1.4-k30-buddha-2g.img
-d10994c9cfbf98a6a199a47eadfe07323d9432ec2d6fbfd883fb8ed6ce71d8a1  amix-1.1.4-k46-buddha-2g.img
+a0a7e57363977f4ae1f12548b64ec6736d3ae4819d3eb1c25d345e87cdda3cab  amix-1.1.5-install.iso
+c29ce0dc473207fc181655803298babc92594460c3610ab6b1ef624c30ac05e4  amix-1.1.5-netinstall.iso
+9b130f8f0ebc8eb7c34b9151f2fa06d612519c5d35ba57e91ce119fc878c2f14  amix-1.1.5-boot-k30-1.adf
+7293c4769acb638650e836c91b42bac65b3d5c0ac125684957df99cfb6f60523  amix-1.1.5-boot-k30-2.adf
+ac5fc8b3defb4387df097379ddbc934bfc22bea7ae83c73e4cabb424d5747785  amix-1.1.5-boot-k46-1.adf
+ba595be16d9a18f12c97f08233224eaa3e1f7c8fc349cd97fdf18ca233927c89  amix-1.1.5-boot-k46-2.adf
+36cfc6ea832613bcba04e571d8f6a4c59ea3ebaeb05185688050fbb2c1b19899  amix-1.1.5-boot-z3660.hdf
+710879767ab6bab4f2853df97ca29f4619775b8949da0080c9f2a2a2f2d0d58d  amix-1.1.5-k30-4g.zip
+6f3814dfd60e8639308f042fd8552044f4c417e72e540fe67a189d6bd0de3ad1  amix-1.1.5-k46-4g.zip
+17a3644dc5a5a55c36a7fa097e26d4fa853e5219c6878ec2c735b18b8f5dd129  amix-1.1.5-k30-4g.img
+ccfb0aeb04bc98aaffcdf11a99dd33203217a45c10330f12085f0ca278c4c015  amix-1.1.5-k46-4g.img
+6a8b97c2018187e8c838388df28c226cc3ade514fee5805c76c935e845440e73  amix-1.1.5-k30-ide-2g.zip
+c09beb10ad394aad8157c96598b374415616cb64a1addbc2990f1e6b6ef4bfdc  amix-1.1.5-k46-ide-2g.zip
+bb7b3cc914659949f6111f44484d6d1f2a61105df9d59d1256789d1a391ebf8d  amix-1.1.5-k30-ide-2g.img
+ff1f8e857e67efb2c114ca8d4dc7e92b2809005e8c3b7dbafcc3667600d41cdc  amix-1.1.5-k46-ide-2g.img
+e77f887cffcf4b6517fda90becf3e9110bb9ca4b501d2aec710471eec3ce1631  amix-1.1.5-k30-buddha-2g.zip
+a4ab719a4b7848186fb6b895449342402a7cc07b76905c57d3357ea8408cbbeb  amix-1.1.5-k46-buddha-2g.zip
+f5bf59d72a9ee706a1741629f31318018c625ce0fe40567ded16e365fcaca5c0  amix-1.1.5-k30-buddha-2g.img
+54f12af4bc05bce9d9476b7240c32972e01d54bd3598a1308589035f0905f1dc  amix-1.1.5-k46-buddha-2g.img
+c5252d51b76a5e6587064f505d350279d660d1aa3be222d350784170854ef345  amix-1.1.5-z3660-sd-kit.zip
+d37400a7874a573766d7bc3b30cfd15cba77d6d57491d30412abd521e2034825  z3660-firmware-1.1.5-E459ECAE.bin
+807653ab317ea9f99b301e6be3412b6f20b95e89bc3adcdb62ce513a5c6a655a  z3660-firmware-1.1.5-README.txt
 ```
 
-The earlier files' sums are in each release's own `SHA256SUMS`: [1.1.2](%MEDIA_1_1_2%/SHA256SUMS)
-(the Z3660 SD card kit and the firmware among them), [1.1.1](%MEDIA_1_1_1%/SHA256SUMS),
-[1.1](%MEDIA_1_1%/SHA256SUMS).
+The earlier files' sums are in each release's own `SHA256SUMS`: [1.1.4](%MEDIA_1_1_4%/SHA256SUMS),
+[1.1.2](%MEDIA_1_1_2%/SHA256SUMS) (the 1.1.2 Z3660 SD card kit and the firmware 1.1 among them),
+[1.1.1](%MEDIA_1_1_1%/SHA256SUMS), [1.1](%MEDIA_1_1%/SHA256SUMS).

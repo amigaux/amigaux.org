@@ -5,8 +5,8 @@ title: "Install: IDE disk"
 ## Install: IDE disk
 
 An A1200 or an A4000, with the system on a CF or SD card as the master on the machine's own IDE
-port. Two images, one for each line: `amix-1.1.4-k46-ide-2g` for a 68040 or 68060,
-`amix-1.1.4-k30-ide-2g` for a 68030.
+port. Two images, one for each line: `amix-1.1.5-k46-ide-2g` for a 68040 or 68060,
+`amix-1.1.5-k30-ide-2g` for a 68030.
 
 <span class="tier t-emu">Supported · emulation</span> Tested in emulation only:
 
@@ -62,8 +62,8 @@ Stuck? Report it in [%SUPPORT_REPO%](%SUPPORT_ISSUES%); see [Support](../about/i
 ### On a Buddha {#buddha}
 
 From [1.1.1](../release-notes/1.1.1.md): a ready-made image for the master on the first port of an
-Individual Computers Buddha, one for each line: `amix-1.1.4-k46-buddha-2g` for a 68040 or 68060,
-`amix-1.1.4-k30-buddha-2g` for a 68030.
+Individual Computers Buddha, one for each line: `amix-1.1.5-k46-buddha-2g` for a 68040 or 68060,
+`amix-1.1.5-k30-buddha-2g` for a 68030.
 
 <span class="tier t-emu">Supported · emulation</span> Tested in emulation only: the 68040/68060
 image with the Buddha beside a Z3660, the 68030 image with the Buddha alone.

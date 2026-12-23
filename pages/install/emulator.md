@@ -35,6 +35,9 @@ A4000T file installs from the install CD instead: [below](#uae-cd).
 
 <!-- More files join this table once each has run as it is. -->
 
+The files were tested with the 1.1.4 images and install CD named in the table. For 1.1.5, put the
+1.1.5 file of the same kind in the image's path, such as `amix-1.1.5-k30-4g.img`.
+
 The first lines of each file name its Kickstart by version and SHA-1 checksum; bring your own. On
 the ZZ9000 file the network is the ZZ9000's, and X also ran on its graphics, with the CDE desktop
 ([X11](../docs/x11.md#zz9000)).
@@ -105,7 +108,7 @@ Keep the order, and add no `cpu_type` line: `cpu_model` clears the FPU set befor
 `cpu_type` resets the model. With 24-bit addressing the screen stays grey; with cycle-exact timing
 the first `apkg update` fails.
 
-<span id="k46"></span>**The 68060 image** (`amix-1.1.4-k46-4g`) does not run on Amiberry 8.5.0,
+<span id="k46"></span>**The 68060 image** (`amix-1.1.5-k46-4g`) does not run on Amiberry 8.5.0,
 which has no Z3660. It needs the Z3660 emulation of the amigaux build of Amiberry, not published
 yet.
 

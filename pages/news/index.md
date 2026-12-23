@@ -1,6 +1,7 @@
 ## News
 
 <ul class="news">
+  <li><time>%DATE_1_1_5%</time>amigaux 1.1.5: an A1200 with a TF1260 starts again, the A3000's CD drive at any SCSI id, the Z3660 firmware 1.1.5 and a new SD card kit, new install media and images. <a href="../release-notes/1.1.5/">Release notes</a>, <a href="../downloads/">downloads</a>.</li>
   <li><time>%DATE_1_1_4%</time>amigaux 1.1.4: the MNT ZZ9000's Ethernet on every new install (tested in emulation only), the fixed socket libraries, new install media and images. <a href="../release-notes/1.1.4/">Release notes</a>, <a href="../downloads/">downloads</a>.</li>
   <li><time>2026-11-29</time>New packages: the MNT ZZ9000's Ethernet (tested in emulation only) and the socket libraries without their memory leak, through <code>apkg install</code>. <a href="../release-notes/2026-11-29/">Release notes</a>.</li>
   <li><time>%DATE_1_1_3%</time>amigaux 1.1.3: CDE, the Common Desktop Environment, with Motif, and X11R6.3 built with shared libraries, through <code>apkg</code>. <a href="../release-notes/1.1.3/">Release notes</a>.</li>
