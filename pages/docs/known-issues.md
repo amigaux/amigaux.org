@@ -76,6 +76,7 @@ title: "Known issues"
 
 ### The Z3660
 
+- **It can stop after loading the Kickstart**, rarely. Switch off and on.
 - **It can stop at a black screen at start-up**, rarely, with a real 68040 or 68060: a start from
   power-off stops right after the Z3660's boot screen, a few times in a hundred. Switch off and on.
   The firmware 1.1 and the stock firmware have it; fixed in the Z3660 firmware 1.1.5:
