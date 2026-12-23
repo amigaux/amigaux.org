@@ -76,7 +76,7 @@ title: "Known issues"
 
 ### The Z3660
 
-- **1.1.5 does not find a Z3660 in its 68030 mode on an A4000**:
+- **1.1.5 does not find a Z3660 in its 68030 mode on an A4000 or A4000T**:
   [1.1.5](../release-notes/1.1.5.md#z3660-030).
 - **It can stop after loading the Kickstart**, rarely. Switch off and on.
 - **It can stop at a black screen at start-up**, rarely, with a real 68040 or 68060: a start from
