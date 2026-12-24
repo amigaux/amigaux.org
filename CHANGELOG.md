@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — 1.1.5 release notes: known issue, /home held after a Zorro III card change (ba98a27)
+
+New known issue `home-held`: after a Zorro III card is fitted or taken out, amix-base 1.0-49 to 1.0-56 can stop mounting /home and the system disk's other file systems at every start. The way out is `sh /etc/init.d/MOUNTFSYS accept`, then `mount /home`; run on both kernel lines in emulation. The known issues page points to it under Disks and file systems.
+
 ## 2026-12-23 — fixes after the 1.1.5 release: Z3660 68030 mode, DHCP; packages of 2026-12-23 (820df8a, e2b0cba)
 
 The z3660-030 known issue is marked fixed in z3660scsi 1.0.0-11 and z3660eth 1.0.0-15, with the way back after the 1.1.4 upgrade (switch off and on, `trial not confirmed`, then `apkg update`, `apkg upgrade`) and the note that the 1.1.5 media still carry the old drivers. dhcp-held is marked fixed in dhcp-client 1.0-11. What's new has the packages of 2026-12-23 (openssl 3.5.10-2.s shared) and its second update (Z3660 drivers, dhcp-client with amix-base 1.0-56, olha 0.4.4-1). The install CD and Z3660 SD pages say how to attach the install CD image on the Z3660 SD card (`iso4` plus `scsi4 4`).
