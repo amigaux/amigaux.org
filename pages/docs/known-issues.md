@@ -76,6 +76,10 @@ title: "Known issues"
 
 ### The Z3660
 
+- **With `autoconfig_rtg YES`, the 68040/060 kernel cannot start from the Z3660's disk**, in 1.1
+  to 1.1.5: the start stops with `cannot mount root: errno 5`. Keep `autoconfig_rtg NO`, as every
+  preset in the SD card kit has it; RTG and the disk work with it:
+  [1.1.5](../release-notes/1.1.5.md#autoconfig-rtg).
 - **1.1.5 does not find a Z3660 in its 68030 mode on an A4000 or A4000T.** Fixed in `z3660scsi`
   1.0.0-11 and `z3660eth` 1.0.0-15: `apkg update`, then `apkg upgrade`, then switch off and on. If
   the upgrade from 1.1.4 left the system stopping with `cannot mount root`, switch off and on once
