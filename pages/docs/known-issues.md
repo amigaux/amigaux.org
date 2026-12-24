@@ -98,6 +98,9 @@ title: "Known issues"
 
 ### Disks and file systems
 
+- **After a Zorro III card is fitted or taken out, `/home` can stay unmounted** at every start,
+  with `amix-base` 1.0-49 to 1.0-56, as in 1.1.5. As root, `sh /etc/init.d/MOUNTFSYS accept`, and
+  it is mounted from the next start: [1.1.5](../release-notes/1.1.5.md#home-held).
 - **A file system holds at most 2047 MiB**; on a bigger disk, make more partitions.
 - **On the motherboard's IDE port a single drive must be jumpered as master** (or sit beside a
   master): a drive alone as slave is not found. A CD-ROM alone on the port works, without
