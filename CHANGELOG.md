@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — 1.1.5 release notes: known issue, no root disk with Z3660 autoconfig_rtg YES
+
+New known issue `autoconfig-rtg`: in 1.1 to 1.1.5, a Z3660 running its real 68060 with `autoconfig_rtg YES` cannot start Amix from its disk on the 68040/060 kernel (`PANIC: vfs_mountroot: cannot mount root: errno 5` after `z3660: board at 0x40000000 not answering the mailbox signature`). The way out is `autoconfig_rtg NO` in the preset and z3660cfg.txt; RTG and the disk work with it, and the SD card kit as shipped is not affected. The known issues page points to it under The Z3660.
+
 ## 2026-12-24 — 1.1.5 release notes: known issue, /home held after a Zorro III card change (ba98a27)
 
 New known issue `home-held`: after a Zorro III card is fitted or taken out, amix-base 1.0-49 to 1.0-56 can stop mounting /home and the system disk's other file systems at every start. The way out is `sh /etc/init.d/MOUNTFSYS accept`, then `mount /home`; run on both kernel lines in emulation. The known issues page points to it under Disks and file systems.
