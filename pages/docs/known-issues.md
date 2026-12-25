@@ -76,6 +76,14 @@ title: "Known issues"
 
 ### The Z3660
 
+- <span id="z3660-copy"></span>**Z3660 graphics:** on some starts of the machine, with `z3660rtg`
+  1.1.2-5, the Z3660's own graphics can draw a thin horizontal strip of the screen wrongly, or in a
+  few cases a set of thin lines across the whole copied area, when a large area is copied, as in
+  scrolling or moving a window. It has been seen only on a real Z3660, never in an emulator, and so
+  far only in our test programs: on our machine in 2 of 11 starts with the 68060. The wrong strip
+  stays until that part of the screen is drawn again. In our tests the next start of the machine
+  was free of it each time, so restarting the machine is the way out for now. A driver update is
+  planned.
 - **With `autoconfig_rtg YES`, the 68040/060 kernel cannot start from the Z3660's disk**, in 1.1
   to 1.1.5: the start stops with `cannot mount root: errno 5`. Keep `autoconfig_rtg NO`, as every
   preset in the SD card kit has it; RTG and the disk work with it:
